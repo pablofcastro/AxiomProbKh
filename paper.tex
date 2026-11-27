@@ -1,0 +1,52 @@
+\documentclass[fleqn,a4paper]{article}
+\usepackage{a4wide}
+
+\usepackage{settings}
+\usepackage{todonotes}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amssymb}
+% load algorithm2e with options for clean formatting and embedded line layouts
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\hypersetup{
+    colorlinks = true,
+    linkcolor = blue,
+    citecolor=blue
+}
+\input{macros}
+
+\urlstyle{same}
+
+\title{\bf On the Axiomatizability and Complexity of Probabilistic Knowing-How Logics}  
+
+\author{Pablo F. Castro, Pedro R. D'Argenio and Raul Fervari}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+
+% \begin{abstract}
+%   We introduce a probabilistic version of knowing-how modal logics.  More precisely,  our logics extend extant approaches to model the ability of an agent to achieve a given goal with a certain probability.  On the semantic side,  we enrich the models of the logic with probability distributions over the agent's actions.  Then, we investigate different languages to describe such structures.  First,  we consider a probabilistic version of the linear plan-based logic of knowing how, and discuss its properties. Then, we consider indistinguishability classes,  and obtain two logics,  one that has `non-adaptative' plans, and another  with `adaptative' plans. In all cases we investigate the computational complexity of their model-checking problem, obtaining undecidability results for the first and the second logic, while for the last one the problem is decidable in polynomial time. We also explore the semantics of the new logics under non-probabilistic models to compare them to the original non-probabilistic ones.
+% \end{abstract}
+
+
+
+
+
+\input{intro}
+\input{preliminaries}
+% \input{kh-linearplans}
+\input{kh-probabilistic}
+\input{axioms}
+\input{complexity}
+% \input{final}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
+

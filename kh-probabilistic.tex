@@ -1,0 +1,895 @@
+\section{Probabilistic Knowing How}\label{sec:prob}
+
+We recall the probabilistic variants for knowing-how introduced first in~\cite{CDF25}.
+
+\subsection{Linear Plans}\label{subsec:prob:linear}
+
+Naturally, our first approach will be extending the logic $\Khlogic$ from~\cite{Wang15lori,Wang2016} with some
+form of probabilistic behaviour.  For this, we first need to
+understand how plans work in a probabilistic model.
+%
+Thus, given a plan $\plan\in\Act^*$, we want to consider
+strategies that follow as faithfully as possible the plan
+$\plan$. This is captured in the next definition.
+
+\begin{definition}\label{def:plan:compat}
+  A strategy $\strat$ is \emph{$\plan$-compatible} if for all
+  $\rho\in\execf$ such that $\bar{\rho}\in\pref(\plan)$,
+  %
+  \begin{enumerate}
+  \item%
+    $\strat(\rho)(a,\mu)>0$ implies $\bar{\rho}a\in\pref(\plan)$, and
+  \item%
+    $\strat(\rho)(\complete)>0$ implies that either
+    $\bar{\rho}=\plan$ or
+    $\{\bar{\rho}a\mid{\last(\rho)\reach{a}\mu}\}\cap\pref(\plan) = \emptyset$. 
+  \end{enumerate}
+  %
+  Let $\Comp(\plan)$ denote the set of all $\plan$-compatible
+  strategies.
+\end{definition}
+%
+The first item states that $\strat$ can chose an $a$-labeled
+transition after the partial plan $\bar{\rho}$ if the continuation of
+$\bar{\rho}a$ is also a partial plan.
+%
+The second item states that $\strat$ is allowed to terminate after the
+partial plan $\bar{\rho}$ if either $\bar{\rho}$ is itself a valid
+plan or $\bar{\rho}$ cannot be continued by the PLTS within the plan. \red{Notice that every $\strat$ is $\varepsilon$-compatible.}
+
+It is important to remark that, since $\plan$ is finite, for any
+$\plan$-compatible strategy $\strat$ and state $s$,
+$\Prob^\strat_s(\execw)=0$ (or equivalently,
+$\Prob^\strat_s(\cexecf)=1$).  That is, any $\plan$-compatible
+strategy leads to termination with probability $1$.
+% \pablotodo{no entiendo esto que es $\sigma_\pi$, también PFA?}
+% %
+% Also notice that in PFA, the strategy $\strat_\plan$ as defined in
+% \Cref{sec:preliminaries} is the only one $\plan$-compatible.  By
+% ``only one'', we mean that any strategy defined so that it satisfies the
+% same conditions as $\strat_\plan$ yields the same probability measure
+% $\Prob_s^{\strat_\plan}$.
+
+\begin{example}[Running]\label{ex:running}
+  \Cref{fig:emergencyescape} depicts the PLTS $\modelex$ modeling
+  possible ways to escape a building in a fire emergency situation
+  including alerting the event.  There, states are represented by
+  circles and distributions by the dot in the middle of transitions.
+  The outgoing dashed arrows are labeled with the respective
+  probability values.  Thus, for instance, $s_0\reach{\lift}\mu_1$
+  with $\mu_1(s_1)=0.2$ and $\mu_1(s_2)=0.8$.
+  %
+  Actions $\lift$, $\stairs$, and $\ramp$ indicate that the exit might
+  be reached through the lift, the stairs or the ramp.  Actions
+  $\panic$ and $\mobile$ represent that the emergency is alerted
+  through a panic button or by calling 911 using the mobile phone.
+  %
+  Label $\goal$ indicates that the exit and the alert have been
+  successfully performed.  This happens only in states $s_7$, $s_8$,
+  and $s_{10}$ (thus $\V(s_7)=\V(s_8)=\V(s_{10})=\{\goal\}$).  States
+  labeled with $\fail$ indicate that the last performed action has
+  failed.  In particular, we distinguish the initial state by letting
+  $\V(s_0)=\init$.
+  %
+  Thus, it is possible to take a lift through transition
+  exiting through the alternative lift (transition
+  $s_0\reach{\lift}\mu_2$) fails with probability $1$.
+  %
+  Exiting through one of the stairs allows us to get to the panic
+  button with probability $0.9$ and enables the mobile call with
+  probability $0.1$, while exiting through the other stairs yields to
+  the same situation but with the probabilities inverted.  Exiting
+  through the ramp allows us to press the panic button with
+  probability $0.5$ or to make the phone call also with probability
+  $0.5$.
+  %
+  Notice that while the panic button always successfully raises the
+  alarm, the mobile phone call may fail with probability $0.1$.
+
+  Let $\plan_1 = \lift\,\mobile$.  Define strategy $\strat_1$ so that
+  %
+  \[
+  \begin{array}{l}
+    \strat_1(s_0)(\lift,\mu_1)=\strat_1(s_0)(\lift,\mu_2)=0.5\\
+    \strat_1(s_0\,\lift\,s_1)(\complete)=\strat_1(s_0\,\lift\,s_3)(\complete)=1\\
+    \strat_1(s_0\,\lift\,s_2)(\mobile,\mu_6)=1\\
+    \strat_1(s_0\,\lift\,s_2\,\mobile\,s_6)(\complete)=
+    \strat_1(s_0\,\lift\,s_2\,\mobile\,s_7)(\complete)=1.
+  \end{array}
+  \]
+  %
+  It is easy to check that 
+  $\strat_1$ is $\plan_1$-compatible. 
+  Also, note that $\strat'_1$, defined so that
+  $\strat'_1(s_0)(\lift,\mu_2)={\strat'_1(s_0\,\lift\,s_3)(\complete)=1}$,
+  is also $\plan_1$-compatible despite that $\strat'_1$ never manages to
+  complete the plan $\plan_1$.
+  %
+  Instead, $\strat''_1$, defined so that
+  $\strat''_1(s_0)(\lift,\mu_1)={\strat'_1(s_0\,\lift\,s_1)(\complete)=\strat'_1(s_0\,\lift\,s_2)(\complete)=1}$,
+  is not $\plan_1$-compatible since
+  $\strat'_1(s_0\,\lift\,s_2)(\complete)>0$ but
+  ${s_2\reach{\mobile}\mu_6}$.
+\end{example}
+
+
+\begin{figure}
+  \centering%
+  \!\!%
+  \scalebox{0.86}{
+    \begin{tikzpicture}[on grid,auto,align at top]
+      \node[state] (s00)                                  {$s_0$};
+      \node[state] (s01) [below left=2.3 and 4 of s00]    {$s_1$};
+      \node[state] (s02) [below left=2.3 and 3 of s00]    {$s_2$};
+      \node[state] (s03) [below left=2.3 and 1.75 of s00] {$s_3$};
+      \node[state] (s04) [below=2.3 of s00]               {$s_4$};
+      \node[state] (s05) [below right=2.3 and 4 of s00]   {$s_5$};
+      \node[state] (s06) [below left=2.0 and 0.5 of s02]  {$s_6$};
+      \node[state] (s07) [below right=2.0 and 0.5 of s02] {$s_7$};
+      \node[state] (s08) [below=2.0 of s04]               {$s_8$};
+      \node[state] (s09) [below left=2.0 and 0.5 of s05]  {$s_9$};
+      \node[state] (s10) [below right=2.0 and 0.5 of s05] {$s_{10}$};
+
+      \node (init) [above right=0.25 and 0.55 of s00] {\small $\init$};
+
+      \node (ok1) [below right=0.2 and 0.45 of s07] {\normalsize $\goal$};
+      \node (ok2) [below right=0.2 and 0.45 of s08] {\normalsize $\goal$};
+      \node (ok3) [below right=0.2 and 0.45 of s10] {\normalsize $\goal$};
+
+      \node (nok1) [below left=0.2 and 0.45 of s01]  {\normalsize $\fail$};
+      \node (nok2) [below left=0.2 and 0.45 of s03]  {\normalsize $\fail$};
+      \node (nok5) [below left=0.2 and 0.45 of s06]  {\normalsize $\fail$};
+      \node (nok6) [below left=0.2 and 0.45 of s09]  {\normalsize $\fail$};
+
+      \node[dot] (d1) [below left=1.3 and 3 of s00]    {};
+      \node[dot] (d2) [below left=1.3 and 1 of s00]    {};
+      \node[dot] (d3) [below=1.3 of s00]               {};
+      \node[dot] (d4) [below right=1.3 and 1.7 of s00] {};
+      \node[dot] (d5) [below right=1.3 and 3 of s00]   {};
+      \node[dot] (d6) [below=1.0 of s02]               {};
+      \node[dot] (d7) [below=1.0 of s04]               {};
+      \node[dot] (d8) [below=1.0 of s05]               {};
+
+      \node (m1) [above left=0.1 and 0.3 of d1]  {$\mu_1$};
+      \node (m2) [above left=0.1 and 0.3 of d2]  {$\mu_2$};
+      \node (m3) [left=0.3 of d3]                {$\mu_3$};
+      \node (m4) [above right=0.2 and 0.2 of d4] {$\mu_4$};
+      \node (m5) [above right=0.2 and 0.2 of d5] {$\mu_5$};
+      \node (m6) [above right=0.1 and 0.3 of d6] {$\mu_6$};
+      \node (m7) [right=0.3 of d7]               {$\mu_7$};
+      \node (m8) [above left=0.1 and 0.3 of d8]  {$\mu_8$};
+
+      \path[-,line width=0.5pt]
+      (s00) edge [] node[left,xshift=1,yshift=3]   {\small $\lift$}   (d1)
+      (s00) edge [] node[left,xshift=-3,yshift=-3] {\small $\lift$}   (d2)
+      (s00) edge [] node[left,xshift=1,yshift=-5]  {\small $\stairs$}  (d3)
+      (s00) edge [] node[left,xshift=8,yshift=-8]  {\small $\ramp$}   (d4)
+      (s00) edge [] node[right,xshift=-1,yshift=3] {\small $\stairs$}  (d5)
+      (s02) edge [] node[left]                     {\small $\mobile$} (d6)
+      (s04) edge [] node[left]                     {\small $\panic$}  (d7)
+      (s05) edge [] node[right]                    {\small $\mobile$} (d8)
+      ;
+
+      \path[-{Latex[length=2.2mm,width=1.4mm]},line width=0.5pt,dashed]
+      (d1) edge []              node[left]           {$0.2$} (s01)
+      (d1) edge []              node[right]          {$0.8$} (s02)
+      (d2) edge []              node[left]           {$1$}   (s03)
+      (d3) edge []              node[left]           {$0.9$} (s04)
+      (d3) edge [bend right=17] node[right,pos=0.07] {$0.1$} (s05)
+      (d4) edge [bend left=18]  node[left,pos=0.1]   {$0.5$} (s04)
+      (d4) edge [bend right=18] node[right,pos=0.1]  {$0.5$} (s05)
+      (d5) edge []              node[right]          {$0.9$} (s05)
+      (d5) edge [bend left=19]  node[right,pos=0.17] {$0.1$} (s04)
+      (d6) edge []              node[left]           {$0.1$} (s06)
+      (d6) edge []              node[right]          {$0.9$} (s07)
+      (d7) edge []              node[left]           {$1$}   (s08)
+      (d8) edge []              node[left]           {$0.1$} (s09)
+      (d8) edge []              node[right]          {$0.9$} (s10)
+      ;
+      
+    \end{tikzpicture}
+  }
+  \caption{PLTS $\modelex$ modeling a fire emergency situation.}\label{fig:emergencyescape}  
+  % \caption{PLTS $\modelex$ modeling possible fire emergency escape situations in a building}\label{fig:emergencyescape}
+\end{figure}
+
+
+
+
+
+We define the set of \emph{successful complete (finite) executions}
+that reach $G\subseteq\S$ following plan $\plan$ by
+$\Succ(\plan,G)=\{{\rho\complete\in\cexecf}\mid{\bar{\rho}=\plan
+  \text{ and } \last(\rho)\in G}\}$.
+%
+We are interested in that any $\plan$-compatible strategy $\strat$
+starting from a given state $s\in\S$ reaches a state in $G$ with a
+minimum desired probability, say $q$.  That is, we would like that
+%
+\begin{equation}\label{eq:plan:goal:q}
+  \inf_{\strat \in\Comp(\plan)}\Prob^\strat_s(\Succ(\plan,G)) \geq q.
+\end{equation}
+%
+More generally, we would like this to hold from any particular
+assumed state in a set $A\subseteq\S$ (say, a precondition).  So, we
+write $A \reach{\plan}_q G$ if and only if for all state $s\in A$,
+the condition in \cref{eq:plan:goal:q} holds.
+%
+Thus $A \reach{\plan}_q G$ means that any state in $A$ can reach the
+goal $G$ with at least probability $q$ following plan $\plan$.
+\red{In particular, notice that $A \reach{\plan}_q G$ (for all $q>0$) if and only if $A\subseteq G$.}
+
+\begin{example}\label{ex:running:plan-exec}
+  Continuing with \Cref{ex:running}, let
+  $G_{\goal}$
+  be the set of all states in which $\goal$ holds (i.e. $G_{\goal} = \{s_7, s_8, s_{10}\}$).
+  %
+  Then $\{s_0\}\reach{\plan_1}_qG_{\goal}$ iff $q=0$. This
+  is a consequence of strategy $\strat'_1$ which is
+  $\plan_1$-compatible but
+  $\Prob^{\strat'_1}_{s_0}(\Succ(\plan_1,G_{\goal}))=0$ ($\plan_1$ and
+  $\strat'_1$ are as in \Cref{ex:running}).
+
+  For plan $\plan_2 = \stairs\,\mobile$,
+  $\{s_0\}\reach{\plan_2}_qG_{\goal}$ iff $q\leq0.09$.  This is due to
+  $\plan_2$-compatible strategy $\strat_2$ defined so that
+    %
+  \[
+  \begin{array}{l}
+    \strat_2(s_0)(\stairs,\mu_3)=1\\
+    \strat_2(s_0\,\stairs\,s_4)(\complete)=
+    \strat_2(s_0\,\stairs\,s_5)(\mobile,\mu_8)=1\\
+    \strat_2(s_0\,\stairs\,s_5\,\mobile\,s_9)(\complete)=
+    \strat_2(s_0\,\stairs\,s_5\,\mobile\,s_{10})(\complete)=1,
+  \end{array}
+  \]
+  %
+  with 
+  $\Prob^{\strat_2}_{s_0}(\Succ(\plan_2,G_{\goal}))=\Prob^{\strat_2}_{s_0}(\{s_0\,\stairs\,s_5\,\mobile\,s_{10}\,\complete\})=0.09$
+  (the first equality is a consequence of \
+  $s_0\,\stairs\,s_5\,\mobile\,s_{10}\,\complete$ \ being the only
+  complete execution in $\Succ(\plan_2,G_{\goal})$ with non-zero
+  probability).
+  %
+  All other $\plan_2$-compatible strategy yields a probability larger
+  than $0.09$.
+  
+\end{example}
+
+% If we observe an LTS as a PLTS (as defined in
+% \Cref{sec:preliminaries}) there is a strong connection between
+% $\plan$-compatible strategies and strong executability of $\plan$.
+% This connection is also lifted to relate $A \reach{\plan} G$ and $A
+% \reach{\plan}_1 G$ as stated in the next proposition.
+
+% \begin{proposition}\label{prop:nonprob:prob}
+%   For every LTS $\model=\tup{\S,\Act,\ra,\V}$, state $s\in\S$, plan
+%   $\plan\in\Act^*$, and $A,G\subseteq\S$,
+%   \begin{enumerate}
+%   \item\label{prop:nonprob:prob:i}%
+%     $\plan$ is SE at $s$ iff
+%     $\inf_{\strat\in\Comp(\plan)}\Prob^\strat_s(\Succ(\plan,\S))=1$,
+%     and
+%   \item\label{prop:nonprob:prob:ii}%
+%     $\plan$ is SE at $A$ and $A \reach{\plan} G$ iff $A \reach{\plan}_1 G$.
+%   \end{enumerate}
+% \end{proposition}
+% %
+% \begin{proof}[Proof sketch.]
+%   Observe that
+%   %
+%   %% $\Succ(\plan,S) = \{{\rho\complete}\mid{\bar{\rho}=\plan}\}$
+%   %% %
+%   %% and hence
+%   %
+%   $\Prob^\strat_s(\Succ(\plan,\S)) =
+%   \Prob^\strat_s(\{{\rho\complete}\mid{\bar{\rho}=\plan}\wedge{\first(\rho)=s}\})$~$(\star)$
+%   %
+%   for all $s\in\S$ and $\strat\in\Comp(\plan)$.
+
+%   For $(\Rightarrow)$ of \cref{prop:nonprob:prob:i}, using $(\star)$
+%   suppose by contradiction that that there exists
+%   $\strat\in\Comp(\plan)$ and $\rho\in\execf$ such that
+%   $\bar{\rho}\neq\pi$, $\first(\rho)=s$, and
+%   $\Prob^\strat_s(\{\rho\complete\})>0$.
+%   %
+%   Analyizing $\bar{\rho}\neq\pi$ by cases $\bar{\rho}\lneq\plan$ (the
+%   prefix should be proper), $\plan\lneq\bar{\rho}$, and
+%   $\plan[i]\neq\bar{\rho}[i]$ for some $1\leq i
+%   \leq\min(\size{\plan},\size{\bar{\rho}})$, the contradiction is
+%   obtained by \cref{eq:def:prob:ii} and \Cref{def:plan:compat}.
+  
+%   For $(\Leftarrow)$ of \cref{prop:nonprob:prob:i}, we
+%   suppose $s\reach{\plan[..i]}t$ for $i<\size{\plan}$.  Considering
+%   $(\star)$, \cref{eq:def:prob:ii} and \Cref{def:plan:compat}, a
+%   $\plan$-compatible strategy $\strat$ that precisely follows
+%   $\plan[..i]$ from $s$ to $t$ (which exists by hypothesis),
+%   reveals the existence of a transition $t\reach{\plan[i{+}1]}v$.
+
+%   For \cref{prop:nonprob:prob:ii}, because of \cref{prop:nonprob:prob:i},
+%   it suffices to show that for all $s\in A$ and SE plan $\plan$ at
+%   $s$, $s \reach{\plan} t$ implies $t\in G$ iff
+%   $\inf_{\strat\in\Comp(\plan)}\Prob^\strat_s(\Succ(\plan,G))=1$.
+%   %
+%   This follows by considering $(\star)$ and
+%   \cref{eq:def:prob:i,eq:def:prob:ii}.
+% \end{proof}
+
+In a probabilistic setting, we would like to validate whether an agent
+knows how to achieve a goal \emph{with at least some given probability
+of success}.  That is, plans might not be perfect in a setting where
+actions are subject to failure or to random outcome.
+%
+The probabilistic variant of $\kh$,
+denoted $\kh^q(\psi,\varphi)$ here, is interpreted as \emph{``the agent knows
+how to achieve a goal $\varphi$ given that $\psi$ holds, with
+probability at least $q$''}.
+
+
+\begin{definition}\label{def:syntax:PKh}
+  The language $\PKh$ is defined by
+  \[
+  \varphi, \psi ::=
+  p \mid \neg \varphi \mid \varphi \vee \psi \mid \kh^q(\psi,\varphi),
+  \]
+  where $p\in\Prop$ and $q\in(0,1]$.
+\end{definition}
+
+
+The expression $A\reach{\plan}_1 G$ is meant to capture both the idea of strong
+executability and the successful realization of a goal $G$.  In a
+probabilistic setting, plans are allowed to fail, so the idea of
+strong executability is inconvenient.  Instead, we are interested in that
+a plan $\plan$ is realizable with at least probability $q$, and
+moreover, we are only interested in the realization of $\plan$ if it
+achieves the goal $G$.  That is why we define $A\reach{\plan}_q G$ to
+mean that from any state in $A$, the goal $G$ is achieved with plan
+$\plan$ with at least probability~$q$.  This is central for the
+definition of the semantics of $\PKh$.
+
+\begin{definition}\label{def:semantics:PKh}
+  Let $\model = \tup{\S,\Act,\ra,\V}$ be a PLTS and let $s\in\S$.  The
+  satisfiability relation $\models$ for $\PKh$ is defined inductively 
+  as usual for the Boolean operators and
+  \[
+  \begin{array}{l@{\ \ \ }c@{\ \ \  }l}
+    \model, s \models \kh^q(\psi,\varphi) & \iffdef & \text{there exists } \plan \in \Act^*  %\\
+    %& & 
+    \text{s.t. } \truthset{\model}{\psi} \reach{\plan}_q \truthset{\model}{\varphi}, 
+  \end{array}
+  \]
+  where $\truthset{\model}{\chi} = \csetsc{s\in\S}{\model,s\models\chi}$.
+  %
+  % We write $\model\models\varphi$ iff $\truthset{\model}{\varphi}=\S$. 
+  % \pedro{$\model\models\varphi$ es conveniente mantenerlo para simplificar notaci\'on en los ejemplos, los cuales a\'un tengo que corregir}
+  % \raul{ok, cuidado que tenemos $\modelex,s$, y $s$ no existe}
+  % %and $\models\varphi$ iff $\model\models\varphi$, for all PLTS
+  %$\model$.
+  %\pedro{vamos a usar todo esto \'ultimo?}
+\end{definition}
+
+In \Cref{def:syntax:PKh} we requested that the probability bound is
+${q>0}$.  The choice is due to the fact that $\truthset{\model}{\psi}
+\reach{\plan}_0 \truthset{\model}{\varphi}$ is always true since any
+probability is larger than or equal to $0$.
+
+\begin{example}\label{ex:running:pkh}
+  For the running example, for every state $s$,
+  $\modelex, s \models \kh^{0.5}(\init,\goal)$.
+  %
+  This is explained through plan $\ramp\,\panic$.
+  %
+  Notice also that $\modelex, s \models \neg \kh^q(\init,\goal)$ for
+  any $q>0.5$. One may think this is not the case since, for example,
+  there is a way to successfully realize the plan $\stairs\,\panic$
+  with probability $0.9$ (starting with $s_0\reach{\stairs}\mu_5$).
+  However, by starting instead with $s_0\reach{\stairs}\mu_3$, the
+  same plan yields probability $0.1$ (and hence
+  $\truthset{\model}{\init}\reach{\stairs\,\panic}_q\truthset{\model}{\goal}$
+  iff $q\leq 0.1$).
+\end{example}
+
+
+
+\subsection{Indistinguishable Classes}\label{subsec:prob:indist:committed}
+
+The logic over linear plans $\Khlogic$ in one of the most well-known approaches to model knowing-how. However, it has been target of some criticism, in particular regarding the way in which an agent's knowledge is captured. The \emph{uncertainty-based} knowing-how logic $\Khunc$ from~\cite{AFSVQ21,AFSVQ25} introduces a notion of epistemic indistinguishability between plans, in order to make a distinction between `abilities' (what an agent can do) and `knowledge' (what the agent knows she can do). Formally, this is achieved by enriching models with a a so-called \emph{perception} $\Unc$ of the agent (with $\Unc\subseteq \powerset(\Act^*)$), in which each $\plans\in\Unc$ represents what an agent perceives as a suitable ability, and where every $\plan,\plan'\in\plans$ states that $\plan$ and $\plan'$ are ``equally good'' from the agent's perspective. Even though different philosophical interpretations can be given about what a perception exactly means, we simply investigate this setting and leave the discussion out of the scope of this paper.
+
+Just like we did for $\Khlogic$, we can extend the $\Khunc$ to a
+probabilistic setting.  A first natural approach is to keep the same
+spirit of $\Khlogic$, in which plans are a priori commitments that are followed as pre-established.
+
+First, we need to extend PLTSs with a perception $\Unc$ to
+reflect uncertainty.
+
+\begin{definition}\label{def:pltsu}
+    An \emph{uncertainty-based \lts} (PLTSU) is a tuple
+    $\model=\tup{\S,\Act,\ra,\Unc,\V}$ such that
+    $\tup{\S,\Act,\ra,\V}$ is a PLTS, and $\Unc\subseteq
+    \powerset(\Act^*)\setminus \emptyset$ is the perception.
+\end{definition}
+
+In this setting, we reinterpret that $\kh^q(\psi,\varphi)$ can only be
+successful if there is a class $\plans\in\Unc$ such that every
+$\plan\in\plans$ that starts at $\psi$ ends in $\varphi$ with
+probability at least $q$.  Since the interpretation of the agent is
+that all plans in $\plans$ are equivalent, then all of them must 
+perform as desired.  This idea tries to extend to probability the
+non-probabilistic semantics of~\cite{AFSVQ21,AFSVQ25}.
+Under this new idea, we call the logic $\PKhunc$, whose semantics is
+captured in the next definition.
+
+
+\begin{definition}\label{def:semantics:PKhunc}
+  Let $\model = \tup{\S,\Act,\ra,\Unc,\V}$ be a PLTSU and let $s\in\S$.  The
+  satisfiability relation $\models$ for $\PKhunc$ is defined inductively 
+  as usual for the Boolean operators and
+  \[
+  \begin{array}{l@{\ \ \ }c@{\ \ \  }l}
+    \model, s \models \kh^q(\psi,\varphi) & \iffdef &  \text{there exists } {\plans \in \Unc} \text{ s.t.  %\\
+    %& & 
+    for all } {\plan\in\plans}, {\truthset{\model}{\psi} \reach{\plan}_q \truthset{\model}{\varphi}}, 
+  \end{array}
+  \]    
+  where $\truthset{\model}{\chi} = \csetsc{s\in\S}{\model,s\models\chi}$.
+  %
+\end{definition}
+
+\begin{example}\label{ex:running:pkhunc}
+  Let
+  $\plan_1 = \lift\,\mobile$, $\plan_2 = \stairs\,\mobile$,
+  $\plan_3 = \stairs\,\panic$, $\plan_4 = \ramp\,\mobile$, and
+  $\plan_5 = \ramp\,\panic$.
+  %
+  Define
+  $\Unc_1 = \{ \{\plan_1\}, \{\plan_2,\plan_3\}, \{\plan_4,\plan_5\}\}$
+  and let $\modelex^1$ be the PLTSU extending the PLTS $\modelex$ with
+  perception $\Unc_1$.
+  %
+  Then, for all $s\in\S$,
+  $\modelex^1,s \models \kh^{0.45}(\init,\goal)$ 
+  %
+  thanks to class $\{\plan_4,\plan_5\}$, since
+  $\truthset{\model}{\init}\reach{\plan_4}_{0.45}\truthset{\model}{\goal}$
+  and
+  $\truthset{\model}{\init}\reach{\plan_5}_{0.5}\truthset{\model}{\goal}$.
+
+  Consider now
+  $\Unc_2 = \{ \{\plan_1\}, \{\plan_2,\plan_3,\plan_4,\plan_5\}\}$
+  and let $\modelex^2$ be the PLTSU extending the PLTS $\modelex$ with
+  perception $\Unc_2$.
+  %
+  Notice that
+  $\inf_{\strat\in\Comp(\plan_1)}\Prob^\strat_{s_0}(\Succ(\plan_1,\goal)){=}0$
+  and hence class $\{\plan_1\}$ does not provide any probability of
+  success.
+  %
+  For class $\{\plan_2,\plan_3,\plan_4,\plan_5\}$, in particular,
+  $\truthset{\model}{\init}\reach{\plan_2}_q\truthset{\model}{\goal}$
+  iff $q\leq 0.09$.
+  %
+  Therefore, $\modelex^2, s \models \neg \kh^{0.1}(\init,\goal)$.
+\end{example}
+
+
+% The following proposition states the exact correspondence between
+% $\Khunc$ and $\PKhunc$ over LTSUs.
+% %
+% %
+% \begin{proposition}\label{prop:Khunc:PKhunc}
+%   % \begin{enumerate*}[(1)]
+%   % \item\label{prop:Khunc:PKhunc:i}%
+%     % For all $\psi\in\Khunc$ exists some
+%     % $\varphi\in\PKhunc$ such that $\fgetprob(\varphi)=\psi$.
+%     % Moreover,
+%   % \item\label{prop:Khunc:PKhunc:ii}%
+%     For all LTSU $\model = \tup{\S,\Act,\ra,\Unc,\V}$, $s\in\S$ and
+%     $\varphi\in\PKhunc$,
+%     $\model,s\models\varphi$ iff $\model,s\models\fgetprob(\varphi)$.
+%   % \end{enumerate*}
+% \end{proposition}
+
+
+
+\subsection{Indistinguishability with Adaptiveness}\label{subsec:prob:indist:adaptive}
+
+An alternative way to extend $\Khunc$ to a probabilistic setting is to
+consider \emph{adaptive} plans.
+%
+In reference to \Cref{ex:running:pkhunc}, notice that, although
+$\modelex^1,s \models \kh^{0.45}(\init,\goal)$ (witnessed by class
+$\{\plan_4,\plan_5\}$), $\modelex^1,s \models \neg\kh^q(\init,\goal)$
+for all $q>0.45$.
+%
+However, since the agent's perception is that $\plan_4$ and $\plan_5$
+are equivalent, there is no reason to commit to one plan that is about
+to fail while it is still possible to continue with the other.  Since
+the class $\{\plan_4,\plan_5\}$ does not distinguish among its plans
+we might as well measure the class success as a whole.
+%
+Thus, the decision whether to continue with $\plan_4$ and $\plan_5$
+after transition $s_0\reach{\ramp}\mu_4$ depends of the random outcome
+induced by~$\mu_4$.  Notice that, by proceeding adaptively, the
+likelihood of succeeding in this case reaches $0.95$.
+
+In this new view, the concept of a single plan compatibility becomes
+too strong.  Thus, we rather ask strategies to be compatible with a
+whole class as follows.
+
+\begin{definition}\label{def:plans:compat}
+  Given a set of plans $\plans\subseteq\Act^*$, a strategy $\strat$ is
+  \emph{$\plans$-compatible} if for all $\rho\in\execf$ such that
+  $\bar{\rho}\in\pref(\plans)$,
+  %
+  \begin{enumerate}
+  \item\label{def:plans:compat:i}%
+    $\strat(\rho)(a,\mu)>0$ implies $\bar{\rho}a\in\pref(\plans)$, and
+  \item\label{def:plans:compat:ii}%
+    $\strat(\rho)(\complete)>0$ implies that either
+    $\bar{\rho}\in\plans$ or
+    $\{\bar{\rho}a\mid{\last(\rho)\reach{a}\mu}\}\cap\pref(\plans) = \emptyset$. 
+  \end{enumerate}
+  %
+  Let $\Comp(\plans)$ denote the set of all $\plans$-compatible
+  strategies.
+\end{definition}
+%
+Notice that a strategy is $\{\plan\}$-compatible if and only if it is
+also $\plan$-compatible.
+
+\begin{example}\label{ex:running:strat-comp-adapt}
+  Consider perception $\Unc_1$ of
+  \Cref{ex:running:pkhunc} and let $\plans_{2,3}=\{\plan_2,\plan_3\}$
+  and $\plans_{4,5}=\{\plan_4,\plan_5\}$ be two of its classes.
+  %
+  Strategy $\strat_3$, defined so that
+  \[
+  \begin{array}{l}
+    \strat_3(s_0)(\stairs,\mu_3)=\strat_3(s_0)(\stairs,\mu_5)=0.5\\
+    \strat_3(s_0\,\stairs\,s_4)(\panic,\mu_7)=\strat_3(s_0\,\stairs\,s_5)(\mobile,\mu_8)=1\\
+    \strat_3(s_0\,\stairs\,s_4\,\panic\,s_8)(\complete)=1\\
+    \strat_3(s_0\,\stairs\,s_5\,\mobile\,s_9)(\complete)=
+    \strat_3(s_0\,\stairs\,s_5\,\mobile\,s_{10})(\complete)=1,
+  \end{array}
+  \]
+  %
+  is $\plans_{2,3}$-compatible but not
+  $\plan_2$-compatible or $\plan_3$-compatible.
+  %
+  Notice the adaptive characteristic of $\strat_3$ that chooses to
+  perform $s_4\reach{\panic}\mu_7$ after $\stairs$ if in state $s_4$
+  but chooses $s_5\reach{\mobile}\mu_8$ after $\stairs$ if in
+  state $s_5$.
+
+  Similarly, strategy $\strat_4$, discussed at the beginning of this
+  subsection, is defined so that
+  %
+  \[
+  \begin{array}{l}
+    \strat_4(s_0)(\ramp,\mu_4)=1\\
+    \strat_4(s_0\,\ramp\,s_4)(\panic,\mu_7)=\strat_4(s_0\,\ramp\,s_5)(\mobile,\mu_8)=1\\
+    \strat_4(s_0\,\ramp\,s_4\,\panic\,s_8)(\complete)=1\\
+    \strat_4(s_0\,\ramp\,s_5\,\mobile\,s_9)(\complete)=
+    \strat_4(s_0\,\ramp\,s_5\,\mobile\,s_{10})(\complete)=1,
+  \end{array}
+  \]
+  %
+  and can be verified to be $\plans_{4,5}$-compatible. However, it is
+  neither $\plan_4$-compatible nor $\plan_5$-compatible.
+\end{example}
+
+We extend some concepts already defined for single plans to sets of
+plans.  So, let $\plans\subseteq\Act^*$ be a set of plans and let 
+$G\subseteq\S$ be a set of goal states.  The set of successful
+complete executions reaching $G$ with a plan in $\plans$ is defined
+by
+$\Succ(\plans,G)=\{{\rho\complete\in\cexecf}\mid{\bar{\rho}\in\plans \text{ and } \last(\rho)\in G}\}$.
+%
+The expression
+%
+\begin{equation}\label{eq:plans:goal:q}
+  \inf_{\strat \in\Comp(\plans)}\Prob^\strat_s(\Succ(\plans,G)) \geq q.
+\end{equation}
+%
+states that any $\plans$-compatible strategy $\strat$
+starting from a given state $s\in\S$ reaches a state in $G$ with at
+least probability $q$.
+%
+More generally, we extend this concept to a set of assumed starting
+states $A\subseteq\S$ by writing $A \reach{\plans}_q G$ iff for all
+state $s\in A$, \cref{eq:plans:goal:q} holds.
+%
+Thus $A \reach{\plans}_q G$ means that any state in $A$ can reach the
+goal $G$ with at least probability $q$ following some plan in $\plans$
+\emph{in an adaptive manner}. Then, the agent can adapt to the best course of action in $\plans$ according to the available decisions along the chosen execution path.
+
+\begin{example}\label{ex:running:plans-exec}
+  Resuming the example, $\{s_0\}\reach{\plans_{4,5}}_{0.95}G_{\goal}$
+  holds in $\modelex^1$.  This is witnessed by strategy $\strat_4$ and
+  yields the value anticipated at the introduction of
+  \Cref{subsec:prob:indist:adaptive}.
+
+  In $\modelex^2$, if
+  $\plans_{\star}=\{\plan_2,\plan_3,\plan_4,\plan_5\}\in\Unc_2$,
+  ${\{s_0\}\reach{\plans_{\star}}_{0.91}G_{\goal}}$ witnessed
+  by the $\plans_{\star}$-compatible strategy $\strat_5$ defined so that
+  %
+  \[
+  \begin{array}{l}
+    \strat_5(s_0)(\stairs,\mu_3)=1\\
+    \strat_5(s_0\,\stairs\,s_4)(\panic,\mu_7)=\strat_5(s_0\,\stairs\,s_5)(\mobile,\mu_8)=1\\
+    \strat_5(s_0\,\stairs\,s_4\,\panic\,s_8)(\complete)=1\\
+    \strat_5(s_0\,\stairs\,s_5\,\mobile\,s_9)(\complete)=
+    \strat_5(s_0\,\stairs\,s_5\,\mobile\,s_{10})(\complete)=1.
+  \end{array}
+  \]
+  
+  For both $\modelex^1$ and $\modelex^2$,
+  $\{s_0\}\reach{\{\plan_1\}}_qG_{\goal}$ iff $q=0$, as expected from
+  \Cref{ex:running:plan-exec}.
+\end{example}
+
+In this new context, $\kh^q(\psi,\varphi)$ is reinterpreted so that
+there is an indistinguishable class $\plans\in\Unc$ such that for
+every state that satisfies $\psi$, $\varphi$ is reached with
+probability at least $q$ following any plan in $\plans$ with every
+$\plans$-compatible strategy.
+%
+Under this new concept, we call the logic $\PKhadapt$ and its
+semantics is captured in the next definition.
+
+\begin{definition}\label{def:semantics:PKhadapt}
+  Let $\model = \tup{\S,\Act,\ra,\Unc,\V}$ be a PLTSU and let $s\in\S$.  The
+  satisfiability relation $\models$ for $\PKhadapt$ is defined inductively 
+  as usual for the Boolean operators and
+  \[
+  \begin{array}{l@{\ \ \ }c@{\ \ \  }l}
+    \model, s \models \kh^q(\psi,\varphi) & \iffdef &  \text{there exists } {\plans \in \Unc}  %\\
+   % & & 
+   \text{ s.t. } {\truthset{\model}{\psi} \reach{\plans}_q \truthset{\model}{\varphi}}, 
+  \end{array}
+  \]    
+  where $\truthset{\model}{\chi} = \csetsc{s\in\S}{\model,s\models\chi}$.
+  %
+\end{definition}
+
+Notice that there is a \emph{universal} quantification on
+$\plans$-compatible strategies implicit in the ``$\inf$'' within
+expression
+$\truthset{\model}{\psi}\reach{\plans}_q\truthset{\model}{\varphi}$
+(see \cref{eq:plans:goal:q}).
+%
+This quantification parallels the universal quantification of plans in
+$\plans$ in \Cref{def:semantics:PKh}.
+%
+However, in \Cref{def:semantics:PKhadapt} plans in $\plans$ are
+neither existential nor universally quantified.  Instead they are
+\emph{probabilistically} quantified for each $\plans$-compatible
+strategy through expression $\Prob^\strat_s(\Succ(\plans,G))$ within
+\cref{eq:plans:goal:q}.
+
+\begin{example}\label{ex:running:pkhadapt}
+  For all $s\in\S$, $\modelex^1,s \models \kh^{0.95}(\init,\goal)$ since 
+  $\{s_0\}\reach{\plans_{4,5}}_{0.95}G_{\goal}$.
+  %
+  However, $\modelex^2,s \models \neg\kh^{0.95}(\init,\goal)$.  This
+  is a consequence of $\{s_0\}\reach{\{\plan_1\}}_qG_{\goal}$ iff
+  $q=0$ and $\{s_0\}\reach{\plans_{\star}}_qG_{\goal}$ iff $q\leq
+  0.91$, the latter being witnessed by $\plans_{\star}$-compatible
+  strategy $\strat_5$ (see \Cref{ex:running:plans-exec}).
+\end{example}
+
+
+Logics $\PKhunc$ and $\PKhadapt$ are not directly 
+%\raul{pongo 'directly' porque esto no es demo en terminos de expresividad.}
+related.
+%
+On the one hand
+$\modelex^1,s \models_\PKhadapt \kh^{0.95}(\init,\goal)$
+(see \Cref{ex:running:pkhadapt}) but
+$\modelex^1,s \models_\PKhunc \neg\kh^{0.95}(\init,\goal)$
+(see \Cref{ex:running:pkhunc}). 
+%
+(Subscripts in $\models$ distinguish the logic in which the formula holds.)
+%
+On the other hand, consider PLTSU $\modelex^3$ in \Cref{fig:counterexamples}
+with $\Unc_3=\{\{ab,ac\}\}$.  It is not hard to check that
+$\modelex^3,s \models_\PKhunc \kh^{0.5}(\init,\goal)$ but 
+$\modelex^3,s \models_\PKhadapt \neg\kh^{0.5}(\init,\goal)$.
+The second one is explained by an $\{ab,ac\}$-compatible strategy that
+always chooses wrongly: at state $s_1$ it chooses the $c$ transition
+while at state $s_2$ it chooses the $b$ transition.
+
+\begin{figure}
+  \centering%
+  \!\!%
+  \scalebox{0.86}{
+    \begin{tikzpicture}[on grid,auto,align at top]
+      \node[state] (s00)                                  {$s_0$};
+      \node[state] (s01) [below left=1.7 and 2 of s00]    {$s_1$};
+      \node[state] (s02) [below right=1.7 and 2 of s00]   {$s_2$};
+      \node[state] (s03) [below=2.3 of s01]               {$s_3$};
+      \node[state] (s04) [below=2.3 of s02]               {$s_4$};
+
+      \node (init) [above right=0.25 and 0.55 of s00] {\small $\init$};
+      \node (nok)  [below left=0.2 and 0.45 of s03]   {\normalsize $\fail$};
+      \node (ok)   [below right=0.2 and 0.45 of s04]  {\normalsize $\goal$};
+
+      \node[dot] (d1) [below=0.8 of s00]               {};
+      \node[dot] (d2) [below=0.8 of s01]               {};
+      \node[dot] (d3) [below right=0.8 and 1.2 of s01] {};
+      \node[dot] (d4) [below left=0.8 and 1.2 of s02]  {};
+      \node[dot] (d5) [below=0.8 of s02]               {};
+
+      \node (m1) [above left=0.1 and 0.3 of d1]  {$\mu_1$};
+      \node (m2) [below left=0.1 and 0.3 of d2]  {$\mu_2$};
+      \node (m3) [above right=0.3 and 0.1 of d3] {$\mu_3$};
+      \node (m4) [above left=0.3 and 0.1 of d4]  {$\mu_4$};
+      \node (m5) [below right=0.1 and 0.3 of d5] {$\mu_5$};
+
+      \path[-,line width=0.5pt]
+      (s00) edge [] node[right]          {\small $a$} (d1)
+      (s01) edge [] node[left]           {\small $b$} (d2)
+      (s01) edge [] node[right,yshift=3] {\small $c$} (d3)
+      (s02) edge [] node[left,yshift=3]  {\small $c$} (d4)
+      (s02) edge [] node[right]          {\small $b$} (d5)
+      ;
+
+      \path[-{Latex[length=2.2mm,width=1.4mm]},line width=0.5pt,dashed]
+      (d1) edge []              node[left,yshift=3]           {$0.5$} (s01)
+      (d1) edge []              node[right,yshift=3]          {$0.5$} (s02)
+      (d2) edge []              node[left]                    {$0.9$} (s03)
+      (d2) edge [bend right=18] node[right,pos=0.02,yshift=2] {$0.1$} (s04)
+      (d3) edge []              node[right,pos=0.3]           {$0.1$} (s03)
+      (d3) edge []              node[right,pos=0.03,yshift=2] {$0.9$} (s04)
+      (d4) edge []              node[left,pos=0.03,yshift=2]  {$0.9$} (s03)
+      (d4) edge []              node[left,,pos=0.3]           {$0.1$} (s04)
+      (d5) edge [bend left=18]  node[left,pos=0.02,yshift=2]  {$0.1$} (s03)
+      (d5) edge []              node[right]                   {$0.9$} (s04)
+      ;
+
+      \node (caption) [below=4.7 of s00] {\normalsize $\modelex^3$};
+      
+    \end{tikzpicture}
+  }\quad\;
+  \scalebox{0.86}{
+    \begin{tikzpicture}[on grid,auto,align at top]
+      \node[state] (s00)                                {$s_0$};
+      \node[state] (s01) [right=1.6 of s00]             {$s_1$};
+      \node[state] (s02) [below=2 of s00]               {$s_2$};
+      \node[state] (s03) [below=2 of s01]               {$s_3$};
+      \node[state] (s04) [below right=2 and 0.8 of s02] {$s_4$};
+
+      \node (init) [above left=0.25 and 0.55 of s00]  {\small $\init$};
+      \node (init) [above right=0.25 and 0.55 of s01] {\small $\init$};
+      \node (ok)   [below right=0.2 and 0.45 of s04]  {\normalsize $\goal$};
+
+      \node[dot] (d1) [below=1 of s00]               {};
+      \node[dot] (d2) [below=1 of s01]               {};
+      \node[dot] (d3) [below right=1 and 0.4 of s02] {};
+      \node[dot] (d4) [below left=1 and 0.4 of s03]  {};
+
+      \node (m1) [left=0.3 of d1]  {$\mu_1$};
+      \node (m2) [right=0.3 of d2] {$\mu_2$};
+      \node (m3) [left=0.3 of d3]  {$\mu_3$};
+      \node (m4) [right=0.3 of d4] {$\mu_4$};
+
+      \path[-,line width=0.5pt]
+      (s00) edge [] node[left]  {\small $a$} (d1)
+      (s01) edge [] node[right] {\small $b$} (d2)
+      (s02) edge [] node[left]  {\small $b$} (d3)
+      (s03) edge [] node[right] {\small $a$} (d4)
+      ;
+
+      \path[-{Latex[length=2.2mm,width=1.4mm]},line width=0.5pt,dashed]
+      (d1) edge [] node[left]  {$1$} (s02)
+      (d2) edge [] node[right] {$1$} (s03)
+      (d3) edge [] node[left]  {$1$} (s04)
+      (d4) edge [] node[right] {$1$} (s04)
+      ;
+      
+      \node (caption) [below=0.7 of s04] {\normalsize $\modelex^4$};
+
+    \end{tikzpicture}
+  }
+  
+  \caption{Counterexamples.}\label{fig:counterexamples}
+
+\end{figure}
+
+\red{However, under certain circumstances, $\PKhunc$ and $\PKhadapt$ coincide. This is particularly the case whenever the perception of the agent contains only singletons. % of basic actions. 
+We call this class $\smodel$ (with NU standing for `no uncertainty', following the terminology from~\cite{AFSVQ25}), and define formally:
+\[ 
+    \smodel := \set{\model=\tup{\S,\Act,\ra,\Unc,\V} \text{ is a PLTSU} \mid \plans=\set{\plan} \text{ with $\plan\in\Act^*$, for all $\plans\in\Unc$}}.
+\]
+This result is of interest since completeness will be established over this class of models; hence, the result will hold for both logics automatically.
+%
+\begin{lemma}
+    \label{lemma:adapt-not-adapt}
+    Let $\model=\tup{\S,\Act,\ra,\Unc,\V}$ be a PLTSU such that $\model\in\smodel$. % with $\plan\in\Act$. 
+    Then, for all $\Khlogic$ formula $\varphi$, we have $\model,s\models_{\PKhadapt}\varphi$ iff $\model,s\models_{\PKhunc}\varphi$. 
+    %\raul{La condicion de the cada singleton es una accion atomica, creo que no hace falta. Ver con Pedro.}
+\end{lemma}
+\begin{proof}
+    The proof proceeds by structural induction on $\varphi$. Boolean cases are direct. The interesting case is whenever $\varphi=\kh^q(\psi,\chi)$. By the inductive hypothesis, $\model,s\models_{\PKhadapt}\psi$ iff $\model,s\models_{\PKhunc}\psi$, and 
+    $\model,s\models_{\PKhadapt}\chi$ iff $\model,s\models_{\PKhunc}\chi$. Thus, it all boils down to prove that, given $\plans\in\Unc$, and sets $A,G\subseteq \S$, the following holds:
+    \[
+       \text{for all }\plan\in\plans, \ A\reach{\plan}_q G  \text{ iff }
+        A \reach{\plans}_q G,
+    \]
+    i.e., we need to prove that for all $s\in A$, 
+    \[
+          \text{for all }\plan\in\plans, \   \inf_{\strat \in\Comp(\plan)}\Prob^\strat_s(\Succ(\plan,G)) \geq q \text{ iff }
+            \inf_{\strat \in\Comp(\plans)}\Prob^\strat_s(\Succ(\plans,G)) \geq q,
+    \]
+    which follows since $\plans$ is a singleton. Thus, by instantiating $A$ and $G$ with $\truthset{\model}{\psi}$ and $\truthset{\model}{\chi}$, respectively, the proof is concluded.
+\end{proof}
+}
+% It is also the case that $\Khunc$ is not as strongly related to
+% $\PKhadapt$ as it is to $\PKhunc$.  Indeed, consider LTSU
+% $\modelex^4$ in \Cref{fig:counterexamples} with
+% $\Unc_4=\{\{ab,ba\}\}$.
+% %
+% Then $\modelex^4,s \models_\PKhadapt \kh^1(\init,\goal)$ but
+% $\modelex^4,s \models_\Khunc \neg\kh(\init,\goal)$.
+% %
+% However, for an $\PKhadapt$ formula $\varphi$ in which $\kh^q$ does
+% not appear in the scope of a negation, if $\fgetprob(\varphi)$
+% holds in an LTSU under $\Khunc$, then $\varphi$ holds in the same LTSU
+% under $\PKhadapt$.
+%
+
+% We show this after presenting the next lemma.
+
+% \begin{lemma}\label{lm:plan:plans}
+%   For every LTSU $\model$ with perception $\Unc$, $s\in\S$,
+%   and $\plans\in\Unc$,
+%   \begin{enumerate}
+%   \item\label{lm:plan:plans:i}%
+%     if $\inf_{\strat\in\Comp(\plan)}\Prob^\strat_s(\Succ(\plan,G))=1$
+%     for all $\plan\in\plans$, then
+%     $\inf_{\strat\in\Comp(\plans)}\Prob^\strat_s(\Succ(\plans,G))=1$; and
+%   \item\label{lm:plan:plans:ii}%
+%     for all $A,G\subseteq\S$ if $A\reach{\plan}_1G$ for all
+%     $\plan\in\plans$, $A\reach{\plans}_1G$.
+%   \end{enumerate}
+
+% \end{lemma}
+% %
+% \begin{proof}[Proof sketch.]
+%   The proof of \cref{lm:plan:plans:i} follows by assuming that there
+%   exist $\strat\in\Comp(\plans)$ and $\rho\in\execf$ with
+%   $\Prob^\strat_s(\{\rho\complete\})>0$ and either
+%   $\bar{\rho}\notin\plans$ or $\last(\rho)\notin G$ and deriving from
+%   $\strat$ a $\plan$-compatible strategy $\strat^\star$ with
+%   $\plan\in\plans$ such that
+%   $\Prob^{\strat^\star}_s(\Succ(\plan,G))=0$ contradicting the
+%   assumption.
+% %
+%   \Cref{lm:plan:plans:ii} follows directly from \cref{lm:plan:plans:i}.
+% \end{proof}
+
+
+% \begin{proposition}\label{prop:Khunc:PKhadapt}
+%   Let $\chi\in\PKhadapt$ so that no operator $\kh^q$ appears in the
+%   scope of $\neg$.  For all LTSU $\model$
+%   %$\model = \tup{\S,\Act,\ra,\Unc,\V}$
+%   and $s\in\S$, $\model,s\models\fgetprob(\chi)$ implies
+%   $\model,s\models\chi$.
+% \end{proposition}
+% %
+% \begin{proof}
+%   The proof follows by distinguishing the cases in which $\chi$
+%   contains some $\kh^q$ operator or it does not.
+%   %
+%   If $\chi$ does not contain $\kh^q$, then straightforwardly
+%   $\model,s\models\fgetprob(\chi)$ iff $\model,s\models\chi$ by
+%   structural induction.
+
+%   The case in which $\chi$ contains $\kh^q$ also
+%   follows by structural induction.  In particular,
+%   the case $\chi=\kh^q(\psi,\varphi)$ follows from
+%   \Cref{lm:plan:plans} (\cref{lm:plan:plans:i}) and
+%   \Cref{prop:nonprob:prob} (\cref{prop:nonprob:prob:ii}).
+% \end{proof}
+

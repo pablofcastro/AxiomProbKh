@@ -1,0 +1,476 @@
+\section{Axiomatization}
+\label{sec:pkhaxiom}
+
+
+%Furthermore, we can prove that 
+
+We start this section by investigating a property regarding the expressivity of the logics presented in the previous section, that in fact will establish some limits in the axiomatizability of the logics. Precisely, we will show here that 
+all our logics 
+%$\PKhunc$ and $\PKhadapt$ 
+are not compact, and therefore 
+%the axiomatic system $\PKhaxiom$ is not 
+there is no strongly complete axiomatization for them. Recall that a logic is compact when every set of formulas $\Gamma$ is satisfiable iff every finite subset of $\Gamma$ is satisfiable.
+
+\begin{theorem} \label{th:non-compactness}
+The logics $\PKh$, $\PKhunc$ and $\PKhadapt$ are not compact. % both over $\Rat$ and $\Real$.
+\end{theorem}
+\begin{proof}
+The proof proceeds by showing an infinite set of formulas that has no model, but for which all finite subsets have a model, thus contradicting compactness. 
+
+First, we prove the result for $\PKhunc$. Consider the set of formulas: 
+$\Gamma = \{\kh^{n/2n+1}(p,t) \mid n \in \mathbb{N} \text{ and } n \geq 1\} \cup \{\neg \kh^{1/2}(p,t)\}$. Let us prove that $\Gamma$ has no model.
+A simple analysis show that the succession $\{\frac{n}{2n+1} \mid  n \in \mathbb{N} \text{ and } n \geq 1 \}$
+converges to $1/2$. Furthermore, for any model $\model$ s.t. $\model \models \Gamma$ we should have
+$\model \not\models \kh^{1/2}(p,t)$, and this means that for all $\Pi \in U$ there is  
+$\pi \in \Pi$ s.t. $ \inf_{\strat \in\Comp(\plan)}\Prob^\strat_s(\Succ(\plan,\truthset{\model}{t})) < \frac{1}{2}$ for all
+$s \in \truthset{\model}{p}$. Thus letting $\lambda = \frac{(\inf_{\strat \in\Comp(\plan)}\Prob^\strat_s(\Succ(\plan,\truthset{\model}{t})) - 1/2)}{2}$, we get also
+$\inf_{\strat \in\Comp(\plan)}\Prob^\strat_s(\Succ(\plan,\truthset{\model}{t})) < \frac{1}{2} - \lambda$, for all $s \in \truthset{\model}{p}$. By definition of $\kh$ this means that $\model \not\models \kh^{\frac{1}{2}-\lambda}(p,t)$ ($\dag$), but by definition of convergence there must be an $n_0$ s.t. $\frac{1}{2} - \frac{n_0}{2n_0+1} < \lambda$, thus $ \frac{n_0}{2n_0+1} > \frac{1}{2} - \lambda$ ($\ddagger$). Taking into account our assumption we get $\model \models \kh^{\frac{n_0}{2n_0+1}}(p,t)$, but due to ($\ddagger$) and Axiom~$\axm{KhMon}$ we get $\model \models \kh^{\frac{1}{2}-\lambda}(p,t)$ which contradicts ($\dag$), thus $\model \not\models \Gamma$. 
+
+It remains to show that every finite subset $\Gamma_0\subseteq\Gamma$ is satisfiable. Notice that if $\neg \kh^{1/2}(p,t)\notin\Gamma_0$, then $\Gamma_0$ is trivially satisfiable. Otherwise, notice that since $\Gamma_0$ is finite, there is some $n_0$ for which $\kh^{n_0/2n_0+1}(p,t)\notin\Gamma_0$. Moreover, this implies that $\kh^{m/2m+1}(p,t)\notin\Gamma_0$, for all $m>n_0$. Thus, we can consider a model $\model_0$ consisting of states $w, w', w''$, $\Act = \{a\}$, $\Unc = \{\{a\}\}$, and $\rightarrow = \{(w,a, \Delta_{w})\}$ where $\Delta_{w}(w') = (n_0-1)/2(n_0-1)+1$,  $\Delta_{w}(w'') = 1- ((n_0-1)/2(n_0-1)+1)$ and 
+$\V(w) = \{p\}$, $\V(w') = \{t\}$, $\V(w'') = \emptyset$. It is straightforward to check that  $\model_0\models\Gamma_0$.
+
+% From this fact and using the semantics it is easy to see that $\Gamma_0$ is satisfiable, and therefore the result follows.
+
+% Finally, notice that all the argument proceeds by constructing formulas $\kh^q(p,t)$ where $q\in\Rat$. Thus the result follows for $\Rat$ and consequently it is immediate for $\Real$.
+
+For the logic $\PKhadapt$ the argument is similar. Consider also the set $\Gamma$ as defined above. Again, 
+for any model $\model$ s.t. $\model \models \Gamma$ we should have
+$\model \not\models \kh^{1/2}(p,t)$, which means that for all $\Pi \in\Unc$ we have $ \inf_{\strat \in\Comp(\Pi)}\Prob^\strat_s(\Succ(\Pi,\truthset{\model}{t})) < \frac{1}{2}$ for all
+$s \in \truthset{\model}{p}$. Consider $\lambda$ as above, thus we get 
+$\model \models \kh^{\frac{1}{2}-\lambda}(p,t)$ and $\model \not \models \kh^{\frac{1}{2}-\lambda}(p,t)$, a contradiction. The construction of the model for every finite subset is the same as the case before.
+
+Finally, we prove the result for $\PKh$. Again, for any model $\model$ s.t. $\model \models \Gamma$ we should have
+$\model \not\models \kh^{1/2}(p,t)$, and this means that for all $\plan \in \Act^*$ we have $ \inf_{\strat \in\Comp(\plan)}\Prob^\strat_s(\Succ(\plan,\truthset{\model}{t})) < \frac{1}{2}$ for all
+$s \in \truthset{\model}{p}$. As before, we can set $\lambda$ such that $\model \models \kh^{\frac{1}{2}-\lambda}(p,t)$ and $\model \not \models \kh^{\frac{1}{2}-\lambda}(p,t)$ obtaining a contradiction. Note that the model the PLTS associated to $\model_0$ constructed above does the job to prove that every $\Gamma_0$ is satisfiable.
+\end{proof}
+
+A standard argument shows that non-compactness implies that axiomatic systems for $\PKh$, $\PKhunc$ and $\PKhadapt$ cannot strongly complete.
+
+\begin{corollary} 
+There is no strongly complete axiomatization for $\PKh$, $\PKhunc$ and $\PKhadapt$.
+\end{corollary}
+
+However, as we will show in the forthcoming sections, we can still obtain weakly complete axiom systems for all the logics in~\Cref{sec:prob}.
+
+\subsection{Knowing-How with Perceptions}
+
+In this section, we investigate an axiom system for the logics $\PKhunc$ and $\PKhadapt$. Along the section we will use the semantics $\PKhunc$, and refer to such semantics whenever we use the satisfaction relation~$\models$. However, by making use of~\Cref{lemma:adapt-not-adapt} and some properties of the forthcoming constructions, all the results transfer to $\PKhadapt$. Notice that in what follows, we assume that $q$ in formulas $\kh^q(\varphi,\psi)$ is such that $q\in\Rat$.
+
+% \red{Notice also we did not make a distinction whenever $q$ is in $\Rat$ or $\Real$, in a formula $\kh^q(\varphi,\psi)$. Even though the results apply to both cases, we will assume $q\in\Rat$, since this is the most used convention in practice.}
+
+First of all, let us define $\A\varphi := \kh^1(\neg\varphi,\bot)$. The following lemma establishes that the operator~$\A$ behaves exactly as the universal modality (see, e.g.,~\cite{GorankoP92}).
+
+\begin{lemma}
+    $\model,s\models\A\varphi$ iff for all $t$, $\model,t\models\varphi$.
+\end{lemma}
+\begin{proof}
+Notice that $\truthset{\model}{\bot}=\emptyset$, thus $\Prob^\strat_s(\Succ(\plans,\truthset{\model}{\bot}))=0$. The only way to guarantee that for all $s\in\truthset{\model}{\neg\varphi}$,  
+  $\inf_{\strat \in\Comp(\plans)}\Prob^\strat_s(\Succ(\plans,\truthset{\model}{\bot})) =1$ (actually, we can replace $1$ by any $q>0$), is if $\truthset{\model}{\neg\varphi}=\emptyset$, i.e., $\truthset{\model}{\varphi}=\S$, as wanted.
+\end{proof}
+
+\begin{table}[t]
+  \begin{tabular}{l@{\quad \quad  }l@{\quad}l}
+    \toprule
+    $\mbox{Axioms}$
+    & $\axm{Taut}$  & $\vdash \varphi \mbox{ for $\varphi$ a propositional tautology}$ \\
+    & $\axm{DistA}$ & $\vdash \A(\varphi\ra\psi) \ra (\A\varphi \ra \A\psi)$ \\
+    & $\axm{TA}$    & $\vdash \A\varphi \ra \varphi$ \\
+    & $\axm{4KhA}$  & $\vdash \kh^q(\psi,\varphi) \ra \A\kh^q(\psi,\varphi)$ \\
+    & $\axm{5KhA}$  & $\vdash \neg\kh^q(\psi,\varphi) \ra \A\neg\kh^q(\psi,\varphi)$ \\
+    & $\axm{KhA}$  & $\vdash \A(\psi\ra\chi) \wedge \kh^q(\chi,\theta) \wedge \A(\theta\ra\varphi) \ra \kh^q(\psi,\varphi)$ \\
+    % & \red{\axm{KhSup}}  & \red{$\vdash \kh^q(\varphi,\psi) \wedge \neg\kh^{1-q}(\varphi,\psi) \ra \neg\kh^{q'}(\varphi,\psi)$, for all $q'>q$ }\\
+    % & \blue{\axm{KhSup}} & \blue{$\vdash \kh^q(\varphi,\psi) \wedge \neg\kh^{q+q'}(\varphi,\psi) \ra \kh^{1-(q+q')}(\varphi,\psi)$} \\
+    % & \blue{\axm{AltKhSup}}  & \blue{$\vdash \kh^q(\varphi,\psi) \wedge \kh^{q'}(\varphi,\psi) \ra \kh^{1-q}(\varphi,\psi)$, for all $q'>q$ }\\
+    & \red{$\axm{KhComp}$}  & \red{$\vdash \E\varphi \wedge \A\psi \ra \neg\kh^{q}(\varphi,\neg\psi)$} \\
+    & $\axm{KhUniv}$  & $\vdash \kh^q(\varphi,\psi) \wedge \A\psi \ra \kh^{1}(\varphi,\psi)$ \\
+    & $\axm{KhMon}$ & $\vdash \kh^{q+q'}(\varphi,\psi) \ra \kh^{q}(\varphi,\psi)$ \\    
+    % & \axm{Gen} & $\vdash \kh_i(\psi,\varphi) \lra \kh_{\set{i}}(\psi,\varphi)$ \\
+    \midrule
+    \mbox{Rules}
+    &  $\axm{MP}$   & $\mbox{From $\vdash \varphi$ and $\vdash \varphi \rightarrow \psi$ infer $\vdash \psi$ }$ \\
+    &  $\axm{NecA}$ & $\mbox{From $\vdash \varphi$ infer $\vdash \A\varphi$}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Axiom System $\PKhaxiom$.}\label{tab:khaxiomp}
+\end{table}
+\bigraul{el axioma KhComp no se usa?}
+
+\begin{lemma}
+\label{lemma:derivable-perception}
+The following formulas are derivable in $\PKhaxiom$:
+\begin{enumerate}
+    \item $\axm{SCond}$: $\vdash\A\neg\varphi\ra\kh^1(\varphi,\psi)$,
+    \item $\axm{KhE}$: $\vdash (\E\varphi\wedge\kh^q(\varphi,\psi))\ra\E\psi$
+    % \item $\kh^1(\bot,\bot)$,
+    % \item $\kh^1(\bot,\varphi)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Follow as in the non-probabilistic case (see~\cite{AFSVQ25,AFSV26}).
+\end{proof}
+Let us proceed to introduce some standard terminology for proving completeness. 
+We write $\Gamma\vdash\varphi$ whenever the formula $\varphi$ has a finite proof from $\Gamma$ in a corresponding axiom system. If $\emptyset\vdash\varphi$, we simply write $\vdash\varphi$, and $\varphi$ is called a \emph{theorem}. 
+A set of formulas $\Gamma$ is \emph{consistent} whenever $\Gamma\nvdash\bot$, and it is a \emph{maximal consistent set (MCS)} if, in addition, for every formula $\varphi$, either $\varphi\in\Gamma$ or $\neg\varphi\in\Gamma$. Finally, define  $\Gamma_{\mid\A}=\set{\A\varphi\mid \A\varphi\in\Gamma}$, and $\Gamma_{\mid\kh}=\set{\kh^{q}(\varphi,\psi)\mid \kh^{q}(\varphi,\psi)\in\Gamma}$.
+
+\begin{definition}\label{def:canonical-se}
+    Let $\Gamma$ be a MCS, the \emph{canonical model} $\model^\Gamma = \tup{\S^\Gamma,\Act^\Gamma,\ra^\Gamma,\Unc^\Gamma,\V^\Gamma}$ is such that:
+    \begin{itemize}
+        \item $\S^\Gamma = \set{\Delta \mid \Delta \text{ is a MCS and } \Delta_{\mid\A}=\Gamma_{\mid\A}}$.
+        \item $\Act^\Gamma = \set{(\varphi,\psi,q) \mid \kh^q(\varphi,\psi)\in\Gamma}$.
+        %$ \text{ and } q=\sup\set{q'\mid \kh^{q'}(\varphi,\psi)\in\Gamma}}$. 
+        %\raul{to be checked: if $\neg\kh^q(\varphi,\psi)\in\Gamma$, for all $q>0$, I think it is ok to not put $(\varphi,\psi)$, but maybe not.}
+
+        % \bigraul{Para la relacion de accesibilidad hay que poner una flecha con $q$ a la post, y una con $1-q$ a la negacion de la post. Para que funcione todo, agregar una $\mu$ distinta con un $1$ para la post. Esto no afecta el infimo, y elimina esa transicion como testigo para la negacion de la post}
+
+       % \item $\Delta\reachg{\Gamma}{(\varphi,\psi,q)}\mu^{(\varphi,\psi,q)}_{\Delta'}$, for all $\Delta,\Delta'\in\S^\Gamma$ such that $\varphi\in\Delta$, $\psi\in\Delta'$, and where $\mu^{(\varphi,\psi,q)}_{\Delta'}(\Delta')=q$, and $\mu^{(\varphi,\psi,q)}_{\Delta'}(\Delta'')=1-q$ for some $\Delta''\in\S^\Gamma$ such that $\neg\psi\in\Delta''$. 
+       %\raul{Dejar claro que pasa cuando tal $\Delta''$ no existe? creo que eso significa que el $q=1$}
+
+        % Alternative: 
+        \item $\Delta\reachg{\Gamma}{(\varphi,\psi,q)}\mu^{(\varphi,\psi,q)}_{\Delta',\Delta''}$, for all $\Delta,\Delta',\Delta''\in\S^\Gamma$ 
+        \red{and $(\varphi,\psi,q)\in\Act^\Gamma$ such that $(\varphi,\psi,1)\notin\Act^\Gamma$, }
+        $\varphi\in\Delta$, $\psi\in\Delta'$, $\neg\psi\in\Delta''$, and where $\mu^{(\varphi,\psi,q)}_{\Delta',\Delta''}(\Delta')=q$, and $\mu^{(\varphi,\psi,q)}_{\Delta',\Delta''}(\Delta'')=1-q$.
+        
+        \item $\Delta\reachg{\Gamma}{(\varphi,\psi,q)}\mu^{(\varphi,\psi,q)}_{\Delta'}$, for all $\Delta,\Delta'\in\S^\Gamma$ such that $\varphi\in\Delta$, $\psi\in\Delta'$, and where $\mu^{(\varphi,\psi,q)}_{\Delta'}(\Delta')=1$.
+        
+        % \item if $\kh^1(\varphi,\psi)\in\Gamma$, then $\Delta\reachg{\Gamma}{(\varphi,\psi)}\mu_{\Delta'}$ for all $\Delta,\Delta'$ such that $\varphi\in\Delta$, $\psi\in\Delta'$, and where $\mu_{\Delta'}(\Delta')=1$.
+        % \item if $\kh^q(\varphi,\psi)\in\Gamma$, where $q=\max\set{q'\mid \kh^{q'}(\varphi,\psi)\in\Gamma}$, then $\Delta\reachg{\Gamma}{(\varphi,\psi)}\mu_{\Delta'}$ for all $\Delta,\Delta'$ such that $\varphi\in\Delta$, $\psi\in\Delta'$, and where $\mu_{\Delta'}(\Delta')=q$ and $\mu_{\Delta'}(\Delta'')=1-q$, for some $\Delta''$ such that $\neg\psi\in\Delta''$.
+        % \item $\R^\Gamma\eqdef\bigcup_{(\varphi,\psi)\in\ACT^\Gamma} \R^\Gamma_{(\varphi,\psi)}$, where $\R^\Gamma_{(\varphi,\psi)}\eqdef \set{(\Delta,\Delta')\in\S^\Gamma\times\S^\Gamma \mid \pdiam\pbox\varphi\in\Delta \text{ and }\psi\in\Delta'}$,
+        \item $\Unc^\Gamma=\set{\set{(\varphi,\psi,q)} \mid (\varphi,\psi,q)\in\Act^\Gamma}$.
+        \item $\V^\Gamma(p) = \set{\Delta\in\S^\Gamma \mid p\in\Delta}$, for each $p\in\Prop$.
+    \end{itemize}
+\end{definition}
+
+The definition of $\cmodel$ above follows the standard approach in knowing-how logics, except for the novel definition of the accessibility relations, which deserves some comments. First, $\Delta\reachg{\Gamma}{(\varphi,\psi,q)}\mu^{(\varphi,\psi,q)}_{\Delta',\Delta''}$ ensures that the action $(\varphi,\psi,q)$ is a valid witness for $\kh^q(\varphi,\psi)$ by assigning probability $1-q$ to successors that falsify the postcondition $\psi$, thereby guaranteeing the required probability~$q$. However, this relation alone may introduce an unwanted witness for $\kh^{1-q}(\varphi,\neg\psi)$. To prevent this, we additionally introduce $\Delta\reachg{\Gamma}{(\varphi,\psi,q)}\mu^{(\varphi,\psi,q)}_{\Delta'}$, which ensures that the $\inf$ condition is satisfied for this witness. Whenever $q=1$, the latter suffices to enforce the intended witness.
+
+\begin{proposition}\label{prop:all}
+    \label{prop:bridge}
+    If $\varphi\in\Delta$, for all $\Delta\in\S^\Gamma$, then $\A\varphi\in\Delta$, for all $\Delta\in\S^\Gamma$.
+\end{proposition}
+\begin{proof}
+    The proof follows exactly as in~\cite{AFSVQ21,AFSVQ25}.
+\end{proof}
+
+\begin{proposition}
+    \label{prop:eqkhp}
+    For all $\Delta_1,\Delta_2\in\S^\Gamma$, it holds that $(\Delta_1)_{\mid\kh}=(\Delta_2)_{\mid\kh}$ and $(\Delta_1)_{\mid\A}=(\Delta_2)_{\mid\A}$.
+\end{proposition}
+\begin{proof}
+    By axioms $\axm{4KhA}$ and $\axm{5KhA}$.
+\end{proof}
+
+We established the canonical model is indeed a well-formed PLTSU in the next lemma.
+
+\begin{lemma}
+\label{lemma:well-defined-pltsu}
+    $\model^\Gamma$ is a well-defined PLTSU.
+\end{lemma}
+\begin{proof}
+   First, it is clear that $\S^\Gamma\neq\emptyset$, as e.g. $\Gamma\in\S^\Gamma$ (and such $\Gamma$ exists). Also notice that $\Act^\Gamma\neq\emptyset$, as $\A\varphi=\kh^1(\neg\varphi,\bot)\in\Gamma$, for all propositional tautology $\varphi$, by $\axm{NecA}$. Moreover, this guarantees that exists $\plans=\set{(\neg\varphi,\bot,1)}\in\Unc$, thus $\Unc\neq\emptyset$. That $\Unc$ defines a partition over the elements of $\Act^\Gamma$ follows since each $\plans\in\Unc$ is a singleton, and they are all pairwise disjoint. Also, $\emptyset\notin\Unc$. It remains to guarantee that $\reachg{\Gamma}{(\varphi,\psi,q)}$ is well-defined, in particular, that respective $\Delta,\Delta',\Delta''$ exist in all cases. It is direct for $\Delta$ and $\Delta'$, but notice that $\Delta''$ may not exist in $\mu^{(\varphi,\psi,q)}_{\Delta'}$. However, if this is the case,
+   $\psi\in\Delta$, for all $\Delta\in\S^\Gamma$. By~\Cref{prop:all}, $\A\psi\in\Delta$, thus $\A\psi\in\Gamma$,  by~\Cref{prop:eqkhp}. Hence, by $\axm{KhUniv}$, $\kh^1(\varphi,\psi)\in\Gamma$, therefore the transition is well-defined. 
+\end{proof}
+
+\begin{proposition}
+    \label{prop:khin}
+    If $\reachg{\Gamma}{(\varphi,\psi,q)}\neq\emptyset$ implies $\kh^{q'}(\varphi,\psi)\in\Gamma$, for all $0<q'\leq q$.
+\end{proposition} \raul{chequear cuando la usamos}
+\begin{proof}
+    By definition of  $\reachg{\Gamma}{(\varphi,\psi,q)}\neq\emptyset$, it only exists if $\kh^q(\varphi,\psi)\in\Gamma$. % and $q=\sup\set{q'\mid \kh^{q'}(\varphi,\psi)\in\Gamma}$. 
+    By axiom $\axm{KhMon}$, we have that $\kh^{q}(\varphi,\psi)\in\Gamma$ implies $\kh^{q'}(\varphi,\psi)\in\Gamma$, for all $q'<q$.
+\end{proof}
+
+
+
+% \begin{proposition}
+%  If $\Delta\reachg{\Gamma}{(\varphi,\psi,q)}$, then for all $\Delta'\in\S^\Gamma$ such that $\psi\in\Delta'$,
+%    \begin{enumerate}
+%     \item there exists $\mu$ with $\mu(\Delta')=q$, such that $\Delta\reachg{\Gamma}{(\varphi,\psi,q)}\mu$; and
+%     \item there exists $\mu$ with $\mu(\Delta')=1$, such that $\Delta\reachg{\Gamma}{(\varphi,\psi,q)}\mu$. 
+%     \end{enumerate}
+%     \raul{not sure if it's exactly this. Tampoco lo usamos}
+% \end{proposition}
+
+
+\begin{proposition}\label{prop:all-imply}
+    Suppose that for all $\Delta\in\S^\Gamma$ such that $\varphi\in\Delta$, we have $\Delta\reachg{\Gamma}{(\varphi',\psi',q)}$. Then, $\A(\varphi\ra\varphi')\in\Delta$, for all $\Delta\in\S^\Gamma$.  
+\end{proposition}
+\begin{proof}
+Notice that if $\Delta\reachg{\Gamma}{(\varphi',\psi',q)}\mu$, for some $\mu$, it means that $\varphi'\in\Delta'$. Then, we have that for all $\Delta\in\S^\Gamma$ such that $\varphi\in\Delta$, it holds that $\varphi'\in\Delta$. Thus, $\varphi\ra\varphi'\in\Delta$, for all $\Delta$, therefore $\A(\varphi\ra\varphi')\in\Delta$, for all $\Delta$ (by~\Cref{prop:all}).
+\end{proof}
+% \red{\begin{lemma}
+%     Let $\kh^{q'}(\varphi,\psi)\in\Gamma$ and $q=\sup\set{q'\mid \kh^{q'}(\varphi,\psi)\in\Gamma}$. Then, for all $\Delta\in\S^\Gamma$ such that $\varphi\in\Delta$, we have
+%     \[
+%         \sup_{(\varphi',\psi',q')\in\Act^\Gamma, \varphi\in\Delta}
+%         \inf \set{\mu(\set{\Delta'\mid\psi\in\Delta'}) \mid \Delta\reachg{\Gamma}{(\varphi'\psi',q')}\mu} = q,
+%     \]
+%     where, for a set $S$, $\mu(S)=\sum_{s\in S} \mu(s)$.
+% \end{lemma}}
+
+
+\begin{lemma}[Truth Lemma]\label{lemma:pkh-truthlemma}
+    Let $\Gamma$ be a MCS, and $\model^\Gamma = \tup{\S^\Gamma,\Act^\Gamma,\ra^\Gamma,\Unc^\Gamma,\V^\Gamma}$ its canonical model. Then, for all $\Delta\in\S^\Gamma$ and all formulas $\varphi$, 
+    \[ 
+        \model^\Gamma,\Delta\models\varphi \iff \varphi\in\Delta.
+    \]
+\end{lemma}
+\begin{proof}
+    The proof proceeds by structural induction on $\varphi$. The base case with $\varphi=p\in\Prop$ follows trivially, while the Boolean cases follow by IH. Let us focus on the case $\varphi=\kh^q(\psi,\chi)$.
+    \begin{description}
+        \item[$\Rightarrow)$] Suppose $\model^\Gamma,\Delta\models\kh^q(\psi,\chi)$. This is the case whenever there exists $\plans\in\Unc^\Gamma$ s.t. $\truthset{\model^\Gamma}{\psi}\reach{\plans}_q \truthset{\model^\Gamma}{\chi}$.
+        We need to consider two cases:
+
+        \noindent \underline{Case $\truthset{\model^\Gamma}{\psi}=\emptyset$:}
+        Then, for all $\Delta\in\S^\Gamma$, it holds that $\Delta\notin\truthset{\model^\Gamma}{\psi}$. By IH, we get $\psi\notin\Delta$, which by maximal consistency of $\Delta$, means $\neg\psi\in\Delta$. By~\Cref{prop:all}, $\A\neg\psi\in\Delta$, 
+        %since $\Delta_{\mid\A}=\Gamma_{\mid\A}$, we get $\A\neg\varphi\in\Gamma$. 
+        thus, by $\axm{SCond}$, we get $\kh^1(\psi,\chi)\in\Delta$, and by $\axm{KhMon}$, $\kh^q(\psi,\chi)\in\Delta$. 
+
+        \smallskip
+        \noindent \underline{Case $\truthset{\model^\Gamma}{\psi}\neq\emptyset$:}
+        Notice by the definition of $\Unc^\Gamma$, $\plans$ must be of the form $\set{(\psi',\chi',q')}$, and such that $\kh^{q'}(\psi',\chi')\in\Gamma$. 
+        %Moreover, this implies that $\Delta\reachg{\Gamma}{(\psi,\chi',q')}$.
+
+        Also notice that for all $\Delta\in\S^\Gamma$, we have $\model^\Gamma,\Delta\models\psi$ iff (by IH) $\psi\in\Delta$. In order to complete the proof, we need to establish the following facts:
+        \begin{enumerate}
+            \item $\A(\psi\ra\psi')\in\Delta$. This follows by~\Cref{prop:all-imply}, since for all $\Delta$ s.t.  $\psi\in\Delta$, we have that $\Delta\reachg{\Gamma}{(\psi',\chi',q')}$. 
+
+            \item $\kh^{q'}(\psi',\chi')\in\Delta$, since $\Delta_{\mid\kh}=\Gamma_{\mid\kh}$. 
+
+            \item $\A(\chi'\ra\chi)\in\Delta'$, for all $\Delta'\in\S^\Gamma$. Notice that if $\chi'\ra\chi\in\Delta'$, for all $\Delta'$, this follows by~\Cref{prop:all}. Let us show this fact.
+
+            Notice that, by definition of $\reachg{\Gamma}{(\psi',\chi',q')}$, \red{and assuming $(\psi',\chi',1)\notin\Act^\Gamma$,} we have that:
+            \begin{itemize}[$(\otimes)$]
+                \item  $\Delta\reachg{\Gamma}{(\psi',\chi',q')}\mu^{(\psi',\chi',q')}_{\Delta',\Delta''}$, for all $\Delta,\Delta',\Delta''\in\S^\Gamma$ such that $\psi'\in\Delta$, $\chi'\in\Delta'$, $\neg\chi'\in\Delta''$, and where $\mu^{(\psi',\chi',q')}_{\Delta',\Delta''}(\Delta')=q'$, and $\mu^{(\psi',\chi',q')}_{\Delta',\Delta''}(\Delta'')=1-q'$. 
+                
+                % \item $\Delta\reachg{\Gamma}{(\varphi,\psi,q)}\mu^{(\varphi,\psi,q)}_{\Delta'}$, for all $\Delta,\Delta'\in\S^\Gamma$ such that $\varphi\in\Delta$, $\psi\in\Delta'$, and where $\mu^{(\varphi,\psi,q)}_{\Delta'}(\Delta')=1$.
+            \end{itemize}
+            %Moreover, we know that if such a $\Delta'$ does not exist, $\neg\chi'\in\Delta$ for all $\Delta$, implies $\chi'\ra\chi\in\Delta$, for all $\Delta$ (by $\axm{MP}$). Then, suppose there exists some $\Delta''$ s.t. $\neg\chi'\in\Delta''$, as above. 
+                         
+            %  Since $\truthset{\model^\Gamma}{\psi}\reach{(\psi',\chi',q')}_q \truthset{\model^\Gamma}{\chi}$, we have that:
+            %  \begin{itemize}
+            %     \item[$(\dagger)$] for all $\Delta^*, \Delta^+, \mu$,  if $\psi \in \Delta^*$, $\Delta^* \reachg{\Gamma}{(\psi', \chi', q')} \mu$ and  $\mu(\Delta^+) \ge q$, then $\chi \in \Delta^+$.
+            % \end{itemize}
+           
+            By definition, either $q\leq q'$ or $q\leq 1-q'$. Aiming for a contradiction, suppose that the latter holds.
+            Then, by $(\otimes)$, it is necessarily the case that 
+            $\chi\in\Delta''$. But recall:
+            \begin{itemize}
+               \item $\Delta\reachg{\Gamma}{(\psi',\chi',q')}\mu^{(\psi',\chi',q')}_{\Delta'}$, for all $\Delta,\Delta'\in\S^\Gamma$ such that $\psi'\in\Delta$, $\chi'\in\Delta'$, and where $\mu^{(\psi',\chi',q')}_{\Delta'}(\Delta')=1$.
+            \end{itemize}
+            Then, we get that for all $\Delta$ with $\psi\in\Delta$, 
+            \[
+               \inf_{\strat \in\Comp((\psi',\chi',q'))}\Prob^\strat_{\Delta}(\Succ((\psi',\chi',q'),\set{\Delta''\mid\chi\in\Delta''})) =0,
+             \]
+            contradicting that $\truthset{\model^\Gamma}{\psi}\reach{(\psi',\chi',q')}_q \truthset{\model^\Gamma}{\chi}$, since by IH, $\set{\Delta''\mid\chi\in\Delta''}=\truthset{\model^\Gamma}{\chi}$. Thus, $q \leq q'$, yielding that for all $\Delta'$, if $\chi'\in\Delta'$ then $\chi\in\Delta'$. Therefore, by $\axm{MP}$, we get $\chi'\ra\chi\in\Delta'$, for all $\Delta'$, as wanted.
+
+            \red{In case that $(\psi',\chi',1)\in\Act^\Gamma$, we have $\Delta\reachg{\Gamma}{(\psi',\chi',q')}\mu^{(\psi',\chi',q')}_{\Delta'}$, with $\mu^{(\psi',\chi',q')}_{\Delta'}(\Delta')=1$ if  $\chi'\in\Delta'$. Thus, $\chi'\in\Delta'$ implies $\chi\in\Delta$, therefore by $\axm{MP}$, we again get $\chi'\ra\chi\in\Delta'$, for all $\Delta'$.} 
+        \end{enumerate}
+        From items 1-3 and $\axm{KhA}$, we can conclude that  $\kh^q(\psi,\chi)\in\Delta$.
+
+    \item[$\Leftarrow)$] Suppose that $\kh^q(\psi,\chi)\in\Delta$. 
+    Since $\Gamma_{\mid\A}=\Delta_{\mid\A}$,  $\kh^q(\psi,\chi)\in\Gamma$, and moreover, $(\psi,\chi,q)\in\Act^\Gamma$ and $\set{(\psi,\chi,q)}\in\Unc^\Gamma$. The proof proceeds by case analysis.
+    \begin{description}
+        \item[($\psi\notin\Delta$, for all $\Delta$).] By maximal consistency, $\neg\psi\in\Delta$, for all $\Delta$. 
+        By IH, $\truthset{\model^\Gamma}{\neg\psi}=\S^\Gamma$, thus $\truthset{\model^\Gamma}{\psi}=\emptyset$. Therefore, $\model^\Gamma,\Delta\models\kh^q(\psi,\chi)$, for all $\Delta\in\S^\Gamma$.
+         \item[($\psi\in\Delta$, for some $\Delta$).]  By IH, $\model^\Gamma,\Delta\models\psi$, i.e., $\truthset{\model^\Gamma}{\psi}\neq \emptyset$. The proof is completed if $\truthset{\model^\Gamma}{\psi}\reach{(\psi,\chi,q)}_q \truthset{\model^\Gamma}{\chi}$. First, we should notice that $\truthset{\model^\Gamma}{\chi}\neq\emptyset$. Aiming for a contradiction, suppose there is no $\Delta'$ s.t. $\chi\in\Delta'$, or equivalently by maximal consistency, that $\neg\chi\in\Delta'$, for all $\Delta'$. Thus, $\A\neg\chi\in\Delta$, for all $\Delta'$. Moreover, since $\kh^q(\psi,\chi)\in\Gamma$, by $\axm{KhE}$ and $\Gamma_{\mid\A}=\Delta_{\mid\A}$, we have $\E\chi\in\Delta$. Thus, we have  $\set{\A\neg\chi,\E\chi}\subseteq\Delta$, a contradiction. Hence, there is $\Delta'$ s.t. $\chi\in\Delta'$. 
+
+         By IH, we have that $\psi\in\Delta$ iff $\Delta\in\truthset{\model^\Gamma}{\psi}$, and $\chi\in\Delta'$ iff $\Delta'\in\truthset{\model^\Gamma}{\chi}$. 
+         Since such $\Delta$ and $\Delta'$ exist, the remaining part is to show that for every such $\Delta$, we have
+            \[
+               \inf_{\strat \in\Comp((\psi,\chi,q))}\Prob^\strat_{\Delta}(\Succ((\psi,\chi,q),\set{\Delta'\mid\chi\in\Delta'})) \geq q.
+             \]
+        Notice that, by definition of $\reachg{\Gamma}{(\psi,\chi,q)}$, this $\inf$ is exactly $q$ for every $\Delta$, thus concluding the proof.\qedhere
+        \end{description}
+    \end{description}
+\end{proof}
+
+\begin{theorem}
+    \label{th:pkhcompleteness}
+The axiom system $\PKhaxiom$ is sound and weakly complete for the logics $\PKhunc$ and $\PKhadapt$.  
+\end{theorem}
+\begin{proof}
+Soundness follows from the validity of all the axioms, which can be straightforwardly established. To prove completeness, we need to show that $\models \varphi$ implies $\vdash \varphi$, for all $\varphi$. Suppose $\models \varphi$ and $\varphi\notin\Gamma$, for all MCS $\Gamma$. By maximal consistency of $\Gamma$, $\neg\varphi\in\Gamma$. By~\Cref{lemma:pkh-truthlemma}, $\model^\Gamma,\Gamma\models\neg\varphi$, thus $\model^\Gamma,\Gamma\not\models\varphi$, contradicting $\models \varphi$. Therefore, $\PKhaxiom$ is sound and weakly complete for $\PKhunc$. 
+
+Finally, soundness and weak completeness for $\PKhadapt$ follow, since the perceptions of $\model^\Gamma$ contain only singletons and by~\Cref{lemma:adapt-not-adapt}.
+\end{proof}
+
+
+\subsection{Knowing-How with Linear Plans}
+
+
+We now turn out our attention to the case of of the logic $\PKh$. 
+Its corresponding axiom system $\PKhaxiomL$ is provided in~\Cref{tab:khiaxiom-linear}.
+
+\begin{table}[t]
+\begin{center}    
+  \begin{tabular}{l@{\quad \quad  }l@{\quad}l}
+    \toprule
+    $\mbox{Axioms}$
+    & $\axm{Taut}$  & $\vdash \varphi \mbox{ for $\varphi$ a propositional tautology}$ \\
+    & $\axm{DistA}$ & $\vdash \A(\varphi\ra\psi) \ra (\A\varphi \ra \A\psi)$ \\
+    & $\axm{TA}$    & $\vdash \A\varphi \ra \varphi$ \\
+    & $\axm{4KhA}$  & $\vdash \kh^q(\psi,\varphi) \ra \A\kh^q(\psi,\varphi)$ \\
+    & $\axm{5KhA}$  & $\vdash \neg\kh^q(\psi,\varphi) \ra \A\neg\kh^q(\psi,\varphi)$ \\
+    & $\axm{Comp}$  & $\vdash \kh^{q}(\varphi,\chi) \wedge \kh^{q'}(\chi,\psi) \ra \kh^{q.q'}(\varphi,\psi)$ \\
+    & $\axm{Emp}$  & $\vdash \A(\varphi\ra\psi) \ra \kh^{1}(\varphi,\psi)$ \\
+    & \red{$\axm{KhComp}$}  & \red{$\vdash \E\varphi \wedge \A\psi \ra \neg\kh^{q'}(\varphi,\neg\psi)$} \\ 
+    & $\axm{KhUniv}$  & $\vdash \kh^q(\varphi,\psi) \wedge \A\psi \ra \kh^{1}(\varphi,\psi)$ \\
+    & $\axm{KhMon}$ & $\vdash \kh^{q+q'}(\varphi,\psi) \ra \kh^{q}(\varphi,\psi)$ \\    
+    \midrule
+    \mbox{Rules}
+    &  $\axm{MP}$   & $\mbox{From $\vdash \varphi$ and $\vdash \varphi \rightarrow \psi$ infer $\vdash \psi$ }$ \\
+    &  $\axm{NecA}$ & $\mbox{From $\vdash \varphi$ infer $\vdash \A\varphi$}$ \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+  \caption{Axiom System $\PKhaxiomL$.}\label{tab:khiaxiom-linear}
+\end{table}
+\bigraul{el axioma KhComp no se usa?}
+
+In order to show completeness, all the notions defined for $\PKhunc$ in the previous section are used here in the context of $\PKhunc$. We also have:
+
+\begin{lemma}
+\label{lemma:derivable-linear}
+The formulas in~\Cref{lemma:derivable-perception} are also derivable in $\PKhaxiomL$, and so is the formula
+\begin{enumerate}
+    \item $\axm{KhA}$: $\vdash \A(\psi\ra\chi) \wedge \kh^q(\chi,\theta) \wedge \A(\theta\ra\varphi) \ra \kh^q(\psi,\varphi)$.
+\end{enumerate}
+\end{lemma}
+
+Furthermore, the canonical model is defined in an analogous way as for $\PKhunc$, by ignoring the perception component.
+
+\begin{definition}\label{def:canonical-linear}
+    Let $\Gamma$ be a MCS, the \emph{canonical model} $\model^\Gamma = \tup{\S^\Gamma,\Act^\Gamma,\ra^\Gamma,\V^\Gamma}$ is such that:
+    \begin{itemize}
+        \item $\S^\Gamma = \set{\Delta \mid \Delta \text{ is a MCS and } \Delta_{\mid\A}=\Gamma_{\mid\A}}$.
+        \item $\Act^\Gamma = \set{(\varphi,\psi,q) \mid \kh^q(\varphi,\psi)\in\Gamma}$.
+
+        \item $\Delta\reachg{\Gamma}{(\varphi,\psi,q)}\mu^{(\varphi,\psi,q)}_{\Delta',\Delta''}$, for all $\Delta,\Delta',\Delta''\in\S^\Gamma$ 
+        \red{and $(\varphi,\psi,q)\in\Act^\Gamma$ such that $(\varphi,\psi,1)\notin\Act^\Gamma$, }
+        $\varphi\in\Delta$, $\psi\in\Delta'$, $\neg\psi\in\Delta''$, and where $\mu^{(\varphi,\psi,q)}_{\Delta',\Delta''}(\Delta')=q$, and $\mu^{(\varphi,\psi,q)}_{\Delta',\Delta''}(\Delta'')=1-q$.
+        
+        \item $\Delta\reachg{\Gamma}{(\varphi,\psi,q)}\mu^{(\varphi,\psi,q)}_{\Delta'}$, for all $\Delta,\Delta'\in\S^\Gamma$ such that $\varphi\in\Delta$, $\psi\in\Delta'$, and where $\mu^{(\varphi,\psi,q)}_{\Delta'}(\Delta')=1$.
+        \item $\V^\Gamma(p) = \set{\Delta\in\S^\Gamma \mid p\in\Delta}$, for each $p\in\Prop$.
+    \end{itemize}
+\end{definition}
+
+Again, we have some intermediate properties over the linear-plan setting.
+
+\begin{proposition}
+    \label{prop:kh-linear}
+    $\reachg{\Gamma}{(\varphi,\psi,q)}\neq\emptyset$ implies $\kh^{q'}(\varphi,\psi)\in\Gamma$, for all $0<q'\leq q$.
+\end{proposition} 
+\begin{proof}
+    By definition of  $\reachg{\Gamma}{(\varphi,\psi,q)}\neq\emptyset$, it only exists if $\kh^q(\varphi,\psi)\in\Gamma$. % and $q=\sup\set{q'\mid \kh^{q'}(\varphi,\psi)\in\Gamma}$. 
+    By axiom $\axm{KhMon}$, we have that $\kh^{q}(\varphi,\psi)\in\Gamma$ implies $\kh^{q'}(\varphi,\psi)\in\Gamma$, for all $q'<q$.
+\end{proof}
+
+\begin{proposition}
+    \label{prop:eqkh-linear}
+    For all $\Delta_1,\Delta_2\in\S^\Gamma$, it holds that $(\Delta_1)_{\mid\kh}=(\Delta_2)_{\mid\kh}$.
+\end{proposition}
+\begin{proof}
+    By axiom $\axm{4KhA}$.
+\end{proof}
+
+
+\begin{proposition}\label{prop:all-linear}
+    \label{prop:bridgel}
+    If $\varphi\in\Delta$, for all $\Delta\in\S^\Gamma$, then $\A\varphi\in\Delta$, for all $\Delta\in\S^\Gamma$.
+\end{proposition}
+\begin{proof}
+    The follows exactly as in~\cite{Wang15lori}.
+\end{proof}
+
+\begin{proposition}\label{prop:all-imply}
+    Suppose that for all $\Delta\in\S^\Gamma$ such that $\varphi\in\Delta$, we have $\Delta\reachg{\Gamma}{(\varphi',\psi',q)}$. Then, $\A(\varphi\ra\varphi')\in\Delta$, for all $\Delta\in\S^\Gamma$.  
+\end{proposition}
+
+\begin{lemma}[Truth Lemma]\label{lemma:pkh-truthlemma}
+    Let $\Gamma$ be a MCS, and $\model^\Gamma = \tup{\S^\Gamma,\Act^\Gamma,\ra^\Gamma,\V^\Gamma}$ its canonical model. Then, for all $\Delta\in\S^\Gamma$ and all formulas $\varphi$, 
+    \[ 
+        \model^\Gamma,\Delta\models\varphi \iff \varphi\in\Delta.
+    \]
+\end{lemma}
+\begin{proof}
+    The proof proceeds by structural induction on $\varphi$. The base case with $\varphi=p\in\Prop$ follows trivially, while the Boolean cases follow by IH. Let us focus on the case $\varphi=\kh^q(\psi,\chi)$.
+
+    \begin{description}
+        \item[$\Rightarrow)$] Suppose $\model^\Gamma,\Delta\models\kh^q(\psi,\chi)$. This is the case whenever there exists $\plan\in(\Act^\Gamma)^*$ s.t. $\truthset{\model^\Gamma}{\psi}\reach{\plan}_q \truthset{\model^\Gamma}{\chi}$.
+        We need to consider two cases:
+
+        \noindent \underline{Case $\truthset{\model^\Gamma}{\psi}=\emptyset$:}
+        Then, for all $\Delta\in\S^\Gamma$, it holds that $\Delta\notin\truthset{\model^\Gamma}{\psi}$. By IH, we get $\psi\notin\Delta$, which by maximal consistency of $\Delta$, means $\neg\psi\in\Delta$. By~\Cref{prop:all}, $\A\neg\psi\in\Delta$,
+        %and since $\Delta_{\mid\A}=\Gamma_{\mid\A}$, we get $\A\neg\varphi\in\Gamma$. Thus, 
+        thus, by $\axm{SCond}$, we get $\kh^q(\psi,\chi)\in\Delta$. 
+
+        \smallskip
+
+        \noindent \underline{Case $\truthset{\model^\Gamma}{\psi}\neq\emptyset$:}
+        We continue by induction on $\card{\plan}$.
+
+        \underline{Subcase $\card{\plan}=0$:} 
+        Then, $\plan=\varepsilon$. 
+        Notice that if $\truthset{\model^\Gamma}{\psi}\reach{\varepsilon}_q \truthset{\model^\Gamma}{\chi}$, we have that  $\Delta'\in\truthset{\model^\Gamma}{\psi}$ implies $\Delta'\in\truthset{\model^\Gamma}{\chi}$, for all $\Delta'\in\S^\Gamma$. Then, by the IH, we get that $\psi\in\Delta'$ implies $\chi\in\Delta'$, for all $\Delta'$. Then, $\A(\psi\ra\chi)\in\Delta'$ by~\Cref{prop:all-imply}, 
+        %thus $\A(\psi\ra\chi)\in\Gamma$. 
+        and by $\axm{Emp}$, $\kh^1(\psi,\chi)\in\Delta'$. Hence, by $\axm{KhMon}$, $\kh^q(\psi,\chi)\in\Delta'$, and in particular, by $\axm{KhMon}$, $\kh^q(\psi,\chi)\in\Delta$.
+
+        \underline{Subcase $\card{\plan}=n>0$:}         
+        Let $\plan=(\psi_1,\chi_1,q_1),\ldots,(\psi_n,\chi_n,q_n)$ be a plan, with $n>0$. 
+        Since $\set{(\psi_1,\chi_1,q_1),\ldots(\psi_n,\chi_n,q_n)}\subseteq\Act^\Gamma$, notice that $\set{\kh^{q_1}(\psi_1,\chi_1),\ldots\kh^{q_n}(\psi_n,\chi_n)}\subseteq\Gamma$.
+
+        We need to prove the following claim, which is instrumental for the rest of the proof: 
+        
+        ($\dagger$) for all $1\leq m\leq n$, (1) $\kh^{q'}(\psi,\chi_m)\in\Gamma$, and (2) $\truthset{\model^\Gamma}{\psi}\reach{\plan[..m]}_{q'}\truthset{\model^\Gamma}{\chi_m}$, where %$q'= \inf_{\strat \in\Comp(\plan[..m])}\Prob^\strat_{\Delta}(\Succ(\plan[..k],\truthset{\model^\Gamma}{\chi_m}))$.
+        $q'=\prod\limits_{i=1}^m q_i$.
+       
+        Let us prove ($\dagger$) by induction on $m$:
+        \begin{itemize}
+            \item $m=1.$ By the semantics, it is clear that $\truthset{\model^\Gamma}{\psi}\reach{(\psi_1,\chi_1,q_1)}_{q_1}\truthset{\model^\Gamma}{\chi_1}$, proving (2). To show (1), we notice  that $\A(\psi\ra\psi_1)\in\Gamma$ by~\Cref{prop:bridge}, and that $\kh^{q_1}(\psi_1,\chi_1)\in\Gamma$ by
+            ~\Cref{prop:kh-linear}. Since $\chi_1\ra\chi_1$ is a propositional tautology, by~\Cref{prop:all} we also get $\A(\chi_1\ra\chi_1)\in\Gamma$. By $\axm{KhA}$, we get $\kh^{q_1}(\psi,\chi_1)\in\Gamma$, and since $\Gamma_{\mid\kh}=\Delta_{\mid\kh}$ (\Cref{prop:eqkh-linear}),  
+            $\kh^{q_1}(\psi,\chi_1)\in\Delta$.
+            
+            \item $m>1.$ By the IH on ($\dagger$), we have that for all $1\leq k < m$, (1) $\kh^{q'}(\psi,\chi_k)\in\Gamma$, and (2) $\truthset{\model^\Gamma}{\psi}\reach{\plan[..k]}_{q'}\truthset{\model^\Gamma}{\chi_k}$, where 
+            %$q'= \inf_{\strat \in\Comp(\plan[..k])}\Prob^\strat_{\Delta}(\Succ(\plan[..k],\truthset{\model^\Gamma}{\chi_k}))$. 
+            $q'=\prod\limits_{i=1}^k q_i$.         
+            Let  us prove the property for $k+1$.
+
+            To prove (1), we start by noticing that, since $\truthset{\model^\Gamma}{\psi}\reach{\plan}_q \truthset{\model^\Gamma}{\chi}$, we have that for all $\Delta_k$ such that exists $\rho\in\Succ(\plan[..k],\truthset{\model_\Gamma}{\chi_k})$ with $\last(\rho)=\Delta_k$, there is $\mu$ s.t.  $\Delta_k\reach{(\psi_{k+1},\chi_{k+1},q_{k+1})}_\Gamma\mu$, with $\sum\limits_{\Delta_{k+1}\in\truthset{\model^\Gamma}{\psi_{k+1}}}\mu(\Delta_{k+1})\geq q_{k+1}$. Then, by~\Cref{prop:all-imply}, we get (i) $\A(\chi_k\ra \psi_{k+1})$. Again since $\psi\ra\psi$ is a tautology we get by $\axm{Nec}$ that (ii) $\A(\psi\ra\psi)\in\Gamma$. Thus, as the IH states that $\kh^{q'}(\psi,\chi_k)\in\Gamma$, together with (i) and (ii) (by $\axm{KhA}$) we obtain (iii) $\kh^{q'}(\psi,\psi_{k+1})\in\Gamma$. Now recall that  we also have
+             (iv) $\kh^{q_{k+1}}(\psi_{k+1},\chi_{k+1})\in\Gamma$, by~\Cref{prop:kh-linear}.
+            Thus, by applying $\axm{Comp}$ to (iii) and (iv), we can conclude that $\kh^{q' . q_{k+1}}(\psi,\chi_{k+1})\in\Gamma$.
+
+            To conclude the proof, we need to prove (2). By item (2) in the IH states that $\truthset{\model^\Gamma}{\psi}\reach{\plan[..k]}_{q'}\truthset{\model^\Gamma}{\chi_k}$, but we also know that $\truthset{\model^\Gamma}{\psi}\reach{\plan}_{q}\truthset{\model^\Gamma}{\chi}$. Thus, it must be necessarily the case that $\truthset{\model^\Gamma}{\psi}\reach{\plan[..k+1]}_{q'.q_{k+1}}\truthset{\model^\Gamma}{\chi_{k+1}}$.     
+        \end{itemize}
+
+        The claim ($\dagger$) is proved. Now, take $k=m$, then (1) $\kh^{q'}(\psi,\chi_m)\in\Gamma$ and (2) $\truthset{\model^\Gamma}{\psi}\reach{\plan}_{q'}\truthset{\model^\Gamma}{\chi_m}$, with $q'=\prod\limits_{i=1}^m q_i$. Since $\plan$ is a witness of $\kh^q(\psi,\chi)$, we have that $\Delta'\in\truthset{\cmodel}{\chi}$, for every $\Delta'\in\truthset{\cmodel}{\chi_m}$.
+        By the IH, we get that for all $\Delta'\in\S^\Gamma$, if $\chi_m\in\Delta'$ then $\chi\in\Delta'$. Thus, $\chi_k\ra\chi$, for all $\Delta'\in\S^\Gamma$, and consequently $\A(\chi_m\ra\chi)\in\Gamma$ (by~\Cref{prop:all}). Since by applying $\axm{Taut}$ and again~\Cref{prop:all} we get $\A(\psi\ra\psi)\in\Gamma$, we can apply $\axm{KhA}$ and obtain $\kh^{q'}(\psi,\chi)\in\Gamma$. It remains to show that the latter entails 
+        $\kh^{q}(\psi,\chi)\in\Gamma$. If $q\leq q'$, the latter  follows by $\axm{KhMon}$. Otherwise, $q>q'$ would contradict $\truthset{\model^\Gamma}{\psi}\reach{\plan}_q \truthset{\model^\Gamma}{\chi}$.
+        %since $\inf_{\strat \in\Comp(\plan)}\Prob^\strat_s(\Succ(\plan,G)) \not\geq q$. \raul{Este claim esta bien?} 
+        Thus,  $\kh^{q}(\psi,\chi)\in\Gamma$,        
+        yielding $\kh^{q}(\psi,\chi)\in\Delta$, since $\Delta_{\mid \kh}=\Gamma_{\mid \kh}$ by definition of $\cmodel$.
+
+
+  \item[$\Leftarrow)$] Suppose $\kh^{q}(\psi,\chi)\in\Delta$, i.e.,  $\kh^{q}(\psi,\chi)\in\Delta'$ for all $\Delta'\in\S^\Gamma$. We need to consider three cases:
+        
+        \underline{Case $\psi\notin\Delta'$ for all $\Delta'\in\S^\Gamma$:} By the IH, $\truthset{\cmodel}{\psi}=\emptyset$, thus trivially $\truthset{\cmodel}{\kh^q(\psi,\chi)}=\S^\Gamma$.
+        
+        \underline{Case $\psi\in\Delta'$ for some $\Delta'\in\S^\Gamma$, and $\chi\notin\Delta''$, for all $\Delta''\in\Gamma$:} Then, $\neg\chi\in\Delta''$, for all $\Delta''\in\Gamma$, yielding $\A\neg\chi\in\Delta''$ for all $\Delta''$. Thus, by definition of $\A$ and $\Delta''_{\mid\kh}=\Gamma_{\mid\kh}$, it follows that $\kh^1(\chi,\bot)\in\Gamma$. Since we also have $\kh^q(\psi\chi)\in\Gamma$ (recall: $\Delta_{\mid \kh}=\Gamma_{\mid\kh}$), then by $\axm{Comp}$, $\kh^q(\psi,\bot)\in\Gamma$, meaning $\A\neg\psi\in\Gamma$ and therefore $\A\neg\psi\in\Delta'$. By $\axm{TA}$, this implies $\neg\psi\in\Delta'$, contradicting our assumption. So, this case is an impossible situation in this context.
+        
+        
+        \underline{Case $\psi\in\Delta'$ for some $\Delta'\in\S^\Gamma$, and $\chi\in\Delta''$, for some $\Delta''\in\Gamma$:} By the IH, $\cmodel,\Delta'\models\psi$ and $\cmodel,\Delta''\models\chi$.  Since $\kh^q(\psi,\chi)\in\Gamma$, $(\psi,\chi,q)\in\Act^\Gamma$ and it can act as a witness. By construction of $\ra^\Gamma$, we can conclude that $\truthset{\model^\Gamma}{\psi}\reach{(\psi,\chi,q)}_q \truthset{\model^\Gamma}{\chi}$, thus $\cmodel,\Delta\models\kh^q(\psi,\chi)$.\qedhere
+% --------
+% 
+%         Then, we get that for all $\Delta$ with $\psi\in\Delta$, 
+%             \[
+%                \inf_{\strat \in\Comp((\psi',\chi',q'))}\Prob^\strat_{\Delta}(\Succ((\psi',\chi',q'),\set{\Delta''\mid\chi\in\Delta''})) =0,
+%              \]
+    \end{description}
+\end{proof}
+
+Then, the intended result follows:
+
+\begin{theorem}
+    \label{th:pkhcompleteness-linear}
+The axiom system $\PKhaxiomL$ is sound and weakly complete for the logic $\PKh$.
+\end{theorem}
+\begin{proof}
+It follows by using the same argument as in~\Cref{th:pkhcompleteness} but using $\PKhaxiomL$.
+\end{proof}
