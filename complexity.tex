@@ -309,13 +309,69 @@ We prove that the satisfiability problem for probabilistic Wang's knowing-how lo
 The proof proceeds via a polynomial-time reduction between satisfiability in $\mathcal{L}_{\kh^q}$ over PLTSs and satisfiability in the
 non-probabilistic logic $\mathcal{L}_{\kh}$ over LTSs, combined with the \textsc{NP}-completeness of the latter \cite{ArecesEtAl2026}.
 
-\begin{theorem}[Multiplicative composition]\label{lem:comp} Let $\model$ be a PLTS, let $A,B,C \subseteq \S$, let
+\begin{theorem}\label{lem:comp} Let $\model$ be a PLTS, let $A,B,C \subseteq \S$, let
 $\plan_1,\plan_2 \in \Act^{*}$ and let $q_1,q_2 \in (0,1]$.  If
 $A \reachg{q_1}{\plan_1} B$ and $B \reachg{q_2}{\plan_2} C$, then
 $A \reachg{q_1q_2}{\plan_1\plan_2} C$.
 \end{theorem}
+\begin{proof}
+Fix $s \in A$ and $\strat \in \Comp(\plan_1\plan_2)$.  Every element of
+$\Succ(\plan_1\plan_2, C)$ has the form $\rho_1 \comp \rho_2\complete$
+with $\first(\rho_1) = s$, $\bar\rho_1 = \plan_1$,
+$\first(\rho_2) = \last(\rho_1)$, $\bar\rho_2 = \plan_2$ and
+$\last(\rho_2) \in C$, where $\comp$ identifies $\last(\rho_1)$ with
+$\first(\rho_2)$.
 
-\begin{lemma}[Reduction for conjunctions of atoms]\label{lem:conj}
+Define $\strat_1 \in \Comp(\plan_1)$ by
+$\strat_1(\rho) = \strat(\rho)$ whenever $\bar\rho$ is a proper prefix
+of $\plan_1$, and $\strat_1(\rho)(\complete) = 1$ whenever
+$\bar\rho = \plan_1$ or $\rho$ admits no extension within
+$\pref(\plan_1)$.  As $\strat$ and $\strat_1$ agree on all proper
+prefixes of $\plan_1$, for every $\rho_1$ with $\first(\rho_1) = s$ and
+$\bar\rho_1 = \plan_1$ we get
+$\Prob^{\strat}_{s}(\Cyl(\rho_1)) =
+ \Prob^{\strat_1}_{s}(\set{\rho_1\complete})$.
+
+For each such $\rho_1$ with $t = \last(\rho_1) \in B$, define
+$\strat_{\rho_1} \in \Comp(\plan_2)$ by shifting the history:
+$\strat_{\rho_1}(\rho') = \strat(\rho_1 \comp \rho')$ for every $\rho'$
+with $\first(\rho') = t$ and $\bar\rho' \in \pref(\plan_2)$.  By the
+definition of the cylinder measure,
+\[
+  \Prob^{\strat}_{s}(\set{\rho_1 \comp \rho_2\complete}) =
+  \Prob^{\strat_1}_{s}(\set{\rho_1\complete}) \cdot
+  \Prob^{\strat_{\rho_1}}_{t}(\set{\rho_2\complete}).
+\]
+Let
+$\mathcal{E}_B =
+ \csetc{\rho_1}{\execf}
+       {\first(\rho_1) = s,\ \bar\rho_1 = \plan_1,\
+        \last(\rho_1) \in B}$,
+a countable set.  Since $\last(\rho_1) \in B$ and
+$B \reachg{q_2}{\plan_2} C$, we have
+$\Prob^{\strat_{\rho_1}}_{\last(\rho_1)}(\Succ(\plan_2,C)) \geq q_2$.
+Hence
+\begin{align*}
+  \Prob^{\strat}_{s}(\Succ(\plan_1\plan_2, C))
+  &\geq \sum_{\rho_1 \in \mathcal{E}_B}\ \
+        \sum_{\substack{\bar\rho_2 = \plan_2,\
+                        \first(\rho_2) = \last(\rho_1)\\
+                        \last(\rho_2) \in C}}
+        \Prob^{\strat}_{s}(\set{\rho_1 \comp \rho_2\complete})\\
+  &= \sum_{\rho_1 \in \mathcal{E}_B}
+     \Prob^{\strat_1}_{s}(\set{\rho_1\complete}) \cdot
+     \Prob^{\strat_{\rho_1}}_{\last(\rho_1)}(\Succ(\plan_2,C))\\
+  &\geq q_2 \sum_{\rho_1 \in \mathcal{E}_B}
+     \Prob^{\strat_1}_{s}(\set{\rho_1\complete})
+   = q_2 \cdot \Prob^{\strat_1}_{s}(\Succ(\plan_1, B))
+   \geq q_1q_2,
+\end{align*}
+the last step because $\strat_1 \in \Comp(\plan_1)$ and
+$A \reachg{q_1}{\plan_1} B$.  Since each
+$\strat \in \Comp(\plan_1\plan_2)$ is greater or equal to $q_1q_2$, we have that the infimum too, which completes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:conj}
 Let $I,J$ be finite and disjoint, and let
 \[
   \varphi =
