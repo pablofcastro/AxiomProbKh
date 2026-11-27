@@ -573,7 +573,7 @@ plan is $\plan'$, with $k$ $a$ occurrences. By the induction hypothesis
 applied at $w_j$, $P_{\mathrm{fail}} < q_j$.  In both cases
 $P_{\mathrm{fail}} < q_j$, using $q_j > 0$ for the first case.
 
-For theother term in the equation, if $(i_m,i_{m+1}) \in D$ for some $m < k$ then the
+For the other term in the equation, if $(i_m,i_{m+1}) \in D$ for some $m < k$ then the
 chosen $t_m \notin \truthset{\amodel}{\psi_{i_{m+1}}}$, so
 $a_{i_{m+1}}$ is disabled there and the strategy aborts, giving
 $P_{\mathrm{main}} = 0$.  Otherwise $i_0,\dots,i_k$ is a path in
@@ -594,20 +594,18 @@ $0$, for the branch ending at $t_k$, and values $< q_j$, for the
 other sub-branches, by the induction hypothesis.  Hence
 $P_{\mathrm{main}} < q_j$.
 
-If $\prod_{m=0}^{k} q_{i_m} < q_j$, the paths traversing  the main branch,
-$\prod_{m=1}^{k} q_{i_m} < q_j / q_{i_0}$, and the remaining
-probability sits in residual sub-branches, each bounded by $< q_j$
-via the induction hypothesis.  So $P_{\mathrm{main}}$ is again a convex
-combination of terms below $q_j$, and in either case \eqref{eq:convex}
-gives
+If $\prod_{m=0}^{k} q_{i_m} < q_j$, for the paths traversing  the main branch we get
+$P_{\mathrm{main}} = \prod_{m=1}^{k} q_{i_m} < q_j / q_{i_0}$, and the remaining
+probability $P_{\mathrm{fail}}$ is bounded by $< q_j$, 
+via the induction hypothesis.  So $\Prob^{\strat}_{w_j}(\Succ(\plan,\truthset{\model}{\chi_j}))$ is a convex
+combination of terms below $q_j$:
 \[
   q_{i_0}P_{\mathrm{main}} + (1-q_{i_0})P_{\mathrm{fail}}
   < q_{i_0}q_j + (1-q_{i_0})q_j = q_j .
 \]
-This proves \Cref{cl:neg}, and with it
+This proves \Cref{cl:neg}, and so
 $\truthset{\model}{\kh^{q_j}(\psi_j,\chi_j)} = \emptyset$ for every
 $j \in J$.  Hence $\truthset{\model}{\varphi} = \S$.
-
 \end{proof}
 
 Note that the  $\Rge{q_j}$ is necessary for the probabilistic case.  If we use $\overline{D}^{*}$, as in the non-probabilistic case, we will
@@ -633,7 +631,7 @@ For completeness, we first non-deterministically translate any $\PKhWang$ formul
 
 Let $\varphi$ have size $n = \size{\varphi}$.
 
-\emph{Step 1: eliminate nesting.}
+\emph{Step 1} We eliminate the nesting of modalities in formulas.
 Guess bottom-up a truth value for every subformula
 $\kh^{q}(\psi,\chi)$: replace it by $\top$ and record
 $\kh^{q}(\psi,\chi)$ in $\varphi^{+}$, or replace it by $\bot$ and
@@ -644,398 +642,52 @@ $\varphi^{+} \land \varphi^{-} \land
  \lnot\kh^{1}(\varphi_{\mathrm{prop}},\bot)$
 is, and this is a conjunction of at most $n$ atoms.
 
-\emph{Step 2: guess $D$ and a disjunct.}
+\emph{Step 2:}  We guess $D$ and a disjunct.
 Guess $D \subseteq I \times I$, at most $n^{2}$ bits, and for each
 $i \in I$ guess which of $\A(\lnot\psi_i)$, $\E\chi_i$ to use.
 
-\emph{Step 3: compute $\Rge{q_j}$.}
-In the digraph $(I,\overline{D})$ the maximal product along a  path
+\emph{Step 3} We compute $\Rge{q_j}$.
+In the digraph $(I,\overline{D})$, the maximal product along a  path
 $s$ to $t$ is given by a simple path, since every $q_i \leq 1$ and
-repeating a vertex only shrinks the factor.  A
-Floyd-Warshall-style relaxation storing, for each pair, the maximal
+repeating a vertex only shrinks the factor.  We use a
+Floyd-Warshall-style algorithm for computing this maximal: for each pair, the maximal
 exact rational product over paths of length $< \card{I}$ computes these
 maxima. Each intermediate numerator and denominator has bit-length at
-most $\card{I} \cdot \max_i \mathrm{bits}(q_i) \leq n^{2}$, so all
-comparisons against $q_j$ are exact and polynomial.  Then
+most $\card{I} \cdot \max_i \mathrm{bits}(q_i) \leq n^{2}$, so the
+matrix size remains polynomial.  Then,
 $(s,t) \in \Rge{q_j}$ \iff{} that maximum is $\geq q_j$.  Guess one
 disjunct of
 $\E(\psi_j \land \lnot\psi_s) \lor \E(\chi_t \land \lnot\chi_j)$ for
-each $j \in J$ and $(s,t) \in \Rge{q_j}$, obtaining a conjunction
+each $j \in J$ and $(s,t) \in \Rge{q_j}$. 
+
+
+Steps (1) to (3) give us a conjunction
 $\theta^{\dagger}$ of $\LA$ literals with at most $3n^{3}$
 $\E$-subformulas.
 
-\emph{Step 4: verify.}
+\emph{Step 4} We verify the result.
 By \Cref{prop:ladner}, $\theta^{\dagger}$ is satisfiable \iff{} it holds
 in a model with at most $3n^{3}+1$ states.  Guess such a model and check
 it in deterministic polynomial time, model checking for $\LA$ being in
 \PTIME.
 
-
-
 \end{proof}
-
-
-
-
-\iffalse
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% FAILED PROOF OF PSPACE
-\section{PSPACE hardness of Wang's Semantics}
-In this section we explore the complexity of the probabilistic logic obtained when Wang's semantics is used.
-
-
-% \begin{definition}
-We start by recalling some of the definitions in the non-probabilistic setting and how they connect with the logic $\PKh$, as established in~\cite{CDF25}.  
-Let $\model=\tup{\S,\Act,\ra,\V}$ be an LTS and let $\plan\in\Act^*$ be a plan. 
-%, a \emph{plan} is simply a word in $\Act^*$ (with $\varepsilon$ being the empty plan).  
-%
-We define $\reach{\plan}$ as the composition $\reach{\plan[1]} \comp \ldots \comp \reach{\plan[\size{\plan}]}$. 
-%
-We say that $\plan$ is \emph{strongly executable (SE)} at a state $s\in\S$ if and only if, for all $0\leq i \leq \size{\plan}-1$ and all $t\in\S$ such that $s\reach{\plan[..i]} t$, there is $v\in\S$ such that $t\reach{\plan[i+1]} v$. The plan $\plan$ is SE at $A\subseteq \S$ if and only if it is SE at every $s\in A$. The notation $A \reach{\plan} G$ (for $A,G\subseteq\S$) indicates that for all $s\in A$,  $s\reach{\plan} t$ implies $t\in G$.
-% \end{definition}
-
-Thus, in~\cite{Wang15lori,Wang2016} the semantics of probability-free formulas $\kh(\varphi,\psi)$, is given over an LTS   $\model=\tup{\S,\Act,\ra,\V}$ and $s\in\S$ as:
-    \[
-    \begin{array}{l@{\ \  }c@{\ \  }l}
-    \model, s \models \kh(\psi,\varphi) & \iffdef & \text{there is } \plan \in \Act^* \;\text{s.t.: } 
-       \text{\rm (1)} \ \plan \text{ is SE at }  \truthset{\model}{\psi}\; \text{and {\rm (2)}} \ \truthset{\model}{\psi} \reach{\plan} \truthset{\model}{\varphi}, 
-    %\\
-    % & & \ \ \text{\rm (1)} \ \plan \text{ is SE at }  \truthset{\model}{\psi}\; \text{and} \\
-    % & & \ \ \text{\em (2)} \ \truthset{\model}{\psi} \reach{\plan} \truthset{\model}{\varphi}, 
-    \end{array}
-    \]      
-\noindent where: $\truthset{\model}{\chi} = \csetsc{s\in\S}{\model,w\models\chi}$. We call $\PKhWang$ the resulting logic. 
-    
-If we observe an LTS as a PLTS (as defined in
-\Cref{sec:preliminaries}) there is a strong connection between
-$\plan$-compatible strategies and strong executability of $\plan$.
-This connection is also lifted to relate $A \reach{\plan} G$ and $A
-\reach{\plan}_1 G$ as stated in the next proposition.
-
-\begin{proposition}[\cite{CDF25}]\label{prop:nonprob:prob}
-  For every LTS $\model=\tup{\S,\Act,\ra,\V}$, state $s\in\S$, plan
-  $\plan\in\Act^*$, and $A,G\subseteq\S$,
-  \begin{enumerate}
-  \item\label{prop:nonprob:prob:i}%
-    $\plan$ is SE at $s$ iff
-    $\inf_{\strat\in\Comp(\plan)}\Prob^\strat_s(\Succ(\plan,\S))=1$,
-    and
-  \item\label{prop:nonprob:prob:ii}%
-    $\plan$ is SE at $A$ and $A \reach{\plan} G$ iff $A \reach{\plan}_1 G$.
-  \end{enumerate}
-\end{proposition}
-
-First, we define a normal form and show that every formula can be rewritten in normal form in polynomial time.
-\begin{definition} A formula $\phi$ is in normal form iff:
-\[
-\phi = (\bigwedge_{i \in I} \kh^{q_i}(\varphi_i,\psi_i)) \wedge (\bigwedge_{j \in J} \neg \kh^{q_i}(\varphi_j,\psi_j))
-\]
-where $I$ and $J$ are finite index sets, and for every $i \in I$ and $j \in J$, $\phi_i,\psi_i,\phi_j,\psi_j$ are propositional formulas.
-\end{definition}
-Furthermore, we consider the following problems $\mathit{SAT}(\PKhWang) = \{\varphi \mid \text{ is SAT} \text{ in } \PKhWang\}$ and $\mathit{NFSAT}(\PKhWang) = 
- \{\varphi \text{ is SAT} \text{ in } \PKhWang \mid \varphi \text{ is in normal form}\}$.
-\begin{proposition}
-$\text{SAT}$ can be reduced in polynomial time to $\mathit{NFSAT}$.
-\end{proposition}
-Thus, from now on, we focus on $\textit{NFSAT}(\PKhWang)$, once $\textit{NFSAT}(\PKhWang)$ is proven to be NP-Complete, the NP-Completeness of $\mathit{SAT}(\PKhWang)$ follows.
-
-In order to prove the \PSPACE-Hardness of the logic we introduce some basic concepts of Quantified Boolean Formulas, whose satisfiability problem is well-know to be \PSPACE-Complete.
-
-A Quantified Boolean Formula (QBF) is a formula of the style:
-\[
-Q_1 x_1 : Q_2 x_2 : \dots Q_n x_n : C
-\]
-where $Q_i \in \{\exists, \forall\}$ and $C$ is a Boolean propositional formula. Indeed, with loss of generality we can assume that $C$ is a 3CNF formula. 
-
- Given a $\psi$ QBF formula, we define the PLTS $\model^\psi$:
-\begin{itemize}
-    \item $\S^{\psi} = \{x_i \mid 1 \leq q \leq n\} \cup \{ F_i \mid 1 \leq 1 \leq b\} \cup \{ T_i \mid 1 \leq 1 \leq b\}$,
-    \item $\Act^{\psi} = \{v_i \mid 0 \leq i \leq n\} \cup \{\text{next}\}$
-    \item $\reach{} = \reach{}_\forall \cup \reach{}_\exists \cup \reach{}_{\text{next}}$, where:
-    \begin{itemize}
-        \item $\reach{}_{\forall} = \{ x_i \reach{v_0}\mu^i_\forall \mid Q_i = \forall\}$, where $\mu^i_\forall(T_i) = 0.5$ and $\mu^i_\forall(F_i) = 0.5$,
-        \item $\reach{}_{\exists} = \{ x_i \reach{v_i} \delta_{T_{i}} \mid Q_i = \exists\} \cup  \{ x_i \reach{v_i} \delta_{F_{i}} \mid Q_i = \exists \}$, where 
-        \item $\reach{}_{\text{next}} = \{ F_i \reach{\text{next}} \delta_{x_{i+1}} \mid 0 \leq i < n\} \cup \{ T_i \reach{\text{next}} \delta_{x_{i+1}} \mid 0 \leq i < n\}$,
-    \end{itemize}
-    \item $V^\psi(s) = \{s\}$ for all $s \in S$.
-\end{itemize}
-
-Furthermore, given a QBF formula $Q_1 x_1 : Q_2 x_2 : \dots Q_n x_n : C_1 \wedge \dots \wedge C_m$ we define a formula:
-\[
-\phi^* = \phi_Q \wedge \phi_B \wedge \phi_G
-\]
-where: $\phi_Q = \phi^{Q_1} \wedge \dots \wedge \phi^{Q_n}$ and:
-\[
-\phi^{Q_i} = \kh^1(x_i, F_i) \wedge \kh^1(x_i, T_i) \wedge \kh^1(F_i,x_{i+1}) \wedge \kh^1(T_i,x_{i+1})
-\]
-if $Q_i = \exists$, and:
-\[
-\phi^{Q_i} = \kh^{1/2}(x_i, F_i) \wedge \kh^{1/2}(x_i, T_i) \wedge \kh^1(F_i,x_{i+1}) \wedge \kh^1(T_i,x_{i+1})
-\wedge \neg \kh^{2^{n-1}+1/2^n}(x_i, \neg F_i) \wedge \neg \kh^{2^{n-1}+1/2^n}(x_i, \neg T_i)
-\]
-if $Q_i = \forall$.
-
-Now, for defining $\phi_B$ we introduce the following notation:
-\[
-\text{tr}(*x_i) = \begin{cases} F_i & if * = \neg \\
-                                T_i & \text{otherwise}.
-                  \end{cases} 
-\]
-Then we define:
-\[
-\phi_B = \bigwedge_{1 \leq j \leq m} \bigvee_{x_k \in C_j} \kh^1(x_i,\text{tr}(C_j).
-\]
-Finally, we define:
-\[
-A (\bigwedge_{1 \leq i,j \leq n} \neg (F_i \wedge F_j) ) \wedge A (\bigwedge_{1 \leq i,j \leq n} \neg (T_i \wedge T_j) ) \wedge A (\bigwedge_{1 \leq i,j \leq n} \neg (F_i \wedge T_j) )
-\].
-The next theorem shows that $\model^*$ satisfies $\phi_Q \wedge \phi_G$, thus $\phi_Q$ and $\phi_G$ are SAT.
-\begin{theorem} $\model^* \vDash \phi_Q \wedge \phi_G$.
-\end{theorem}
-Furthermore, we prove that $\phi^*$ is SAT if and only if it is true in $\model^*$.
-
-\begin{theorem}
-There is an $\model$ such that $\model \vDash \phi^*$ iff $\model^* \vDash \phi^*$.
-
-\begin{proof}
-\noindent $\Leftarrow)$ It is direct.\\
-\noindent $\Rightarrow)$ Suppose that $\model \vDash \phi_Q \wedge \phi_B \wedge \phi_G$, we already know
-that $\model^* \vDash \phi_Q \wedge \phi_G$ (Lemma~\ref{}). Let us prove that $\model^* \vDash \phi_B$; take any
-$C_j = x_{k_1} \vee x_{k_2} \vee x_{k_3}$ clause in $\phi_B$. The proof proceeds by cases:
-
-    If $\{k_1, k_2, k_3\}$ are all different indexes, then note if $Q_{k_1} = Q_{k_2} = Q_{k_3} = \forall$ and  $\model' \vDash \bigvee_{x_k \in C_j} \kh^1(x_k,\text{tr}(x_{k_1}) \vee \text{tr}(x_{k_2}) \vee \text{tr}(x_{k_3}))$, let us prove that this formula cannot hold: for the sake of contradiction, suppose that $\kh^1(x_{k_1}, \text{tr}(x_{k_1}) \vee \text{tr}(x_{k_2}) \vee \text{tr}(x_{k_3}))$, note that $F_i \vDash \neg F_t$ for all $i \neq t$ and
-    $T_i \vDash \neg F_t$ for all $t$. Also note that $\model^* \vDash  \kh^{(2^{n-1}+1)/2^n}(x_i, \neg F_i)$ and $\model^* \vDash  \kh^{(2^{n-1}+1)/2^n}(x_i, \neg T_i)$ we have that: 
-    \[
-    \inf_{\sigma \in \Comp(v_{k_1})} \Prob^\sigma_{x_{k_1}}(\Succ(v_{k_1}, \text{tr}(x_{k_1})) < (2^{n-1}+1)/2^n,
-    \] 
-    thus we have:
-    \[
-    \inf_{\sigma \in \Comp(v_{k_1})} \Prob_{x_{k_1}}(\Succ(v_{k_1}, \text{tr}(x_{k_1}) \vee \text{tr}(x_{k_2})  \vee \text{tr}(x_{k_3})) < (2^{n-1}+1)/2^n
-    \]
-    since neither $F_{k_1} \vDash  \text{tr}(x_{k_2})$ and $F_{k_1} \vDash  \text{tr}(x_{k_3})$, thus we get that 
-     $\model, v \nvDash \kh(v_k, \text{tr}(x_{k_1}) \vee \text{tr}(x_{k_2})  \vee \text{tr}(x_{k_3}))$. Similarly, we can prove the same for  $\kh(v_{k_2}, \text{tr}(x_{k_1}) \vee \text{tr}(x_{k_2})  \vee \text{tr}(x_{k_3}))$, and 
-     $\kh(v_{k_3}, \text{tr}(x_{k_1}) \vee \text{tr}(x_{k_2})  \vee \text{tr}(x_{k_3}))$, which contradicts our assumptions; some quantifiers are equals; without loss of generality, assume $Q_{k_1} = Q_{k_2} = \forall$ and
-     $Q_3 = \exists$, note that in this case $\model, v \vDash \kh(x_{k_3}, \text{tr}(x_{v_3}))$, since we have $x_{k_3}$
-
-     If there are two equal indices in $\{k_1, k_2, k_3\}$, without loss of generality, consider the case $k_1=k_2$ and $k_2 \neq k_3$; in this case either $Q_{k1} = Q_{k2} = \forall$ and $Q_{k_3} = \exists$ or $Q_{k1} = Q_{k2} = \exists$ and  $Q_{k_3} = \forall$, let us prove the first case; the other is similar. Note that by definition of $\model^*$ we have  $x_{k_3} \reach{v_{k_3}} \delta_{T_{k_3}}$ and $x_{k_3} \reach{v_{k_3}} \delta_{F_{k_3}}$
-     thus we have $\model^* \vDash \kh(x_{k_3}, \mathit{tr}(x_{k_3})$ and 
-     so $\model^* \vDash \kh(x_{k_3}, \mathit{tr}(C_j)$. 
-
-     The case in which all the indices are equal: either all the quantifiers are $\forall$, or the quantifiers are $\exists$. In both cases, we can use the same reasoning as before. 
-\end{proof}
-\end{theorem}
-
-The following theorem connects the semantics of knowing-how logic with a semantic characterization of QBF via PLTs \cite{}.
-
-\begin{theorem} 
-$\model^* \vDash \psi^*$ iff $\psi$ is true
-
-\begin{proof} First, note that the memoryless and deterministic strategies of $\model^*$ are one-to-one with the possible assignments to the existential quantified  variables in $\phi_B$. More precisely, let $v: X \rightarrow  
-\{T, F\}$ a valuation over the set of variables. We define a strategy $\sigma_v(x_i) = (v_i, \delta_{v(x_i)})$ if $x_i$ is existentially quantified; and $\sigma_v(x_i) = (v_0, \mu^i_\forall)$ otherwise. Similarly, for any memoryless and deterministic strategy $\sigma$ we can define a valuation denoted 
-$\sigma_v$. 
-
-\noindent $\Rightarrow$) Suppose that $\model^* \vDash \psi^*$; in particular we must have $\model^* \vDash \phi_B$, i.e.,
-\[
-\model^* \vDash  \bigwedge_{1 \leq j \leq m} \bigvee_{x_k \in C_j} \kh^1(x_i,\text{tr}(C_j)
-\]
-
-\end{proof}
-\end{theorem}
-
-\fi
-
-%%%%%%%%%%%%%%%%%%%%%%%% BELOW ARE THE ATTEMPTS TO PROVE NP-COMPLETENESS
-\iffalse
-For each (non-probabilistic) LTS we can define a PLTS as follows.
-\begin{definition} Given an LTS $\model = (\S, \Act, \reach{}, \V)$ we define a PLTS $\model^1 = (\S^1, \Act^1, \reach{}^1,\V^1)$ where:
-\begin{itemize}
-    \item $\S^1 = \S$,
-    \item $\Act^1 = \Act$,
-    \item $\reach{}^1 = \{ s \reach{a} \delta_{s'} \mid s \reach{a} s' \}$,
-    \item $\V^1 = \V$.
-\end{itemize}
-\end{definition}
-The following property shows that in the probabilistic counterpart of an LTS, every cylinder has a measure of 0 or 1.
-\begin{proposition}  Let $\model$ be an LTS, and $\model^1$ be its probabilistic counterpart, then, for every $s \in \S$, strategy $\sigma$, and $\pi \in (\Act^1)^*$:
-\[
-\Prob^{\sigma}_s(\Cyl(\pi)) \in \{0,1\}
-\]
-\end{proposition}
-From this property, we can obtain the following corollary.
-\begin{corollary} Let $\model$ be an LTS, and $\model^1$ be its probabilistic counterpart, then:
-\[
-    \model^1, v \vDash \neg \kh^1(\varphi, \psi)  \text{ iff  for every } q \in (0,1] : \model^1, v \neg \vDash \kh^q(\varphi, \psi). 
-\]
-\begin{proof}
-\sloppy
-The only if direction is direct. For the other direction, if $\model^1, v \vDash \neg \kh^1(\varphi, \psi)$, then for some $s \in \S^1$ we have $\inf_{\sigma \in \Comp(\plan)}\Prob^\sigma_s(\Succ(\pi, \truthset{\model^1}{\psi_i})) < 1$, by Proposition~\ref{} we get
-$\inf_{\sigma \in \Comp(\plan)}(\Succ(\pi, \truthset{\model^1}{\psi_i})) = 0$ and therefore
-$\inf_{\sigma \in \Comp(\plan)}(\Succ(\pi, \truthset{\model^1}{\psi_i})) < q$ for every $q \in (0,1]$, or equivalently $\model^1, v \vDash \neg \kh^q(\varphi, \psi)$, for every $q \in (0,1]$.
-\end{proof}
-\end{corollary}
-Similarly, for each PLTS we can consider an LTS, as described in the following definition:
-\begin{definition}\label{def:plts-to-lts} Let $\model = (\S, \Act, \reach{}, \V)$ be a PLTS, we define an 
-LTS $\hat{\model} = (\hat{\S}, \hat{\Act}, \hat{\reach{}}, \hat{\V})$ where:
-\begin{itemize}
-\item $\hat{\S} = \S$, 
-\item $\hat{\Act} = \{(a,\mu) \mid a \in \Act \text{ and } \exists s,s' : s \reach{a} (s',\mu) \}$,
-\item $s \hatreach{(a,\mu)} s' \text{ iff } s \reach{a} (a,\mu´) \text{ and } \mu'(s')>0$,
-\item $\hat{\V}  = \V$.
-\end{itemize}
-\end{definition}
-Note that in $\hat{\model}$ executions are of form $\rho = s_0 (a_0,\mu_0) s_1 \dots s_{n-1} (a_{n-1},\mu_{n-1}) s_n$, we denote by $\check{\rho}$ the execution in $\model$ obtained when distributions are removed, in this case:  $\check{\rho} = s_0 a_0 s_1 \dots s_{n-1} a_{n-1} s_n$ which is a finite execution in $\model$.
-
-The following theorem introduces some interesting properties of $\hat{\model}$ which connect the probabilistic logic with the non-probabilistic one.
-\begin{theorem} Let $\model$ be a PLTS, and let $\hat{\model}$ be its non-probabilistic counterpart. For every $\plan \in \Act^*, s \in \S, \S' \subseteq \S$ it holds:
-\begin{enumerate}
-\item  $
-    \inf_{\sigma \in \Comp(\plan)}\Prob^\sigma_s(\Succ(\plan, S')) >0 \text{ implies }
-    s \in \text{SE}^{\hat{\model}}(\plan).
-$
-\item 
-$
-    \Prob^\sigma_s(\Succ(\plan, S') \cup \Succ(\plan, \S \setminus \S')) = 1, 
-$
-\item For $S'\neq \emptyset$:
-\[
-\inf_{\sigma \in \Comp(\pi)}\Prob^\sigma_s(\Succ(\plan, \S')) < q \text{ iff either there is a } s' \in \S \text{ s.t. }
-s \reach{\pi} s' \text{ and } s' \in S' \text{ or } s \notin \text{SE}(\pi)  
-\]
-\end{enumerate}
-\begin{proof}
-\noindent 1) For the case $\pi = \varepsilon$ we have that $s \in \text{SE}^{\hat{\model}}(\pi)$ holds by definition, and the property is trivially true. For
-$\pi = \pi' \cdot a$ for some $a$, we proceeds as follows:
-
-\end{proof}
-\end{theorem}
-Now we prove a central theorem of this section, which lets us prove the NP-completeness of Wang's semantics.
-\begin{theorem}\label{th:reduction-prob-to-nonprob}
-\[
-\phi = \bigwedge_{i \in I} \kh^{q_i}(\varphi_i,\psi_i) \wedge \bigwedge_{j \in J} \neg \kh^{q_j}(\varphi_j, \psi_j)
-\]
-be a formula in normal form, and let:
-\[
-\phi' = \bigwedge_{i \in I}( \kh(\varphi_i \wedge x_i, \psi_i))\wedge \bigwedge_{j \in J} \neg \kh(\varphi_j \wedge x_j, \psi_j )
-\wedge \bigwedge_{q_i \geq q_j} (x_j \Rightarrow x_i) \wedge \bigwedge_{j,j' \in J \wedge j \neq j'} \neg (x_j \wedge x_{j'})
-\]
-a formula where  $\{x_i \mid i \in I\}\cup\{x_i \mid j \in J \}$
-are fresh propositional variables. It holds that:
-\[
-\text{There exists a PLTS } \model \text{ such that } \model,v  \vDash \phi
-\text{  iff }
-\text{ there exists an LTS } \model' \text{ such that } \model', v' \vDash \phi'.
-\]
-\begin{proof}
-\noindent $\Rightarrow$) Assume that $\model, v \vDash \phi$ we define an LTS $\model'$ as follows:
-\begin{itemize}
-\item $S' = S \cup \{(s,i) \mid s \in S \wedge i \in I \wedge s \in \truthset{\model}{\phi_i}\} 
-              \cup \{(s,j) \mid s \in  \truthset{\model}{\phi_j} \wedge j \in J \wedge \forall \pi \in \Act^* : \inf_{\sigma \in \Comp(\pi)} \Prob_s^\sigma(\Succ(\pi,\truthset{\model}{\psi_j}))< q_j \}$.
-\item The relation $\rightarrow$ is defined as follows:
-    \begin{itemize}
-        \item $(s,i) \reach{(\varphi_i,\psi_i)} s'$ for all $(s, i) \in S $ and $s' \in \truthset{\model}{\psi_i}$,
-        \item $(s,j)  \reach{(\varphi_i,\psi_i)} s'$ for all $j \in J$, $i \in I$, $(s,j) \in S'$ and $s \in \truthset{\model}{x_i}$ and $s' \in \truthset{\model}{\neg \psi_j \wedge \psi_i}$,
-        \item $(s,j)  \reach{(\varphi_j,\psi_j)} s'$ for all $j \in J$, $i \in I$, $(s,j) \in S'$ and $s \notin \truthset{\model}{\vee_{i \in I} x_i}$ and $s' \in \truthset{\model}{\neg \psi_j}$.
-    \end{itemize}
-\item $V'(s) = V(s)$ if $s \in S$, $V'((s,i)) = V(s) \cup x_i $, $V'((s,i)) = V(s) x_j \{x_i \mid s \in \truthset{\model}{\phi_i} \wedge q_i \geq q_j\}$.
-\end{itemize}
-Let us prove that $\model', v' \vDash \phi'$.  First, we prove that $\model', v \vDash \kh(\phi_i \wedge x_i, \psi_i)$. If If $\truthset{\model}{\varphi_i} = \emptyset$, so $\truthset{\model'}{\varphi_i} = \emptyset$, and $\model', v \vDash \kh(\phi_i \wedge x_i, \psi_i)$. Otherwise, we have that $\truthset{\model}{\varphi_i} \neq \emptyset$, and so
-$\truthset{\model'}{\phi_i \wedge x_i} \neq \emptyset$ by definition. Let $w \in \truthset{\model'}{\phi_i \wedge x_i}$, we have that either $w = (s,i)$  or $w = (s,j)$ for some $s \in S$, $i \in I$, and $\j \in J$. If $w = (s,i)$, then since 
-\[
-\inf_{\sigma \in \Comp{\pi}} \Prob^\sigma_{s}(\Succ(\pi, \truthset{\model}{\psi_i})) \geq q_i > 0.
-\]
-we have $\truthset{\model}{\psi_i} \neq \emptyset$, and so there is some $s \in \truthset{\model}{\psi_i} \neq \emptyset$, which, by definition of $\rightarrow$ implies
-$\{(s,i)\} \reachg{(\phi_i,\psi_i)}{\truthset{\model}{\psi_i}}$, therefore
-$\model', v \vDash \kh(\phi_i \wedge x_i, \psi_i)$. If $w = (s,j)$, then we also have
-$(s,j) \in \truthset{\model'}{x_j}$ and then, by definition of $V'$, we must have $q_i \geq q_j$ hence:
-\[
-\inf_{\sigma \in \Comp{\pi}} \Prob^\sigma_{s}(\Succ(\pi, \truthset{\model}{\psi_i})) \geq q_i \geq q_j > \inf_{\sigma \in \Comp{\pi}} \Prob^\sigma_{s}(\Succ(\pi, \truthset{\model}{\psi_j}))
-\]
-thus:
-\[
-\inf_{\sigma \in \Comp{\pi}} \Prob^\sigma_{s}(\Succ(\pi, \truthset{\model}{\psi_i})) > \inf_{\sigma \in \Comp{\pi}} \Prob^\sigma_{s}(\Succ(\pi, \truthset{\model}{\psi_j}))
-\]
-which implies:
-\[
-\inf_{\sigma \in \Comp{\pi}} \Prob^\sigma_{s}(\Succ(\pi, \truthset{\model}{\psi_i}) \cap 
-\overline{\Succ(\pi, \truthset{\model}{\psi_j})}) > 0
-\]
-by definition of $\succ$ this is the same as:
-\[
-\inf_{\sigma \in \Comp{\pi}} \Prob^\sigma_{s}(\Succ(\pi, \truthset{\model}{\psi_i}) \cap 
-(\Succ(\pi, \truthset{\model}{\neg \psi_i}) \cup \cup_{\pi' \neq \pi}\Succ(\pi', \truthset{\model}{\neg \psi_i}))) > 0
-\]
-thus:
-\[
-\inf_{\sigma \in \Comp{\pi}} \Prob^\sigma_{s}(\Succ(\pi, \truthset{\model}{\psi_i}) \cap 
-(\Succ(\pi, \truthset{\model}{\neg \psi_i})) > 0
-\]
-and so 
-\[
-\inf_{\sigma \in \Comp{\pi}} \Prob^\sigma_{s}(
-(\Succ(\pi, \truthset{\model}{\neg \psi_i \wedge \psi_i})) > 0
-\]
-this means that $\truthset{\model}{\neg \psi_i \wedge \psi_i}) \neq \emptyset$, and so
-$\{(s,j)\} \reachg{(\varphi_i,\psi_i)}{\truthset{\model'}{\neg \psi_i \wedge \psi_i}}$, thus we also have $\model', v \vDash \kh(\phi_j, \psi_j)$.
-
-Now, let us prove $\model', v  \vDash \neg \kh(\phi_j \wedge x_j, \psi_j)$ for every $j \in J$. We know that $\model, v \vDash \kh^{q_j}(\phi_j, \psi_j)$, thus there is a
-$s \in \truthset{\model}{\phi_j}$ such that $\inf_{\sigma \in \Comp{\pi}} \Prob^\sigma_{s}(
-(\Succ(\pi, \truthset{\model}{\neg \psi_i})) \geq q_j$ for every $\pi \in \Act^*$. As a consequence, by selecting $\pi = \epsilon$, we get $s \in \truthset{\model'}{\psi_i}$, thus $\truthset{\model'}{\psi_i} \neq \emptyset$. Also, by definition of $S'$ we have  $(s,j) \in S'$, with $(s,j) \in \truthset{\model'}{\phi_j}$. 
-If $s \notin \truthset{\model'}{\bigvee_{i \in I} x_i}$, then by definition  the 
-unique plans strongly executable only have $\epsilon$ and $(\phi_j, \psi_j)$, for
-$\epsilon$ the property holds. For $(\phi_j, \psi_j)$ we also have $\{s\} 
-\reachg{(\phi_j,\psi_j)}{\truthset{\model'}{\neg \psi_j}}$. If If $s \in 
-\truthset{\model'}{\bigvee_{i \in I} x_i}$, then let $I' \subseteq I$ such that $(s,j) \in \truthset{\model'}{\bigwedge_{i \in I'} x_i}$, that is, by definition the actions that are strongly executable from $(s,j)$ are $\{(\phi_i,\psi_i) \mid i \in I'\} \cup \{\epsilon\}$,
-by the case proven before, we have that $\truthset{\model'}{\psi_i \wedge \neg \psi_j} \neq \emptyset$, an so 
-$\{s\} \reachg{(\phi_i, \psi_i)}{\truthset{\model'}{\psi_i \wedge \neg \psi_j}}$, this finishes all the cases and then
-$\model', v' \vDash \kh(\psi_j \wedge x_j, \psi_j)$. Note that we also have $\model', v \vDash  \bigwedge_{q_i \geq q_j} (x_j \Rightarrow x_i) \wedge \bigwedge_{j,j' \in J \wedge j \neq j'} \neg (x_j \wedge x_{j'})$ by definition of $V'$.
-
-\noindent $\Leftarrow$)  
-Assume that $\model, v \vdash \phi'$ with $\model = (\S,\Act,\reach{},V)$, we define an LTS $\model'$ such that $\model', v \vDash \phi$ as follows:
-\begin{itemize}
-    \item $\S' = \S$,
-    \item $\reach{}$ is defined as follows:
-    \begin{itemize}
-        \item $s \reach{(\phi_i,\psi_i,q_i)} \delta_{s'} $ if $s \in \truthset{\model}{\phi_i \wedge \bigwedge_{j\in J} \neg x_j }$, $s' \in \truthset{\model}{\psi_i}$,
-        \item $s \reach{(\phi_j,\psi_j,q_j)} \delta_{s'}$ if $s \in \truthset{\model}{\phi_j  \wedge  x_j }$.
-    \end{itemize}
-    \item $V'(s) = V(s) \setminus (\{x_i \mid i \in I\} \cup \{x_j \mid j \in J \})$
-\end{itemize}
-Let us prove that $model', v \vDash \phi$. First note that for propositional formulas without $x_i$'s and $x_j$'s occurrence both models coincide.
-
-Let $i \in I$, consider $\kh^{q_i}(\phi_i,\psi_i)$, and let $s \in \S'$ be such that $s \in \truthset{\model'}{\phi_i}$. We have either (i) $\model, s \vDash \wedge_{j \in J} \neg x_j$ or
-(ii) $\model, s \vDash \vee_{j \in J} x_j$. For case (i), by definition, we also have $s \in \truthset{\model}{\phi_i}$ and so $s \reach{(\phi_j,\psi_j,q_j)} \delta_{s}$, thus:
-\[
-\inf_{\sigma \in (\phi_j,\psi_j,q_j)} \Prob^\sigma_{s}(\Succ((\phi_j,\psi_j,q_j), \truthset{\model'}{\psi_j}))  = \Prob^{\sigma^*}_{s}(\Succ((\phi_j,\psi_j,q_j), \truthset{\model'}{\psi_j})) = 1 \geq q_i
-\]
-where $\sigma^*$ is a strategy that selects $(\phi_j,\psi_j,q_j)$ at state $s$.  
-
-For case (ii), if $s \ $
-
-Now, let $j \in J$
-
-
-\end{proof}
-\end{theorem}
-As a consequence, and using the result in \cite{ABCCDF26} that shows SAT is NP-complete for knowing-how, we conclude that SAT for probabilistic Wang's logic is NP-complete.
-\begin{theorem} $\mathit{SAT}(\PKhWang)$ is \NP-Complete.
-\end{theorem}
-\fi
 
 
 \section{Incompleteness in Probabilistic Knowing-How}
-The previous sections we proved the the NP-Completeness and \PSPACE-Completeness of the known version of Knowing-how logics. These formalisms are somehow limited in the kind of probabilistic reasoning one can perform with them. For instance, we cannot say that for all states satisfying a precondition, there is no plan achieving a probability greater than certain bound. We propose a basic extension of the logic in the previous sections,and show that this extension is not only undecidable but also is incomplete, in the sense that no axiomatic system can be given to characterize its theorems.
+In the previous sections, we proved the NP-completeness and \PSPACE-Completeness of the known version of Knowing-how logics. These formalisms are somehow limited in the kind of probabilistic reasoning one can perform with them. For instance, we cannot say that for all states satisfying a precondition, there is no plan achieving a probability greater than a certain bound. We propose a basic extension of the logic in the previous sections, and show that this extension is not only undecidable but also incomplete, in the sense that no axiomatic system can be given to characterize its theorems.
 
 To do so, we briefly introduce some basic concepts of Probabilistic Automata. 
 
-We introduce the following operator: $\kh_q(\varphi, \psi)$ where $q$ is a rational number, and $\varphi$ and $\psi$ are recursively defined formula with this new operator or the operators introduced in previous sections. The semantics is as follows:
+We introduce the following operator: $\kh_q(\varphi, \psi)$, where $q$ is a rational number, and $\varphi$ and $\psi$ are recursively defined formulas with this new operator or the operators introduced in previous sections. The semantics is as follows:
 \[
 \inf_{\sigma \in \Comp(\plan)} \Prob^\sigma_{s}(\Succ(\plan), \truthset{\model}{\psi}) \leq q
 \]
-For proving the incompleteness of this novel logic, we need the resort to the undecidability 
-of probabilistic automata. In \cite{} the accepting problem for probabilistic automata is shown undecidable, it is direct to use this property to show that they are non-recursively enumerable, since we were unable to find the result in the literature we included a proof of the result. 
+For proving the incompleteness of this novel logic, we need to resort to the undecidability 
+of probabilistic automata. In \cite{}, the acceptance problem for probabilistic automata is shown to be undecidable; it is straightforward to use this property to show that they are not recursively enumerable. Since we were unable to find the result in the literature, we included a proof of the result. 
 \begin{theorem} Given a probabilistic automata $\mathcal{A}$, the following problem i $\forall x : \mathcal{A}(x) \geq q$, for $q$ being a rational number, is non-recursively enumerable.
 \begin{proof}
-First, note that the problem $\exists x : \mathcal{A}(x)  < q$ is r.e. we just can use some ordering between probabilistic automaton: $\mathcal{A}_0, \mathcal{A}_1, \dots$ and words: $w_0, w_1, \dots$ and run $\mathcal{A}_0(w_0)$, $\mathcal{A}_0(w_1), \mathcal{A}_1(w_0)$, etc. If  $\mathcal{A}_i(w_j) \geq q$ we print $\mathcal{A}_i$, eventually if any automaton $\mathcal{A}$ such that $\mathcal{A}(w) \geq q$ for some $w$ will be printed. Now, assume that $\forall x : \mathcal{A})(x) \geq q$ is recursively enumerable, since $\text{Accept(q)}$ and $\overline{\text{Accept(q)}}$ are recursively enumerable we have that $\text{Accept(q)}$ is decidable, which contradicts a basic result on probability automata \cite{}.
+First, note that the problem $\exists x: \mathcal{A}(x)  < q$ is r.e. We can use some ordering between probabilistic automata: $\mathcal{A}_0, \mathcal{A}_1, \dots$ and words: $w_0, w_1, \dots$ and run $\mathcal{A}_0(w_0)$, $\mathcal{A}_0(w_1), \mathcal{A}_1(w_0)$, etc. If  $\mathcal{A}_i(w_j) \geq q$ we print $\mathcal{A}_i$, eventually if any automaton $\mathcal{A}$ such that $\mathcal{A}(w) \geq q$ for some $w$ will be printed. Now, assume that $\forall x : \mathcal{A})(x) \geq q$ is recursively enumerable; since $\text{Accept(q)}$ and $\overline{\text{Accept(q)}}$ are recursively enumerable, we have that $\text{Accept(q)}$ is decidable, which contradicts a basic result on probability automata \cite{}.
 \end{proof}
 \end{theorem}
 We will encode this problem using the new logic. 
