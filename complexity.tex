@@ -103,7 +103,7 @@ For the next results, we need to establish the following lemma, which holds sinc
   \item\label{lemma:ccc-3} exists $(\varphi_1,\varphi_2,q) \in \Act^\Gamma$ s.t.
     \begin{enumerate} 
       \item\label{lemma:ccc-3a} exists $\Delta'' \in S', \mu \in  \Dist(S^\Gamma)$ s.t. $\Delta \reachg{\cmodel}{(\varphi_1,\varphi_2,q)} \mu \wedge \mu(\Delta'')>0$ and 
-      \item\label{lemma:ccc-3b} for all $\Delta'' \in S'$, $\mu \in \Dist(S^\Gamma) : \Delta \reachg{\cmodel}{(\varphi_1,\varphi_2,q)} \mu  \Rightarrow \mu(\Delta'') \geq q$.
+      \item\label{lemma:ccc-3b} for all $\Delta'' \in S'$, $\mu \in \Dist(S^\Gamma), \Delta \reachg{\cmodel}{(\varphi_1,\varphi_2,q)} \mu$ implies  $\mu(\Delta'') \geq q$.
     \end{enumerate} 
 \end{enumerate}
 \end{lemma}
@@ -141,19 +141,19 @@ $\strat_0(\Delta)((\varphi'_1,\varphi'_2,q'), \mu_0)=1$ with $\mu_0(S')\geq q$, 
 Hence, there is an optimal memoryless strategy $\strat_0$ s.t. $\strat_0(\Delta)((\varphi_1, \varphi_2,q), \mu)=1$ and $\mu(S') \geq q$. Thus, there exists 
 $(\varphi'_1,\varphi'_2,q') \in \Unc^\Gamma$ s.t. $\Prob^{\strat_0}_{\Delta}(\Succ((\varphi'_1,\varphi'_2,q'), S')) \geq q$ and therefore exists 
 $(\varphi'_1,\varphi'_2,q') \in \Unc^\Gamma $ s.t. $\inf_{\strat \in \Comp((\varphi'_1,\varphi'_2,q'))}\Prob^\strat_{\Delta}(\Succ((\varphi'_1,\varphi'_2,q'), S')) \geq q$. 
-By selecting $\plans = \{\{(\varphi_1,\varphi_2,q)\}\}$, we get that exists $\plans \in U$ s.t. for all $\plan \in \plans$, $\inf_{\strat \in \plan}\Prob^\strat_{\Delta}(\Succ(\plan, S')) \geq q$. 
+By selecting $\plans = \{\{(\varphi_1,\varphi_2,q)\}\}$, we get that exists $\plans \in \Unc^\Gamma$ s.t. for all $\plan \in \plans$, $\inf_{\strat \in \plan}\Prob^\strat_{\Delta}(\Succ(\plan, S')) \geq q$. 
 \end{proof}
 
 A similar proof shows that the property also holds for the selected model, as introduced in Def.~\ref{def:selected-model}.
 
 \begin{lemma}\label{lemma:characterization-slected-truth} Given a selected model $\model^\varphi_\Delta=\tup{\S^\varphi_\Delta,\reach{}^\varphi_\Delta,\Unc^\varphi_\Delta,\V^\varphi_\Delta,\Act^\varphi_\Delta}$ as in Def.~\ref{def:selected-model},  $S'\cup\set{\Delta'} \subseteq S^\varphi_\Delta$ and $q>0$, we have that:
 \begin{enumerate}
-  \item \label{lemma:cst-1} exists$ \plans \in \Unc^\Gamma$ s.t. for all $\plan \in \plans$,  $\inf_{\strat \in \plan}\Prob^\strat_{\Delta'}(\Succ(\plan, S')) \geq q$.
-  \item \label{lemma:cst-2} exists $\plans \in \Unc^\Gamma$  s.t. $\inf_{\strat \in \plans}\Prob^\strat_{\Delta'}(\Succ(\plans, S')) \geq q$.
+  \item \label{lemma:cst-1} exists $\plans \in \Unc^\varphi_\Delta$ s.t. for all $\plan \in \plans$,  $\inf_{\strat \in \plan}\Prob^\strat_{\Delta'}(\Succ(\plan, S')) \geq q$.
+  \item \label{lemma:cst-2} exists $\plans \in \Unc^\varphi_\Delta$  s.t. $\inf_{\strat \in \plans}\Prob^\strat_{\Delta'}(\Succ(\plans, S')) \geq q$.
   \item \label{lemma:cst-3} exists $(\varphi_1,\varphi_2,q) \in \Act^\varphi_\Delta$ s.t.  
     \begin{enumerate} 
       \item \label{lemma:cst-3a} exists $\Delta'' \in S', \mu \in  \Dist(S^\varphi_{\Delta'})$ s.t. $\Delta' \reachg{\model^\varphi_\Delta}{(\varphi_1,\varphi_2,q)} \mu \wedge \mu(\Delta'')>0$ and 
-      \item \label{lemma:cst-3b} forall $\Delta'' \in S', \mu \in \Dist(S^\varphi_\Delta)$, $\Delta' \reachg{\model^\varphi_{\Delta'}}{(\varphi_1,\varphi_2,q)} \mu  \Rightarrow \mu(\Delta'') \geq q$.
+      \item \label{lemma:cst-3b} for all $\Delta'' \in S', \mu \in \Dist(S^\varphi_\Delta)$, $\Delta' \reachg{\model^\varphi_{\Delta'}}{(\varphi_1,\varphi_2,q)} \mu$ implies  $\mu(\Delta'') \geq q$.
     \end{enumerate} 
 \end{enumerate}
 \end{lemma}
@@ -178,68 +178,66 @@ Let us prove that $\cmodel,\Delta'\models\psi$ iff $\model^\varphi_\Delta,\Delta
 
 \noindent\underline{Inductive Cases:} For Boolean operators, the property follows by applying the inductive hypothesis. Then, assume $\psi = \kh^q(\varphi_1,\varphi_2)$. 
 
-\noindent $\Rightarrow)$   $\cmodel,\Delta' \models \kh^q(\varphi_1,\varphi_2)$ iff there is  $\plans \in \Unc^\Gamma$ such that for all $\plan \in \plans$ it holds
-${\truthset{\cmodel}{\varphi_1} \reach{\plan}_q \truthset{\cmodel}{\varphi_2}}$. This means that for some $(\varphi'_1, \varphi'_2,q') \in \Act^\Gamma$:
-${\truthset{\cmodel}{\varphi_1} \reach{(\varphi'_1, \varphi'_2,q')}_q \truthset{\cmodel}{\varphi_2}}$. If $\truthset{\cmodel}{\varphi_1} = \emptyset$, then by inductive hypothesis we have: $\truthset{\model^\varphi_\Delta}{\varphi_1} \subseteq \truthset{\cmodel}{\varphi_1}$ and the result follows. Otherwise, by definition of $\vDash$ we have that there is a $\plans \in \Unc^\Gamma$ such that for all $\plan \in \plans$ it holds:
+\noindent $\Rightarrow)$   $\cmodel,\Delta' \models \kh^q(\varphi_1,\varphi_2)$ iff there is  $\plans \in \Unc^\Gamma$ s.t. for all $\plan \in \plans$ it holds
+${\truthset{\cmodel}{\varphi_1} \reach{\plan}_q \truthset{\cmodel}{\varphi_2}}$. This means that for some $(\varphi'_1, \varphi'_2,q') \in \Act^\Gamma$, we have 
+${\truthset{\cmodel}{\varphi_1} \reach{(\varphi'_1, \varphi'_2,q')}_q \truthset{\cmodel}{\varphi_2}}$. If $\truthset{\cmodel}{\varphi_1} = \emptyset$, then by inductive hypothesis we have: $\truthset{\model^\varphi_\Delta}{\varphi_1} \subseteq \truthset{\cmodel}{\varphi_1}$ and the result follows. Otherwise, by definition of $\models$ we have that there is $\plans \in \Unc^\Gamma$ such that for all $\plan \in \plans$ it holds that for all $\Delta'' \in \truthset{\cmodel}{\varphi_1}$, 
 \[
 \inf_{\strat \in \Comp(\plan)}\Prob^\strat_{\Delta''}(\Succ( \plan,\truthset{\cmodel}{\varphi_2})) \geq q.
 \]
-for all $\Delta'' \in \truthset{\cmodel}{\varphi_1}$. But by Lemma~\ref{lemma:characterization-canonical-truth} this implies:
+By Lemma~\ref{lemma:characterization-canonical-truth}, this implies:
 \begin{equation}
-\exists (\varphi'_1,\varphi'_2,q') \in \Act^\Gamma : \forall \Delta'' \in \truthset{\cmodel}{\varphi_1} \text{ and } \Delta \reachg{\cmodel}{(\varphi'_1,\varphi'_2,q')} \mu : \mu(\Delta'') \geq q
+\text{exists } (\varphi'_1,\varphi'_2,q') \in \Act^\Gamma \text{ s.t. for all } \Delta'' \in \truthset{\cmodel}{\varphi_1} \text{ and } \Delta \reachg{\cmodel}{(\varphi'_1,\varphi'_2,q')} \mu, \  \mu(\Delta'') \geq q
 \end{equation}
-Particularly, in the canonical model we have:
+Particularly, in the canonical model we have that 
 \begin{equation}
- \forall \Delta'' \in \truthset{\cmodel}{\varphi_1} \text{ and } \Delta \reachg{\cmodel}{(\varphi_1,\varphi_2,q)} \mu : \mu(\Delta'') \geq q
+ \text{for all } \Delta'' \in \truthset{\cmodel}{\varphi_1} \text{ and } \Delta \reachg{\cmodel}{(\varphi_1,\varphi_2,q)} \mu, \ \mu(\Delta'') \geq q.
 \end{equation}
-Thus, by Def.~\ref{def:selection-function}(5) and Def.~\ref{def:selection-function}(6), and since we assumed $\truthset{\cmodel}{\varphi_1} \neq \emptyset$, we have $\{\Delta'', \Delta'''\} \in S^\varphi_\Delta$
+Thus, by Def.~\ref{def:selection-function}(5) and Def.~\ref{def:selection-function}(6), and since we assumed $\truthset{\cmodel}{\varphi_1} \neq \emptyset$, we have $\{\Delta'', \Delta'''\} \subseteq \S^\varphi_\Delta$
 such that $\Delta'' \reachg{\model^\varphi_\Delta}{(\varphi_1,\varphi_2,q)} \mu$ where
-$\mu(\Delta''') \geq q$ and $\Delta''' \in \truthset{\model^\varphi_\Delta}{\varphi_2}$ (by induction). 
+$\mu(\Delta''') \geq q$ and $\Delta''' \in \truthset{\model^\varphi_\Delta}{\varphi_2}$ (by induction hypothesis). 
 %\[
 %\inf_{\strat \in \Comp((\varphi_1,\varphi_2,q))}\Prob^\strat_{\Delta''}(\Succ( \%{(\varphi'_1,\varphi'_2,q')\},\truthset{\model^\varphi_\Delta}{\varphi_2})) \geq q.
 %\]
 Now, take any $\Delta_0 \in \truthset{\model^\varphi_\Delta}{\varphi_1}$
-such that $\Delta_0 \reachg{\cmodel}{(\varphi_1,\varphi_2,q)} \mu_0$ for some $\mu_0$, by induction,
+such that $\Delta_0 \reachg{\cmodel}{(\varphi_1,\varphi_2,q)} \mu_0$ for some $\mu_0$, by induction hypothesis,
 $\Delta_0 \in \truthset{\cmodel}{\varphi_1}$ and, by definition of the canonical model, we have that
- $\mu_0(\Delta''') \geq q$, 
-and by Def.~\ref{def:selected-model} we get $\Delta_0 \reachg{\model^\varphi_\Delta}{(\varphi_1,\varphi_2,q)} \mu_0$
-thus:
+ $\mu_0(\Delta''') \geq q$. 
+By Def.~\ref{def:selected-model}, we get $\Delta_0 \reachg{\model^\varphi_\Delta}{(\varphi_1,\varphi_2,q)} \mu_0$.
+Thus, exists $ (\varphi_1,\varphi_2,q) \in \Act^\varphi_\Delta$ s.t.: 
 \begin{align*}
-&\exists (\varphi_1,\varphi_2,q) \in \Act^\varphi_\Delta : (\exists \Delta'' \in \truthset{\model^\varphi_\Delta}{\varphi_2}, \mu \in  \Dist(S^\varphi_\Delta) : \Delta \reachg{\model^\varphi_\delta}{(\varphi_1,\varphi_2,q)} \mu \wedge \mu(\Delta'')>0) \\
-& \hspace*{3cm}\wedge \\
-& \hspace*{3cm} ( \forall \Delta'' \in S', \mu \in \Dist(S^\varphi_\Delta) : \Delta \reachg{\model^\varphi_\Delta}{(\varphi_1,\varphi_2,q)} \mu  \Rightarrow \mu(\Delta'') \geq q) 
+& \text{ exists }  \Delta'' \in \truthset{\model^\varphi_\Delta}{\varphi_2}, \mu \in  \Dist(S^\varphi_\Delta) \text{ s.t. } \Delta \reachg{\model^\varphi_\Delta}{(\varphi_1,\varphi_2,q)} \mu \wedge \mu(\Delta'')>0  \text{ and } \\
+& \text{ for all } \Delta'' \in S', \mu \in \Dist(S^\varphi_\Delta), \ \Delta \reachg{\model^\varphi_\Delta}{(\varphi_1,\varphi_2,q)} \mu  \text{ implies } \mu(\Delta'') \geq q.
 \end{align*}
 Thus, by Lemma~\ref{lemma:characterization-slected-truth}:
 \[
-\exists \plans \in U : \forall \plan \in \plans : \inf_{\strat \in \plan}\Prob^\strat_{\Delta}(\Succ(\plan, S')) \geq q
+\text{exists } \plans \in \Unc^\varphi_\Delta \text{ s.t. for all }\plan \in \plans, \ \inf_{\strat \in \plan}\Prob^\strat_{\Delta}(\Succ(\plan, S')) \geq q,
 \]
-which means that $\model^\varphi_\Delta, \Delta \vDash \model,\Delta' \models \kh^q(\varphi_1,\varphi_2)$.
+which means that $\model^\varphi_\Delta, \Delta \models\kh^q(\varphi_1,\varphi_2)$.
 
 \noindent $\Leftarrow)$ Suppose $\model^\varphi_\Delta,\Delta'\models\kh^q(\varphi_1,\varphi_2)$. Then, there exists some  $\set{(\varphi'_1, \varphi'_2, q')}\in\Unc^\varphi_\Delta$ such that ${\truthset{\model^\varphi_\Delta}{\varphi_1} \reach{(\varphi'_1, \varphi'_2, q')}_q \truthset{\model^\varphi_\Delta}{\varphi_2}}$. If  $\truthset{\model^\varphi_\Delta}{\varphi_1} = \emptyset$, then $\truthset{\cmodel}{\varphi_1} = \emptyset$ also; otherwise,  rules 
-(5)-(7) of Def.\ref{def:selection-function} apply, and by induction we must have some $\Delta_0 \in \truthset{\model^\varphi_\Delta}{\varphi_1}$ which is not the case. As $\truthset{\cmodel}{\varphi_1} = \emptyset$ we also have $\cmodel,\Delta'\models\kh^q(\varphi_1,\varphi_2)$. Otherwise, if
+(5)-(7) of Def.\ref{def:selection-function} apply, and by induction hypothesis we must have some $\Delta_0 \in \truthset{\model^\varphi_\Delta}{\varphi_1}$ which is not the case. Since $\truthset{\cmodel}{\varphi_1} = \emptyset$, we also have $\cmodel,\Delta'\models\kh^q(\varphi_1,\varphi_2)$. Otherwise, if
 $\truthset{\model^\varphi_\Delta}{\varphi_1} \neq \emptyset$, aiming for a contradiction, assume $\cmodel,\Delta' \not \models \kh^q(\varphi_1,\varphi_2)$, that is,
 $\truthset{\cmodel}{\kh^q(\varphi_1,\varphi_2)}=\emptyset$.  
-Also, by Lemma~\ref{lemma:characterization-canonical-truth} and definition of $\vDash$ we have a set $\emptyset \neq S' \subseteq \truthset{\cmodel}{\varphi_1}$  such that
-for all $\Delta' \in S'$:
+Also, by Lemma~\ref{lemma:characterization-canonical-truth} and definition of $\models$ we have a set $\emptyset \neq S' \subseteq \truthset{\cmodel}{\varphi_1}$  such that
+for all $\Delta' \in S'$, we have that for all $(\varphi_1,\varphi_2,q) \in \Act^\Gamma$, 
 \begin{align*}
-&\forall (\varphi_1,\varphi_2,q) \in \Act^\Gamma : (\forall \Delta'' \in S'', \mu \in  \Dist(S^\Gamma) : \neg (\Delta' \reachg{\cmodel}{(\varphi_1,\varphi_2,q)} \mu) \vee \mu(\Delta'')=0) \ (\ast)\\
-& \hspace*{3.2cm}\vee \\
-& \hspace*{3.2cm} ( \exists \Delta'' \in S', \mu \in \Dist(S^\Gamma) : (\Delta' \reachg{\cmodel}{(\varphi_1,\varphi_2,q)} \mu)  \wedge \mu(\Delta'') < q) \ ({\ast}{\ast})
+& \text{for all } \Delta'' \in S'', \mu \in  \Dist(S^\Gamma),  (\Delta' \reachg{\cmodel}{(\varphi_1,\varphi_2,q)} \mu) \text{ implies } \mu(\Delta'')=0  \ ({\ast}) \text{ or }\\
+& \text{exists } \Delta'' \in S', \mu \in \Dist(S^\Gamma) \text{ s.t. } (\Delta' \reachg{\cmodel}{(\varphi_1,\varphi_2,q)} \mu)  \wedge \mu(\Delta'') < q \ ({\ast}{\ast}).
 \end{align*}
 If every $\Delta' \in S'$ satisfies $(\ast)$, then, by Def.~\ref{def:selection-function}(8) there is a  $\Delta_1 \in \truthset{\cmodel}{\varphi_1}$  such 
-that  $\Delta_1 \in S^\varphi_\Delta$ and since $\reach{}^\varphi_\Delta \subseteq \reach{}^\Gamma$, we have that:
+that  $\Delta_1 \in S^\varphi_\Delta$ and since $\reach{}^\varphi_\Delta \subseteq \reach{}^\Gamma$, we have that for all $(\varphi_1,\varphi_2,q) \in \Act^\varphi_\Delta$, 
 \begin{align*}
-&\forall (\varphi_1,\varphi_2,q) \in \Act^\varphi_\Delta : (\forall \Delta'' \in S'', \mu \in  \Dist(S^\varphi_\Delta) : \neg (\Delta_1 \reachg{\model^\varphi_\Delta}{(\varphi_1,\varphi_2,q)} \mu) \vee \mu(\Delta'')=0) 
+&\text{ for all } \Delta'' \in S'', \mu \in  \Dist(S^\varphi_\Delta), (\Delta_1 \reachg{\model^\varphi_\Delta}{(\varphi_1,\varphi_2,q)} \mu) \text{ implies } \mu(\Delta'')=0,
 \end{align*}
 which, by Lemma~\ref{lemma:characterization-slected-truth}, implies:
 \[
-\forall (\varphi_1,\varphi_2,q) \in \Act^\varphi_\Delta : \inf_{\strat \in \plan}\Prob^\strat_{\Delta_1}(\Succ(\plan, \truthset{\model^\varphi_\Delta}{\varphi_2})) < q  
+\text{ for all }  (\varphi_1,\varphi_2,q) \in \Act^\varphi_\Delta, \ \inf_{\strat \in \plan}\Prob^\strat_{\Delta_1}(\Succ(\plan, \truthset{\model^\varphi_\Delta}{\varphi_2})) < q, 
 \]
-which contradicts our assumption. Otherwise, if some states in $S'$ satisfy (${\ast}{\ast}$)
-we have by rules (5)-(6) of Def.~\ref{def:selection-function} that there are some $\Delta_1, \Delta_2 \in S^\varphi_\Delta$
-such that $\Delta_1 \reachg{M^\Gamma}{(\varphi'_1,\varphi'_2,q')} \Delta_2$ with 
-$\Delta_2 \in \truthset{\model^\varphi_\Delta}{\varphi_2}$ and $\mu(\Delta_2) < q$, and by Def.~\ref{def:selected-model} we have that $\Delta_1 \reachg{M^\varphi_\Delta}{(\varphi'_1,\varphi'_2,)} \Delta_2$,
-and then by Lemma~\ref{lemma:characterization-slected-truth} we get $M^\varphi_\Delta, \Delta \not\vDash \kh^q(\varphi_1,\varphi_2)$ which contradicts our assumption, and therefore $\cmodel,\Delta' \models \kh^q(\varphi_1,\varphi_2)$.
+contradicting our assumption. Otherwise, if some states in $S'$ satisfy (${\ast}{\ast}$)
+we have by rules (5)-(6) of Def.~\ref{def:selection-function} that there are some $\Delta_1, \Delta_2 \in \S^\varphi_\Delta$
+such that $\Delta_1 \reachg{\cmodel}{(\varphi'_1,\varphi'_2,q')} \Delta_2$ with 
+$\Delta_2 \in \truthset{\model^\varphi_\Delta}{\varphi_2}$ and $\mu(\Delta_2) < q$, and by Def.~\ref{def:selected-model} we have that $\Delta_1 \reachg{\model^\varphi_\Delta}{(\varphi'_1,\varphi'_2,q')} \Delta_2$,
+and then, by Lemma~\ref{lemma:characterization-slected-truth}, we get $\model^\varphi_\Delta, \Delta \not\models \kh^q(\varphi_1,\varphi_2)$ contradicting our assumption. Therefore,  $\cmodel,\Delta' \models \kh^q(\varphi_1,\varphi_2)$.
 \end{proof}
 
 Notice that our previous polynomial size model property for $\PKhunc$ is not enough to obtain an $\NP$-upper bound for satisfiability. From our result, we can always assume that, given a formula $\varphi$, we can guess a model $\model$ that is polynomial w.r.t. the size of $\varphi$ which satisfies such a formula. In order to get a nondeterministic procedure, we need to verify that indeed $\model,s\models\varphi$ at some state $s$, but, as shown in~\cite{CDF25}, the model checking problem is undecidable in the general case. Fortunately, we can restrict ourselves to the subproblem for models belonging to the class $\smodel$, which is in $\PTIME$, as shown below. Furthermore, for $\PKhadapt$ this is not an issue, but our next results hold also for this logic by~\Cref{lemma:adapt-not-adapt}.
@@ -295,7 +293,7 @@ for all $\plans \in \Unc$ we have $\plans = \{\{a\}\}$ for some $a \in \Act$. Th
 $\truthset{\model}{\varphi_1} \reach{a}_q \truthset{\model}{\varphi_2}$ for some $a \in \Act$, which by definition of complying strategy, this is the
 same as $\inf_{\strat \in\Comp(a)}\Prob^\strat_s(\Succ(a,\truthset{\model}{\varphi_2})) \geq q$.  Since we have a unique action in the sequence, this is equivalent to:
 $\min_{(s,a,\mu)}\mu(s,\truthset{\model}{\varphi_2}) \geq q$.  This is computed by 
-line~\ref{line-algo-comp-prob}, thus the algorithm returns $\S$ and naturally $s \in \S$. The other direction is similar, which proves the correctness of the algorithm.
+line~\ref{line-algo-comp-prob}, thus the algorithm returns $\S$ and naturally $s \in \S$. The other direction is similar, concluding the correctness of the algorithm.
 
 Now, we analyze the running time of Algorithm~\ref{alg:MC}. Note that 
 line~\ref{line-algo-comp-prob} can be computed in time $O(\card{\Act}*\card{\S}*\card{\reach{}}*\card{\S}^{2})$ (taking into account that we are multiplying vectors with a $\card{\S}\times \card{\S}$ matrix). This is the most expensive non-recursive line of the algorithm, thus in the worst case we have $O(\card{\varphi}*\card{\Act}*\card{\reach{}}*\card{\S}^{3.3})$ and so
@@ -405,11 +403,11 @@ in an $\LA$ model.
 \begin{proof}
 
 \noindent $(\Rightarrow)$)
-Let $\model = \tup{\S,\Act,\reach{},\V}$ be a PLTS  such that $\model \vDash \varphi$
+Let $\model = \tup{\S,\Act,\reach{},\V}$ be a PLTS  such that $\model \models \varphi$
 and let
 $\amodel = \tup{\S,\V}$ be a S5 model obtained by removing the actions and transitions of $\model$.  
 Note that $\truthset{\model}{\alpha} = \truthset{\amodel}{\alpha}$ for each of them.
-We prove that $\amodel \vDash \theta$. 
+We prove that $\amodel \models \theta$. 
 
 Let $i \in I$ and a witness $\plan_i$ with $\truthset{\model}{\psi_i} \reachg{q_i}{\plan_i}
  \truthset{\model}{\chi_i}$.
@@ -421,16 +419,16 @@ $\inf_{\strat \in \Comp(\plan_i)}
  \geq q_i > 0$
 we get $\Succ(\plan_i,\truthset{\model}{\chi_i}) \neq \emptyset$, and hence
 $\truthset{\model}{\chi_i} \neq \emptyset$ and
-$\truthset{\amodel}{\E\chi_i} = \S$. This proves $\amodel \vDash (\A(\lnot\psi_i) \lor \E\chi_i)$.
+$\truthset{\amodel}{\E\chi_i} = \S$. This proves $\amodel \models (\A(\lnot\psi_i) \lor \E\chi_i)$.
 
 \sloppy On the other hand, let $j \in J$ be an arbitray index, take $\plan = \epsilon$, as we have
 $\inf_{\strat \in \Comp(\varepsilon)}\Prob^{\strat}_{s}(\Succ(\varepsilon,\truthset{\model}{\chi_j})) < q_j$ for
 $s \in \truthset{\model}{\psi_j}$. The unique strategy compatible with $\epsilon$ is the strategy $\strat(\rho)(\bot)=1$, 
 but then $\inf_{\strat \in \Comp(\varepsilon)}\Prob^{\strat}_{s}(\Succ(\varepsilon,\truthset{\model}{\chi_j})) < q_j$ is true
 iff $s \in \truthset{\model}{\neg \chi_j}$ thus $s \in \truthset{\model}{\psi_j \wedge \neg \chi_j}$ and thus
-$\amodel \vDash \E(\psi_j \land \lnot\chi_j)$.
+$\amodel \models \E(\psi_j \land \lnot\chi_j)$.
 
-We need to prove that $\amodel \vDash \theta_D$. Let
+We need to prove that $\amodel \models \theta_D$. Let
 $D = \csetc{(t,s)}{I^{2}}
       {\truthset{\model}{\chi_t} \not\subseteq
        \truthset{\model}{\psi_s}}$,
@@ -530,7 +528,7 @@ $\plan$-compatible strategy  $\strat$ we have $\strat(u)(a_i) = \mu_{i,t,j}$ (if
 or  $\strat(u)(a_i) = \mu_{i,t}$ (if $J = \emptyset$). Consider the first option, 
 we have that $\mu_{i,t,j}(\truthset{\amodel}{\chi_i}) \geq q_i$ (since $t \in \truthset{\amodel}{\chi_i}$)
 so $\truthset{\model}{\psi_i} \reachg{q_i}{\reset\,a_i} \truthset{\model}{\chi_i}$ and similarly for $\mu_{i,t}$, thus
-$\model' \vDash \kh^{q_i}{\psi_i, \chi_i}$.
+$\model' \models \kh^{q_i}{\psi_i, \chi_i}$.
 
 Let $j \in J$.  We have to show that no $\plan \in \Act^{*}$ witnesses
 $\kh^{q_j}(\psi_j,\chi_j)$. Thus, we have to show for each $\plan$,
