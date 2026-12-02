@@ -368,7 +368,7 @@ Hence
 \end{align*}
 the last step because $\strat_1 \in \Comp(\plan_1)$ and
 $A \reachg{q_1}{\plan_1} B$.  Since each
-$\strat \in \Comp(\plan_1\plan_2)$ is greater or equal to $q_1q_2$, we have that the infimum too, which completes the proof.
+$\strat \in \Comp(\plan_1\plan_2)$ is greater than or equal to $q_1q_2$, we have that the infimum too, which completes the proof.
 \end{proof}
 Given a finite index set $I$ and formulas $\kh^{q_i}(\psi_i, \chi_i)$ where $q_i \in (0,1]$, a 
 $\overline{D} \subseteq I \times I$ and a threshold $q \in (0,1]$,
@@ -380,7 +380,7 @@ we define the \emph{filtered reachability relation} as follows:
          i_0 = s,\ i_k = t,\
          \textstyle\prod_{m=0}^{k} q_{i_m} \geq q},
 \]
-where paths of length $k = 0$ are allowed, the product being $q_s$.
+Note that when $k = 0$, the product is $q_s$.
 \begin{lemma}\label{lem:conj}
 Let $I,J$ be finite and disjoint, and let
 \[
