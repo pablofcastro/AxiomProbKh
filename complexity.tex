@@ -301,24 +301,30 @@ $O((\card{\varphi}+\card{\model})^2)$, which is polynomial w.r.t $\card{\varphi}
 \end{proof}
 
 
-\section{NP-completeness of Wang's Semantics}
+\section{Complexity of the Satisfiability Problem over Linear Plans}
+\label{sec:sat-linear}
 
-We prove that the satisfiability problem for probabilistic Wang's knowing-how logic $\mathcal{L}_{\kh^q}$ is \textsc{NP}-complete.
+We turn now to characterize the complexity of the satisfiability problem for  the probabilistic knowing-how logic over linear plans $\mathcal{L}_{\kh^q}$. Precisely, we will show that it is \textsc{NP}-complete, preserving the complexity if its non-probabilistic counterpart. 
 The proof proceeds via a polynomial-time reduction between satisfiability in $\mathcal{L}_{\kh^q}$ over PLTSs and satisfiability in the
-non-probabilistic logic $\mathcal{L}_{\kh}$ over LTSs, combined with the \textsc{NP}-completeness of the latter \cite{ArecesEtAl2026}.
+non-probabilistic logic $\mathcal{L}_{\kh}$ over LTSs, combined with the \textsc{NP}-completeness of the latter \cite{ABCCDF26}. \raul{check if the proof proceeds exactly like that}
 
-\begin{theorem}\label{lem:comp} Let $\model$ be a PLTS, let $A,B,C \subseteq \S$, let
-$\plan_1,\plan_2 \in \Act^{*}$ and let $q_1,q_2 \in (0,1]$.  If
+We start by proving the next lemma, which will enable us to compose linear plans while preserving certain probability constraints.
+
+\begin{lemma}\label{lem:comp} Let $\model=\tup{\S^\Gamma,\Act^\Gamma,\reach{}^\Gamma,\Unc^\Gamma,\V^\Gamma}$ be a PLTS and $A,B,C \subseteq \S$. Let
+$\plan_1,\plan_2 \in \Act^{*}$ and $q_1,q_2 \in (0,1]$.  If
 $A \reachg{q_1}{\plan_1} B$ and $B \reachg{q_2}{\plan_2} C$, then
 $A \reachg{q_1q_2}{\plan_1\plan_2} C$.
-\end{theorem}
+\end{lemma}
 \begin{proof}
 Fix $s \in A$ and $\strat \in \Comp(\plan_1\plan_2)$.  Every element of
-$\Succ(\plan_1\plan_2, C)$ has the form $\rho_1 \comp \rho_2\complete$
+$\Succ(\plan_1\plan_2, C)$ is of the form $\rho_1 \comp \rho_2\complete$
 with $\first(\rho_1) = s$, $\bar\rho_1 = \plan_1$,
 $\first(\rho_2) = \last(\rho_1)$, $\bar\rho_2 = \plan_2$ and
-$\last(\rho_2) \in C$, where $\comp$ identifies $\last(\rho_1)$ with
-$\first(\rho_2)$.
+$\last(\rho_2) \in C$. The execution $\rho_1\comp\rho_2\complete$ is defined as 
+the composition 
+$s_0\, a_1\, s_1\ldots s_{n-1}\, a_n\, s_n\, a_1\, t_1\,b_1\, \dots t_{m-1}\, b_{m}\, t_m$, 
+whenever $\rho_1 = s_0\, a_1\, s_1\ldots s_{n-1}\, a_n\, s_n$,
+$\rho_2 = t_0\, a_1\, t_1\,b_1\, \dots t_{m-1}\, b_{m}\, t_m$, and $s_n=t_0$, and otherwise is undefined.
 
 Define $\strat_1 \in \Comp(\plan_1)$ by
 $\strat_1(\rho) = \strat(\rho)$ whenever $\bar\rho$ is a proper prefix
@@ -331,10 +337,10 @@ $\Prob^{\strat}_{s}(\Cyl(\rho_1)) =
  \Prob^{\strat_1}_{s}(\set{\rho_1\complete})$.
 
 For each such $\rho_1$ with $t = \last(\rho_1) \in B$, define
-$\strat_{\rho_1} \in \Comp(\plan_2)$ by shifting the history:
+$\strat_{\rho_1} \in \Comp(\plan_2)$ by shifting the execution:
 $\strat_{\rho_1}(\rho') = \strat(\rho_1 \comp \rho')$ for every $\rho'$
 with $\first(\rho') = t$ and $\bar\rho' \in \pref(\plan_2)$.  By the
-definition of the cylinder measure,
+definition of the cylinder measure $\Prob$, we get
 \[
   \Prob^{\strat}_{s}(\set{\rho_1 \comp \rho_2\complete}) =
   \Prob^{\strat_1}_{s}(\set{\rho_1\complete}) \cdot
@@ -364,11 +370,12 @@ Hence
    = q_2 \cdot \Prob^{\strat_1}_{s}(\Succ(\plan_1, B))
    \geq q_1q_2,
 \end{align*}
-the last step because $\strat_1 \in \Comp(\plan_1)$ and
+where the last step holds because $\strat_1 \in \Comp(\plan_1)$ and
 $A \reachg{q_1}{\plan_1} B$.  Since each
 $\strat \in \Comp(\plan_1\plan_2)$ is greater than or equal to $q_1q_2$, we have that the infimum too, which completes the proof.
 \end{proof}
-Given a finite index set $I$ and formulas $\kh^{q_i}(\psi_i, \chi_i)$ where $q_i \in (0,1]$, a 
+
+Let $I$ be a finite set of indices, a set of formulas $\set{\kh^{q_i}(\psi_i, \chi_i) \mid i\in I \text{ and }q_i \in (0,1]}$, a relation  
 $\overline{D} \subseteq I \times I$ and a threshold $q \in (0,1]$,
 we define the \emph{filtered reachability relation} as follows:
 \[
@@ -376,17 +383,19 @@ we define the \emph{filtered reachability relation} as follows:
   \setof{(s,t) \in I^{2}}
         {\exists\, i_0,\dots,i_k \text{ a path in } \overline{D},\
          i_0 = s,\ i_k = t,\
-         \textstyle\prod_{m=0}^{k} q_{i_m} \geq q},
+         \textstyle\prod_{m=0}^{k} q_{i_m} \geq q}.
 \]
-Note that when $k = 0$, the product is $q_s$.
+
+Note that when $k = 0$, the product above is $q_s$.
+
 \begin{lemma}\label{lem:conj}
-Let $I,J$ be finite and disjoint, and let
+Let $I,J$ be two finite and disjoint set of indices, and let
 \[
   \varphi =
   \Bigl( \bigwedge_{i \in I} \kh^{q_i}(\psi_i,\chi_i) \Bigr) \land
   \Bigl( \bigwedge_{j \in J} \lnot\kh^{q_j}(\psi_j,\chi_j) \Bigr),
 \]
-with all $\psi_l,\chi_l$ Boolean propositional formulas and
+with all $\psi_l,\chi_l$ being propositional formulas and
 $q_l \in (0,1] \cap \Rat$. Let
 \[
   \theta =
@@ -405,40 +414,40 @@ where $\overline{D} = (I \times I) \setminus D$ and
     \bigl( \E(\psi_j \land \lnot\psi_s) \lor
            \E(\chi_t \land \lnot\chi_j) \bigr) \Bigr).
 \]
-be a S5 formula. Where 
+be a formula in $\LA$, where $\LA$ is the logic obtained by adding the universal modality $\A$ to propositional logic. \raul{decide where to introduce this}
 
-Then $\varphi$ is satisfiable in a PLTS \iff{} $\theta$ is satisfiable
-in an $\LA$ model.
+Then, $\varphi$ is satisfiable iff $\theta$ is satisfiable.
+% Then, $\varphi$ is satisfiable in a PLTS \iff{} $\theta$ is satisfiable
+% in an $\LA$ model.
 \end{lemma}
 \begin{proof}
 
-\noindent $(\Rightarrow)$)
-Let $\model = \tup{\S,\Act,\reach{},\V}$ be a PLTS  such that $\model \vDash \varphi$
-and let
-$\amodel = \tup{\S,\V}$ be a S5 model obtained by removing the actions and transitions of $\model$.  
+\noindent $\Rightarrow)$
+Let $\model = \tup{\S,\Act,\reach{},\V}$ be a PLTS such that $\model \models \varphi$.
+Let  $\amodel = \tup{\S,\V}$ be a restriction of $\model$ where transitions are not taken into account. Notice that in order to evaluate $\LA$ formulas, this kind of model is enough.   
 Note that $\truthset{\model}{\alpha} = \truthset{\amodel}{\alpha}$ for each of them.
-We prove that $\amodel \vDash \theta$. 
+We prove that $\amodel \models \theta$. 
 
 Let $i \in I$ and a witness $\plan_i$ with $\truthset{\model}{\psi_i} \reachg{q_i}{\plan_i}
  \truthset{\model}{\chi_i}$.
 If $\truthset{\model}{\psi_i} = \emptyset$ then
 $\truthset{\amodel}{\A\lnot\psi_i} = \S$.  Otherwise, there is some
-$s \in \truthset{\model}{\psi_i}$, Now, since by our assumption
+$s \in \truthset{\model}{\psi_i}$, Now, by our assumption
 $\inf_{\strat \in \Comp(\plan_i)}
  \Prob^{\strat}_{s}(\Succ(\plan_i,\truthset{\model}{\chi_i}))
  \geq q_i > 0$
 we get $\Succ(\plan_i,\truthset{\model}{\chi_i}) \neq \emptyset$, and hence
 $\truthset{\model}{\chi_i} \neq \emptyset$ and
-$\truthset{\amodel}{\E\chi_i} = \S$. This proves $\amodel \vDash (\A(\lnot\psi_i) \lor \E\chi_i)$.
+$\truthset{\amodel}{\E\chi_i} = \S$. This proves $\amodel \models (\A(\lnot\psi_i) \lor \E\chi_i)$.
 
-\sloppy On the other hand, let $j \in J$ be an arbitray index, take $\plan = \epsilon$, as we have
+\sloppy On the other hand, let $j \in J$ be an arbitray index, take $\plan = \varepsilon$, as we have
 $\inf_{\strat \in \Comp(\varepsilon)}\Prob^{\strat}_{s}(\Succ(\varepsilon,\truthset{\model}{\chi_j})) < q_j$ for
-$s \in \truthset{\model}{\psi_j}$. The unique strategy compatible with $\epsilon$ is the strategy $\sigma(\rho)(\bot)=1$, 
-but then $\inf_{\strat \in \Comp(\varepsilon)}\Prob^{\strat}_{s}(\Succ(\varepsilon,\truthset{\model}{\chi_j})) < q_j$ is true
-iff $s \in \truthset{\model}{\neg \chi_j}$ thus $s \in \truthset{\model}{\psi_j \wedge \neg \chi_j}$ and thus
-$\amodel \vDash \E(\psi_j \land \lnot\chi_j)$.
+$s \in \truthset{\model}{\psi_j}$. The only strategy $\strat$ compatible with $\varepsilon$ is such that $\strat(\rho)(\bot)=1$, 
+but then $\inf_{\strat \in \Comp(\varepsilon)}\Prob^{\strat}_{s}(\Succ(\varepsilon,\truthset{\model}{\chi_j})) < q_j$ holds 
+iff $s \in \truthset{\model}{\neg \chi_j}$,  thus $s \in \truthset{\model}{\psi_j \wedge \neg \chi_j}$ and therefore 
+$\amodel \models \E(\psi_j \land \lnot\chi_j)$.
 
-We need to prove that $\amodel \vDash \theta_D$. Let
+We need to prove that $\amodel \models \theta_D$. Let
 $D = \csetc{(t,s)}{I^{2}}
       {\truthset{\model}{\chi_t} \not\subseteq
        \truthset{\model}{\psi_s}}$,
@@ -488,7 +497,7 @@ $\truthset{\amodel}
  {\E(\psi_j \land \lnot\psi_s) \lor \E(\chi_t \land \lnot\chi_j)} = \S$.
 Thus, we proved that all the conjuncts of $\theta$ hold in $\amodel$, so $\truthset{\amodel}{\theta} = \S$.
 
-\noindent  $(\Leftarrow)$
+\noindent  $\Leftarrow)$
 Let $\amodel = \tup{\S,\V}$ be a finite $\LA$ model with
 $\truthset{\amodel}{\theta} = \S$, and fix $D$ with
 $\truthset{\amodel}{\theta_D} = \S$.  Let 
@@ -516,7 +525,7 @@ The PLTS $\model' = (\S', \Act' \reach{}', V')$ is defined as follows:
         \item If $J = \emptyset$,  for every $l \in I \setminus K$, $s \in \truthset{\amodel}{\psi_l}$, $t \in \truthset{\amodel}{\chi_l}$ we have 
         $s \reach{a_l} \mu_{l,t}$, where define $\mu_{l,t} = \Dirac_t$.
     \end{itemize}
-    \item $V'(s) = V(s)$ for every $s \in \S$ and $V'(\dead{s}) = V(s)$ for every $\dead{s} \in \dead{\S}$.
+    \item $\V'(s) = \V(s)$ for every $s \in \S$ and $V'(\dead{s}) = V(s)$ for every $\dead{s} \in \dead{\S}$.
 \end{itemize}
 Note that no $a_l$-transition leaves $\S \setminus \truthset{\amodel}{\psi_l}$,
 and none leaves $\S^{\mathsf{d}}$: the only action enabled on a copy is $\reset$.  Also, 
@@ -534,11 +543,11 @@ let $x \in \truthset{\model}{\psi_i}$, so $x = u$ or $x = \dead{u}$ with
 $u \in \truthset{\amodel}{\psi_i}$.  The only action enabled at $x$
 matching the first letter of $\plan$ is $\reset$, which leads to $u$
 with probability $1$.  At $u$ the action $a_i$ is enabled, and for every
-$\plan$-compatible strategy  $\sigma$ we have $\sigma(u)(a_i) = \mu_{i,t,j}$ (if $J \neq \emptyset$)
-or  $\sigma(u)(a_i) = \mu_{i,t}$ (if $J = \emptyset$). Consider the first option, 
+$\plan$-compatible strategy  $\strat$ we have $\strat(u)(a_i) = \mu_{i,t,j}$ (if $J \neq \emptyset$)
+or  $\strat(u)(a_i) = \mu_{i,t}$ (if $J = \emptyset$). Consider the first option, 
 we have that $\mu_{i,t,j}(\truthset{\amodel}{\chi_i}) \geq q_i$ (since $t \in \truthset{\amodel}{\chi_i}$)
 so $\truthset{\model}{\psi_i} \reachg{q_i}{\reset\,a_i} \truthset{\model}{\chi_i}$ and similarly for $\mu_{i,t}$, thus
-$\model' \vDash \kh^{q_i}{\psi_i, \chi_i}$.
+$\model' \models \kh^{q_i}{\psi_i, \chi_i}$.
 
 Let $j \in J$.  We have to show that no $\plan \in \Act^{*}$ witnesses
 $\kh^{q_j}(\psi_j,\chi_j)$. Thus, we have to show for each $\plan$,
@@ -598,8 +607,8 @@ $\dead{w_j}$.
 Thus we have $\plan = \reset^{r_0} a_{i_0} \reset^{r_1}$, where $r_0, r_1 \geq 0$.  Starting from $x$,
 the prefix $\reset^{r_0}$ moves to $w_j$. If $r_0 = 0$ and
 $x = \dead{w_j}$ then $a_{i_0}$ is disabled at $x$ and so the measure is
-$0$.  Otherwise,  $a_{i_0}$ splits the probability: $\sigma(a_{i_0})(w_j)(t_0) = q_{i_0}$,
-$\sigma(a_{i_0})(w_j)(\dead{w_j}) = 1-q_{i_0}$. Note that at $\dead{w_j}$ the only possible 
+$0$.  Otherwise,  $a_{i_0}$ splits the probability: $\strat(a_{i_0})(w_j)(t_0) = q_{i_0}$,
+$\strat(a_{i_0})(w_j)(\dead{w_j}) = 1-q_{i_0}$. Note that at $\dead{w_j}$ the only possible 
 transition is $\reset$ which gives probablility $1$ to go to $w_j \notin \truthset{\amodel}{\chi_j}$, thus 
 this path gives probability $0$ og going to $\truthset{\amodel}{\chi_j}$. 
 \begin{align*}
@@ -850,7 +859,7 @@ $w = a_1\cdots a_n \in \Sigma^{*}$,
     \delta(\qinit,a_1)(q_1)\cdots\delta(q_{n-1},a_n)(q_n)
     \cdot \mathbf{1}_{F}(q_n),
   \qquad
-  \pfa(\epsilon) = \mathbf{1}_{F}(\qinit).
+  \pfa(\varepsilon) = \mathbf{1}_{F}(\qinit).
 \]
 
 \begin{proposition}[Rabin]\label{prop:rabin}
@@ -1136,7 +1145,7 @@ $\pfa(w) < \lambda$ for every $w \in \Sigma^{*}$.
 \end{theorem}
 
 \begin{proof}
-\ssparagraph{$(\Leftarrow)$}
+\ssparagraph{$\Leftarrow)$}
 Suppose $\pfa(w) < \lambda$ for every $w$.  By
 \Cref{lem:model-sat}, $\model_{\pfa} \models \phi_{\pfa}$.  Since
 $\model_{\pfa}$ is deterministic, $\Comp(\plan)$ is a singleton
@@ -1148,7 +1157,7 @@ $\model_{\pfa}$, so
 $\model_{\pfa} \models \Theta_{\pfa}$ and $\Theta_{\pfa}$ is
 satisfiable.
 
-\ssparagraph{$(\Rightarrow)$}
+\ssparagraph{$\Rightarrow)$}
 We prove the contrapositive: if $\pfa(w) \geq \lambda$ for some
 $w$, then $\Theta_{\pfa}$ is unsatisfiable.  Let
 $\model \models \phi_{\pfa}$ be arbitrary and let
