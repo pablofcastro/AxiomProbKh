@@ -312,8 +312,8 @@ We start by proving the next lemma, which will enable us to compose linear plans
 
 \begin{lemma}\label{lem:comp} Let $\model=\tup{\S^\Gamma,\Act^\Gamma,\reach{}^\Gamma,\Unc^\Gamma,\V^\Gamma}$ be a PLTS and $A,B,C \subseteq \S$. Let
 $\plan_1,\plan_2 \in \Act^{*}$ and $q_1,q_2 \in (0,1]$.  If
-$A \reachg{q_1}{\plan_1} B$ and $B \reachg{q_2}{\plan_2} C$, then
-$A \reachg{q_1q_2}{\plan_1\plan_2} C$.
+$A \reachp{q_1}{\plan_1} B$ and $B \reachp{q_2}{\plan_2} C$, then
+$A \reachp{q_1 \cdot q_2}{\plan_1\plan_2} C$.
 \end{lemma}
 \begin{proof}
 Fix $s \in A$ and $\strat \in \Comp(\plan_1\plan_2)$.  Every element of
@@ -352,7 +352,7 @@ $\mathcal{E}_B =
        {\first(\rho_1) = s,\ \bar\rho_1 = \plan_1,\
         \last(\rho_1) \in B}$,
 a countable set.  Since $\last(\rho_1) \in B$ and
-$B \reachg{q_2}{\plan_2} C$, we have
+$B \reachp{q_2}{\plan_2} C$, we have
 $\Prob^{\strat_{\rho_1}}_{\last(\rho_1)}(\Succ(\plan_2,C)) \geq q_2$.
 Hence
 \begin{align*}
@@ -368,11 +368,11 @@ Hence
   &\geq q_2 \sum_{\rho_1 \in \mathcal{E}_B}
      \Prob^{\strat_1}_{s}(\set{\rho_1\complete})
    = q_2 \cdot \Prob^{\strat_1}_{s}(\Succ(\plan_1, B))
-   \geq q_1q_2,
+   \geq q_1\cdot q_2,
 \end{align*}
 where the last step holds because $\strat_1 \in \Comp(\plan_1)$ and
-$A \reachg{q_1}{\plan_1} B$.  Since each
-$\strat \in \Comp(\plan_1\plan_2)$ is greater than or equal to $q_1q_2$, we have that the infimum too, which completes the proof.
+$A \reachp{q_1}{\plan_1} B$.  Since each
+$\strat \in \Comp(\plan_1\plan_2)$ is greater than or equal to $q_1\cdot q_2$, we have that the infimum too, which completes the proof.
 \end{proof}
 
 Let $I$ be a finite set of indices, a set of formulas $\set{\kh^{q_i}(\psi_i, \chi_i) \mid i\in I \text{ and }q_i \in (0,1]}$, a relation  
@@ -424,15 +424,15 @@ Then, $\varphi$ is satisfiable iff $\theta$ is satisfiable.
 
 \noindent $\Rightarrow)$
 Let $\model = \tup{\S,\Act,\reach{},\V}$ be a PLTS such that $\model \models \varphi$.
-Let  $\amodel = \tup{\S,\V}$ be a restriction of $\model$ where transitions are not taken into account. Notice that in order to evaluate $\LA$ formulas, this kind of model is enough.   
-Note that $\truthset{\model}{\alpha} = \truthset{\amodel}{\alpha}$ for each of them.
-We prove that $\amodel \models \theta$. 
+Let  $\amodel = \tup{\S,\V}$ be a restriction of $\model$ where transitions are not taken into account. Notice that in order to evaluate $\LA$ formulas, this kind of model is enough. We also notice that for all propositional formula~$\alpha$, $\truthset{\model}{\alpha} = \truthset{\amodel}{\alpha}$.  We recall that below, all formulas $\psi_k,\chi_k$ are propositional, which enables us to immediately transfer satisfiability between $\model$ and $\amodel$. 
 
-Let $i \in I$ and a witness $\plan_i$ with $\truthset{\model}{\psi_i} \reachg{q_i}{\plan_i}
+We prove below that $\amodel \models \theta$, by showing each conjunct of $\theta$ separately.
+
+Let $i \in I$ and let $\plan_i\in\Act^*$ be s.t. $\truthset{\model}{\psi_i} \reachp{q_i}{\plan_i}
  \truthset{\model}{\chi_i}$.
 If $\truthset{\model}{\psi_i} = \emptyset$ then
-$\truthset{\amodel}{\A\lnot\psi_i} = \S$.  Otherwise, there is some
-$s \in \truthset{\model}{\psi_i}$, Now, by our assumption
+$\truthset{\amodel}{\A\lnot\psi_i} = \S$.  Otherwise, there is 
+$s \in \truthset{\model}{\psi_i}$. Now, by our assumption
 $\inf_{\strat \in \Comp(\plan_i)}
  \Prob^{\strat}_{s}(\Succ(\plan_i,\truthset{\model}{\chi_i}))
  \geq q_i > 0$
@@ -444,40 +444,40 @@ $\truthset{\amodel}{\E\chi_i} = \S$. This proves $\amodel \models (\A(\lnot\psi_
 $\inf_{\strat \in \Comp(\varepsilon)}\Prob^{\strat}_{s}(\Succ(\varepsilon,\truthset{\model}{\chi_j})) < q_j$ for
 $s \in \truthset{\model}{\psi_j}$. The only strategy $\strat$ compatible with $\varepsilon$ is such that $\strat(\rho)(\bot)=1$, 
 but then $\inf_{\strat \in \Comp(\varepsilon)}\Prob^{\strat}_{s}(\Succ(\varepsilon,\truthset{\model}{\chi_j})) < q_j$ holds 
-iff $s \in \truthset{\model}{\neg \chi_j}$,  thus $s \in \truthset{\model}{\psi_j \wedge \neg \chi_j}$ and therefore 
+iff $s \in \truthset{\model}{\neg \chi_j}$.  Thus, $s \in \truthset{\model}{\psi_j \wedge \neg \chi_j}$ and therefore 
 $\amodel \models \E(\psi_j \land \lnot\chi_j)$.
 
-We need to prove that $\amodel \models \theta_D$. Let
+Finally, we need to prove that $\amodel \models \theta_D$, for some $D\subseteq I\times I$. Let
 $D = \csetc{(t,s)}{I^{2}}
       {\truthset{\model}{\chi_t} \not\subseteq
        \truthset{\model}{\psi_s}}$,
 which implies that
 $\truthset{\amodel}{\E(\chi_t \land \lnot\psi_s)} = \S$ for every
-$(t,s) \in D$, this proves the first conjunct of $\theta_D$.  Now, we prove the second part. 
+$(t,s) \in D$, which proves the first conjunct of $\theta_D$.  Now, we prove the second part. 
 By definition of $D$, $(u,v) \in \overline{D}$ implies
 $\truthset{\model}{\chi_u} \subseteq \truthset{\model}{\psi_v}$.
-Futhermore, let $j \in J$ and $(s,t) \in \Rge{q_j}$, witnessed by a path
+Furthermore, let $j \in J$ and $(s,t) \in \Rge{q_j}$, witnessed by a path
 $i_0,\dots,i_k$ in $\overline{D}$ with $i_0 = s$, $i_k = t$ and
 $P := \prod_{m=0}^{k} q_{i_m} \geq q_j$.  We claim
 \begin{equation}\label{eq:chain}
   \truthset{\model}{\psi_s}
-  \reachg{P}{\plan_{i_0}\cdots\plan_{i_k}}
+  \reachp{P}{\plan_{i_0}\cdots\plan_{i_k}}
   \truthset{\model}{\chi_t}.
 \end{equation}
 The proof is by induction on $k$.  For $k = 0$, we have that $s = i_0 = t$ and so
 $\truthset{\model}{\chi_s} \subseteq \truthset{\model}{\psi_s}$ thus 
-$\truthset{\model}{\psi_s} \reachg{1}{\varepsilon} \truthset{\model}{\chi_s}$, which proves the result.
+$\truthset{\model}{\psi_s} \reachp{1}{\varepsilon} \truthset{\model}{\chi_s}$, which proves the result.
 
-For the inductive step, the hypothesis gives
+For the inductive step, the inductive hypothesis gives
 $\truthset{\model}{\psi_s}
- \reachg{P'}{\plan_{i_0}\cdots\plan_{i_{k-1}}}
+ \reachp{P'}{\plan_{i_0}\cdots\plan_{i_{k-1}}}
  \truthset{\model}{\chi_{i_{k-1}}}$
 with $P' = \prod_{m<k} q_{i_m}$; since
 $(i_{k-1},i_k) \in \overline{D}$ we have
 $\truthset{\model}{\chi_{i_{k-1}}} \subseteq
  \truthset{\model}{\psi_{i_k}}$, so
 $\truthset{\model}{\chi_{i_{k-1}}}
- \reachg{q_{i_k}}{\plan_{i_k}}
+ \reachp{q_{i_k}}{\plan_{i_k}}
  \truthset{\model}{\chi_{i_k}}$,
 and \Cref{lem:comp} applies.
 
@@ -487,7 +487,7 @@ $\truthset{\model}{\chi_t} \subseteq \truthset{\model}{\chi_j}$.
 Restricting \eqref{eq:chain} to the smaller source and enlarging the
 target gives
 $\truthset{\model}{\psi_j}
- \reachg{P}{\plan_{i_0}\cdots\plan_{i_k}}
+ \reachp{P}{\plan_{i_0}\cdots\plan_{i_k}}
  \truthset{\model}{\chi_j}$,
 and $P \geq q_j$, so $\plan_{i_0}\cdots\plan_{i_k}$ witnesses
 $\kh^{q_j}(\psi_j,\chi_j)$, contradicting the $j$-th negative atom.
@@ -498,37 +498,36 @@ $\truthset{\amodel}
 Thus, we proved that all the conjuncts of $\theta$ hold in $\amodel$, so $\truthset{\amodel}{\theta} = \S$.
 
 \noindent  $\Leftarrow)$
-Let $\amodel = \tup{\S,\V}$ be a finite $\LA$ model with
+Let $\amodel = \tup{\S,\V}$ be a finite \raul{Why finite? it is important? I don't think we can assume finiteness} $\LA$ model with
 $\truthset{\amodel}{\theta} = \S$, and fix $D$ with
 $\truthset{\amodel}{\theta_D} = \S$.  Let 
 $K = \{ k \in I \mid \truthset{\amodel}{\psi_k} = \emptyset \}$.  Thus, for
-$l \in I \setminus K$ the conjunct
-$\A(\lnot\psi_l) \lor \E\chi_l$
+$l \in I \setminus K$, 
+$\truthset{\amodel}{\A(\lnot\psi_l) \lor \E\chi_l}$
 implies that $\truthset{\amodel}{\chi_l} \neq \emptyset$.  For each $j \in J$
 fix a witness
 $w_j \in \truthset{\amodel}{\psi_j \land \lnot\chi_j}$, guaranteed by
-$\E(\psi_j \land \lnot\chi_j)$. Taking this into account, we define the following
-PLTS.
+$\truthset{\amodel}{\E(\psi_j \land \lnot\chi_j)}\neq \emptyset$. Taking these considerations into account, we define the following PLTS $\model'$ that we will prove is a model of $\varphi$.
 
 For each $u \in \S$ we consider a fresh state $\dead{u}$, and
 set $\S^{\mathsf{d}} = \{\dead{u} \mid u \in \S \}$ 
 (we assume $\S \cap \S^{\mathsf{d}} = \emptyset$). 
-The PLTS $\model' = (\S', \Act' \reach{}', V')$ is defined as follows:
+The PLTS $\model' = (\S', \Act' \reach{}', \V')$ is defined as follows:
 \begin{itemize}
     \item $\S' = \S \cup \dead{\S}$,
-    \item $\Act' = \{a_l \mid l \in I \} \cup \{ \reset \}$, being  $\reset$ a fresh action,
+    \item $\Act' = \{a_l \mid l \in I \} \cup \{ \reset \}$, where $\reset$ is a fresh action,
     \item $\reach{}'$ is defined as follows:
     \begin{itemize}
-        \item $u \reach{\reset} \Dirac_u$ and $\dead{u} \reach{\reset} \Dirac_u$ for every $u \in \S$;
-        \item If $J \neq \emptyset$, for every $l \in I \setminus K$, $s \in \truthset{\amodel}{\psi_l}$, $t \in \truthset{\amodel}{\chi_l}$ and every $j \in J$, 
-        we have $s \reach{a_l} \mu_{l,t,j}$ where $\mu_{l,t,j}(t) = q_l$ and  $\mu_{l,t,j}(\dead{w_j}) = 1 - q_l$
-        \item If $J = \emptyset$,  for every $l \in I \setminus K$, $s \in \truthset{\amodel}{\psi_l}$, $t \in \truthset{\amodel}{\chi_l}$ we have 
-        $s \reach{a_l} \mu_{l,t}$, where define $\mu_{l,t} = \Dirac_t$.
+        \item $u \reach{\reset} \Dirac_u$ and $\dead{u} \reach{\reset} \Dirac_u$ for every $u \in \S$ (recall: $\Dirac_u$ is the Dirac distribution for $u$).
+        \item If $J \neq \emptyset$, for every $l \in I \setminus K$ s.t. $s \in \truthset{\amodel}{\psi_l}$, $t \in \truthset{\amodel}{\chi_l}$ and every $j \in J$, 
+        we have $s \reach{a_l} \mu_{l,t,j}$ where $\mu_{l,t,j}(t) = q_l$ and  $\mu_{l,t,j}(\dead{w_j}) = 1 - q_l$.
+        \item If $J = \emptyset$,  for every $l \in I \setminus K$ s.t. $s \in \truthset{\amodel}{\psi_l}$, $t \in \truthset{\amodel}{\chi_l}$ we have 
+        $s \reach{a_l} \mu_{l,t}$, where we define $\mu_{l,t} = \Dirac_t$.
     \end{itemize}
-    \item $\V'(s) = \V(s)$ for every $s \in \S$ and $V'(\dead{s}) = V(s)$ for every $\dead{s} \in \dead{\S}$.
+    \item $\V'(s) = \V(s)$ for every $s \in \S$ and $\V'(\dead{s}) = \V(s)$ for every $\dead{s} \in \dead{\S}$.
 \end{itemize}
 Note that no $a_l$-transition leaves $\S \setminus \truthset{\amodel}{\psi_l}$,
-and none leaves $\S^{\mathsf{d}}$: the only action enabled on a copy is $\reset$.  Also, 
+and none leaves $\S^{\mathsf{d}}$: the only action enabled on a ``copy'' state $\dead{s}$ is $\reset$.  Also, 
 it is worth noting that, for $l \in I$, probability $1-q_l$  always goes to a copy of a state, so it cannot continue an
 $ a$-labeled plan. Second, the reset $\reset$ lets a plan
 re-enter $\S$ from a copy; this ensures that positive
@@ -546,7 +545,7 @@ with probability $1$.  At $u$ the action $a_i$ is enabled, and for every
 $\plan$-compatible strategy  $\strat$ we have $\strat(u)(a_i) = \mu_{i,t,j}$ (if $J \neq \emptyset$)
 or  $\strat(u)(a_i) = \mu_{i,t}$ (if $J = \emptyset$). Consider the first option, 
 we have that $\mu_{i,t,j}(\truthset{\amodel}{\chi_i}) \geq q_i$ (since $t \in \truthset{\amodel}{\chi_i}$)
-so $\truthset{\model}{\psi_i} \reachg{q_i}{\reset\,a_i} \truthset{\model}{\chi_i}$ and similarly for $\mu_{i,t}$, thus
+so $\truthset{\model}{\psi_i} \reachp{q_i}{\reset\,a_i} \truthset{\model}{\chi_i}$ and similarly for $\mu_{i,t}$, thus
 $\model' \models \kh^{q_i}{\psi_i, \chi_i}$.
 
 Let $j \in J$.  We have to show that no $\plan \in \Act^{*}$ witnesses

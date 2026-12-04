@@ -309,7 +309,7 @@ Its corresponding axiom system $\PKhaxiomL$ is provided in~\Cref{tab:khiaxiom-li
     & $\axm{TA}$    & $\vdash \A\varphi \ra \varphi$ \\
     & $\axm{4KhA}$  & $\vdash \kh^q(\psi,\varphi) \ra \A\kh^q(\psi,\varphi)$ \\
     & $\axm{5KhA}$  & $\vdash \neg\kh^q(\psi,\varphi) \ra \A\neg\kh^q(\psi,\varphi)$ \\
-    & $\axm{Comp}$  & $\vdash \kh^{q}(\varphi,\chi) \wedge \kh^{q'}(\chi,\psi) \ra \kh^{q.q'}(\varphi,\psi)$ \\
+    & $\axm{Comp}$  & $\vdash \kh^{q}(\varphi,\chi) \wedge \kh^{q'}(\chi,\psi) \ra \kh^{q \cdot q'}(\varphi,\psi)$ \\
     & $\axm{Emp}$  & $\vdash \A(\varphi\ra\psi) \ra \kh^{1}(\varphi,\psi)$ \\
     & \red{$\axm{KhComp}$}  & \red{$\vdash \E\varphi \wedge \A\psi \ra \neg\kh^{q'}(\varphi,\neg\psi)$} \\ 
     & $\axm{KhUniv}$  & $\vdash \kh^q(\varphi,\psi) \wedge \A\psi \ra \kh^{1}(\varphi,\psi)$ \\
@@ -435,9 +435,9 @@ Again, we have some intermediate properties over the linear-plan setting.
 
             To prove (1), we start by noticing that, since $\truthset{\model^\Gamma}{\psi}\reach{\plan}_q \truthset{\model^\Gamma}{\chi}$, we have that for all $\Delta_k$ such that exists $\rho\in\Succ(\plan[..k],\truthset{\model_\Gamma}{\chi_k})$ with $\last(\rho)=\Delta_k$, there is $\mu$ s.t.  $\Delta_k\reach{(\psi_{k+1},\chi_{k+1},q_{k+1})}_\Gamma\mu$, with $\sum\limits_{\Delta_{k+1}\in\truthset{\model^\Gamma}{\psi_{k+1}}}\mu(\Delta_{k+1})\geq q_{k+1}$. Then, by~\Cref{prop:all-imply}, we get (i) $\A(\chi_k\ra \psi_{k+1})$. Again since $\psi\ra\psi$ is a tautology we get by $\axm{Nec}$ that (ii) $\A(\psi\ra\psi)\in\Gamma$. Thus, as the IH states that $\kh^{q'}(\psi,\chi_k)\in\Gamma$, together with (i) and (ii) (by $\axm{KhA}$) we obtain (iii) $\kh^{q'}(\psi,\psi_{k+1})\in\Gamma$. Now recall that  we also have
              (iv) $\kh^{q_{k+1}}(\psi_{k+1},\chi_{k+1})\in\Gamma$, by~\Cref{prop:kh-linear}.
-            Thus, by applying $\axm{Comp}$ to (iii) and (iv), we can conclude that $\kh^{q' . q_{k+1}}(\psi,\chi_{k+1})\in\Gamma$.
+            Thus, by applying $\axm{Comp}$ to (iii) and (iv), we can conclude that $\kh^{q'  \cdot q_{k+1}}(\psi,\chi_{k+1})\in\Gamma$.
 
-            To conclude the proof, we need to prove (2). By item (2) in the IH states that $\truthset{\model^\Gamma}{\psi}\reach{\plan[..k]}_{q'}\truthset{\model^\Gamma}{\chi_k}$, but we also know that $\truthset{\model^\Gamma}{\psi}\reach{\plan}_{q}\truthset{\model^\Gamma}{\chi}$. Thus, it must be necessarily the case that $\truthset{\model^\Gamma}{\psi}\reach{\plan[..k+1]}_{q'.q_{k+1}}\truthset{\model^\Gamma}{\chi_{k+1}}$.     
+            To conclude the proof, we need to prove (2). By item (2) in the IH states that $\truthset{\model^\Gamma}{\psi}\reach{\plan[..k]}_{q'}\truthset{\model^\Gamma}{\chi_k}$, but we also know that $\truthset{\model^\Gamma}{\psi}\reach{\plan}_{q}\truthset{\model^\Gamma}{\chi}$. Thus, it must be necessarily the case that $\truthset{\model^\Gamma}{\psi}\reach{\plan[..k+1]}_{q' \cdot q_{k+1}}\truthset{\model^\Gamma}{\chi_{k+1}}$.     
         \end{itemize}
 
         The claim ($\dagger$) is proved. Now, take $k=m$, then (1) $\kh^{q'}(\psi,\chi_m)\in\Gamma$ and (2) $\truthset{\model^\Gamma}{\psi}\reach{\plan}_{q'}\truthset{\model^\Gamma}{\chi_m}$, with $q'=\prod\limits_{i=1}^m q_i$. Since $\plan$ is a witness of $\kh^q(\psi,\chi)$, we have that $\Delta'\in\truthset{\cmodel}{\chi}$, for every $\Delta'\in\truthset{\cmodel}{\chi_m}$.
