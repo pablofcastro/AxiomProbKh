@@ -528,27 +528,26 @@ The PLTS $\model' = (\S', \Act' \reach{}', \V')$ is defined as follows:
 \end{itemize}
 Note that no $a_l$-transition leaves $\S \setminus \truthset{\amodel}{\psi_l}$,
 and none leaves $\S^{\mathsf{d}}$: the only action enabled on a ``copy'' state $\dead{s}$ is $\reset$.  Also, 
-it is worth noting that, for $l \in I$, probability $1-q_l$  always goes to a copy of a state, so it cannot continue an
-$ a$-labeled plan. Second, the reset $\reset$ lets a plan
-re-enter $\S$ from a copy; this ensures that positive
+it is worth noting that, for $l \in I$, probability $1-q_l$  always goes to a copy of a state, so it cannot continue any plan starting with $a\in\Act'\setminus\set{\reset}$. Second, the reset $\reset$ lets a plan
+re-enter $\S$ from a copy; this ensures that positive \raul{introduce the notion of positive and negative atoms}
 atoms are satisfied even when $\dead{u} \in \truthset{\model}{\psi_i}$.
 
 Now, we  prove that $\model'$ satisfies the positive atoms. Let $i \in I$ be an arbitrary index. 
-If $i \in K$ then by definition $\truthset{\model}{\psi_i} = \emptyset$, and vacuously $\varepsilon$ is a 
-witness for $\kh^{q_i}(\psi_i, \chi_i)$. 
+If $i \in K$ then by definition $\truthset{\model}{\psi_i} = \emptyset$, thus $\varepsilon$ is a witness for $\kh^{q_i}(\psi_i, \chi_i)$. 
 
-Then, assume $i \in K \setminus I$, we use two-step plan $\plan = \reset\,a_i$ and
+Then, assume $i \in K \setminus I$, we use a two-steps plan $\plan = \reset\,a_i$ and
 let $x \in \truthset{\model}{\psi_i}$, so $x = u$ or $x = \dead{u}$ with
 $u \in \truthset{\amodel}{\psi_i}$.  The only action enabled at $x$
 matching the first letter of $\plan$ is $\reset$, which leads to $u$
 with probability $1$.  At $u$ the action $a_i$ is enabled, and for every
 $\plan$-compatible strategy  $\strat$ we have $\strat(u)(a_i) = \mu_{i,t,j}$ (if $J \neq \emptyset$)
-or  $\strat(u)(a_i) = \mu_{i,t}$ (if $J = \emptyset$). Consider the first option, 
-we have that $\mu_{i,t,j}(\truthset{\amodel}{\chi_i}) \geq q_i$ (since $t \in \truthset{\amodel}{\chi_i}$)
-so $\truthset{\model}{\psi_i} \reachp{q_i}{\reset\,a_i} \truthset{\model}{\chi_i}$ and similarly for $\mu_{i,t}$, thus
-$\model' \models \kh^{q_i}{\psi_i, \chi_i}$.
+or  $\strat(u)(a_i) = \mu_{i,t}$ (if $J = \emptyset$). Consider the first option, so 
+we have that $\mu_{i,t,j}(\truthset{\amodel}{\chi_i}) \geq q_i$ (since $t \in \truthset{\amodel}{\chi_i}$). 
+Then, $\truthset{\model}{\psi_i} \reachp{q_i}{\reset\,a_i} \truthset{\model}{\chi_i}$ and we obtain a similar result for $\mu_{i,t}$ by an analogous reasoning, thus
+$\model' \models \kh^{q_i}(\psi_i, \chi_i)$.
 
-Let $j \in J$.  We have to show that no $\plan \in \Act^{*}$ witnesses
+Now, we  prove that $\model'$ satisfies the negative atoms. 
+Let $j \in J$.  We have to show that no $\plan \in (\Act')^{*}$ witnesses
 $\kh^{q_j}(\psi_j,\chi_j)$. Thus, we have to show for each $\plan$,
 one state of $\truthset{\model}{\psi_j}$ and one
 $\strat \in \Comp(\plan)$ with
@@ -561,11 +560,12 @@ every execution stays at $w_j \notin \truthset{\model}{\chi_j}$, and also
 $0 < q_j$.  
 
 Otherwise, the plan matches the pattern
-$
+\[
   \plan = \reset^{r_0} a_{i_0} \reset^{r_1} a_{i_1} \cdots
-          \reset^{r_k} a_{i_k} \reset^{r_{k+1}}$,
-for $k \geq 0,\ r_m \geq 0,\ i_m \in I \setminus K$, 
-where $\reset^k = \underbrace{\reset \dots \reset}_{k\text{-times}}$. 
+          \reset^{r_k} a_{i_k} \reset^{r_{k+1}},
+\]
+for $k \geq 0$, $r_m \geq 0$, and $i_m \in I \setminus K$, 
+where $\reset^k = \underbrace{\reset \dots \reset}_{k\text{-times}}$ (note $\reset^0=\varepsilon$). 
 
 If $\truthset{\amodel}{\psi_j} \not\subseteq
    \truthset{\amodel}{\psi_{i_0}}$, choose
@@ -578,7 +578,7 @@ $\truthset{\amodel}{\psi_j} \subseteq \truthset{\amodel}{\psi_{i_0}}$ ($\dagger$
 hence  $w_j \in \truthset{\amodel}{\psi_{i_0}}$.
 
 We prove the following claim by induction on the number $k$ of
-$a$'s appearing in $\plan$.
+actions from $\Act'\setminus\set{\reset}$ appearing in $\plan$.
 
 \begin{claim}\label{cl:neg}
 For every plan $\plan = \reset^{r_0} a_{i_0} \reset^{r_1} a_{i_1} \cdots
@@ -586,7 +586,7 @@ For every plan $\plan = \reset^{r_0} a_{i_0} \reset^{r_1} a_{i_1} \cdots
 $x \in \set{w_j, \dead{w_j}}$ there is $\strat \in \Comp(\plan)$ with
 $\Prob^{\strat}_{x}(\Succ(\plan,\truthset{\model}{\chi_j})) < q_j$.
 \end{claim}
-We prove the claim. To do so at each $a_{i_m}$-step performed at a  state of $\S \cap
+To prove the claim, at each $a_{i_m}$-step performed at a state of $\S \cap
 \truthset{\amodel}{\psi_{i_m}}$, let $\strat$ select the transition
 $\mu_{i_m,t_m,j}$, with the target $t_m$ chosen as follows: if $m < k$
 and $(i_m,i_{m+1}) \in D$, choose
@@ -602,7 +602,7 @@ otherwise choose $t_m$ arbitrarily in
 $\truthset{\amodel}{\chi_{i_m}}$.  Note that the remaining probability always goes to 
 $\dead{w_j}$.
 
-\emph{Base case $k = 0$.}
+\noindent\underline{Base case $k = 0$:}
 Thus we have $\plan = \reset^{r_0} a_{i_0} \reset^{r_1}$, where $r_0, r_1 \geq 0$.  Starting from $x$,
 the prefix $\reset^{r_0}$ moves to $w_j$. If $r_0 = 0$ and
 $x = \dead{w_j}$ then $a_{i_0}$ is disabled at $x$ and so the measure is
@@ -611,8 +611,7 @@ $\strat(a_{i_0})(w_j)(\dead{w_j}) = 1-q_{i_0}$. Note that at $\dead{w_j}$ the on
 transition is $\reset$ which gives probablility $1$ to go to $w_j \notin \truthset{\amodel}{\chi_j}$, thus 
 this path gives probability $0$ og going to $\truthset{\amodel}{\chi_j}$. 
 \begin{align*}
-\Prob^{\strat}_{x}(\Succ(\plan,\truthset{\model}{\chi_j})) & = \\
-    & = q_{i_0} \cdot \delta_{w_j}(w_j) \\
+\Prob^{\strat}_{x}(\Succ(\plan,\truthset{\model}{\chi_j})) & = q_{i_0} \cdot \delta_{w_j}(w_j) \\
     & = q_{i_0}
 \end{align*}
 Now, if $q_{i_0} \geq q_j$ then
@@ -624,8 +623,7 @@ holds, and the choice of $t_0$ sends the  branch outside
 $\truthset{\model}{\chi_j}$, giving a probability of $0 < q_j$.  Otherwise,
 $q_{i_0} < q_j$ and the property holds.
 
-\emph{Inductive step $k > 0$.}
-
+\noindent\underline{Inductive step $k > 0$:} 
 Let $\plan = \reset^{r_0} a_{i_0} \plan'$ with
 $\plan' = \reset^{r_1} a_{i_1} \cdots \reset^{r_{k+1}}$, it has $k$
 $a$ occurrences.  After $\reset^{r_0}$ the execution is at $w_j$ and gives $0$ to the probability of reaching $\truthset{\model}{\chi_j}$.
