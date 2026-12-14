@@ -1033,15 +1033,22 @@ obtained by interleaving a $b \in \Sigma$ in $\plan$, then $\model_{\pfa}$ holds
 \end{lemma}
 
 \begin{proof}
-By determinism of $\model_{\pfa}$ the strategy has no choices,
+By determinism of $\model_{\pfa}$, any non-probabilistic strategy has only one choice per state,
 and $\Comp(\plan^{\dagger})$ forces it to follow
 $\plan^{\dagger}$ until completion.  A complete execution of
-positive measure alternates
-$q_0, (q_0,a_1,q_1), q_1, (q_1,a_2,q_2), \dots, q_n$ with
-$q_0 = \qinit$, and has measure
-$\prod_{i=1}^{n} \delta(q_{i-1},a_i)(q_i)$, the marker steps
-contributing factor $1$.  Summing over $q_1,\dots,q_n$ with
-$q_n \in F$ gives $\pfa(\plan)$.
+positive measure visits a sequence of states:
+\[
+q_0, (q_0,a_1,q_1), q_1, (q_1,a_2,q_2), \dots, q_n
+\] 
+for some $n$,
+where 
+$q_0 = \qinit$ and $\delta(q_i,a_i,q_i+1) > 0$, and the corresponding execution has measure
+$\prod_{i=1}^{n} \delta(q_{i-1},a_i)(q_i)$.  Summing all these  possible executions, 
+we get:
+\[
+  \sum_{q_0,q_1\dots q_n} \mathbf{1}_{q_{\mathit{init}}}(q_0) \cdot \prod_{i=1}^{n} \delta(q_{i-1},a_i)(q_i) \cdot \mathbf{1}_{F}(q_n)
+\] 
+where $\mathbf{1}_{F}(q) = q \in F ? 1 : 0$, by definition this is $\pfa(\plan)$.
 \end{proof}
 
 The reduction below needs, for each plan of each model of
@@ -1145,78 +1152,3 @@ forbids, makes $\kh^{\lambda}$ true and so removes the model from
 consideration instead of producing a counterexample.
 \end{remark}
 
-\section{Undecidability and non-axiomatisability}
-
-\begin{theorem}\label{thm:reduction}
-Let $\lambda \in (0,1) \cap \Rat$ and put
-\[
-  \Theta_{\pfa} \;=\; \phi_{\pfa} \;\land\;
-    \lnot\kh^{\lambda}(\mathsf{s}_{\qinit},\mathsf{acc}) .
-\]
-Then $\Theta_{\pfa}$ is satisfiable \iff{}
-$\pfa \in \overline{L_{\geq\lambda}}$, that is, \iff{}
-$\pfa(w) < \lambda$ for every $w \in \Sigma^{*}$.
-\end{theorem}
-
-\begin{proof}
-\ssparagraph{$\Leftarrow)$}
-Suppose $\pfa(w) < \lambda$ for every $w$.  By
-\Cref{lem:model-sat}, $\model_{\pfa} \models \phi_{\pfa}$.  Since
-$\model_{\pfa}$ is deterministic, $\Comp(\plan)$ is a singleton
-for every plan, and by \Cref{lem:value} the value of an
-interleaved plan is $\pfa(w) < \lambda$, while a plan not of that
-shape aborts and has value $0$.  Hence no plan witnesses
-$\kh^{\lambda}(\mathsf{s}_{\qinit},\mathsf{acc})$ in
-$\model_{\pfa}$, so
-$\model_{\pfa} \models \Theta_{\pfa}$ and $\Theta_{\pfa}$ is
-satisfiable.
-
-\ssparagraph{$\Rightarrow)$}
-We prove the contrapositive: if $\pfa(w) \geq \lambda$ for some
-$w$, then $\Theta_{\pfa}$ is unsatisfiable.  Let
-$\model \models \phi_{\pfa}$ be arbitrary and let
-$t \in \truthset{\model}{\mathsf{s}_{\qinit}}$, which is
-non-empty by $\phi_0$ and $\phi_1'$.  By \Cref{lem:lower} the
-plan $\plan_w$ satisfies
-\[
-  \inf_{\strat \in \Comp(\plan_w)}
-  \Prob^{\strat}_{t}\bigl(\Succ(\plan_w,
-    \truthset{\model}{\mathsf{acc}})\bigr)
-  \geq \pfa(w) \geq \lambda ,
-\]
-so $\plan_w$ witnesses
-$\model \models \kh^{\lambda}(\mathsf{s}_{\qinit},\mathsf{acc})$
-and $\model \not\models \Theta_{\pfa}$.  As $\model$ was an
-arbitrary model of $\phi_{\pfa}$, no model satisfies
-$\Theta_{\pfa}$.
-\end{proof}
-
-\begin{theorem}\label{thm:main}
-The satisfiability problem for $\PKhup$ is undecidable, and
-$\PKhup$ has no sound and recursively enumerable complete
-axiomatic system.
-\end{theorem}
-
-\begin{proof}
-The map $\pfa \mapsto \Theta_{\pfa}$ is computable in polynomial
-time: $\phi_{\pfa}$ has $\mathcal{O}(\card{Q}^{2}\card{\Sigma})$
-conjuncts, each of size polynomial in the binary encodings of the
-$\delta(q,a)(q')$.  By \Cref{thm:reduction} it is a many-one
-reduction of $\overline{L_{\geq\lambda}}$ to the satisfiability
-problem of $\PKhup$.  By \Cref{thm:non-re} the former is not
-recursively enumerable, hence neither is the latter; in
-particular satisfiability is undecidable.
-
-For the second claim, note that validity and satisfiability are
-interdefinable here, since $\PKhup$ is closed under negation:
-$\varphi$ is satisfiable \iff{} $\lnot\varphi$ is not valid.  Were
-there a sound, recursively enumerable and complete axiomatic
-system, the validities would be recursively enumerable, so the
-unsatisfiable formulas would be too, and hence the satisfiable
-ones would be co-recursively enumerable.  Composing with the
-reduction above would make $\overline{L_{\geq\lambda}}$
-co-recursively enumerable, that is $L_{\geq\lambda}$ would be
-co-recursively enumerable; being also recursively enumerable by
-the proof of \Cref{thm:non-re}, it would be decidable,
-contradicting \Cref{prop:rabin}.
-\end{proof}
