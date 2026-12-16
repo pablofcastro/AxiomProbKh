@@ -421,264 +421,311 @@ Then, $\varphi$ is satisfiable iff $\theta$ is satisfiable.
 % in an $\LA$ model.
 \end{lemma}
 \begin{proof}
+$\Rightarrow$) Let $\model=\tup{\S,\Act,\reach{},\V}$ be a PLTS such that
+$\model\models\varphi$.  Let $\amodel=\tup{\S,\V}$ be a restriction of $\model$
+where transitions are not taken into account.  Notice that in order to evaluate
+$\LA$ formulas, this kind of model is enough.  We also notice that for all
+propositional formula $\alpha$,
+$\truthset{\model}{\alpha}=\truthset{\amodel}{\alpha}$.  We recall that below,
+all formulas $\psi_k,\chi_k$ are propositional, which enables us to immediately
+transfer satisfiability between $\model$ and $\amodel$.
 
-\noindent $\Rightarrow)$
-Let $\model = \tup{\S,\Act,\reach{},\V}$ be a PLTS such that $\model \models \varphi$.
-Let  $\amodel = \tup{\S,\V}$ be a restriction of $\model$ where transitions are not taken into account. Notice that in order to evaluate $\LA$ formulas, this kind of model is enough. We also notice that for all propositional formula~$\alpha$, $\truthset{\model}{\alpha} = \truthset{\amodel}{\alpha}$.  We recall that below, all formulas $\psi_k,\chi_k$ are propositional, which enables us to immediately transfer satisfiability between $\model$ and $\amodel$. 
+We prove below that $\amodel\models\theta$, by showing each conjunct of $\theta$
+separately.
 
-We prove below that $\amodel \models \theta$, by showing each conjunct of $\theta$ separately.
+Let $i\in I$ and let $\plan_i\in\Act^{*}$ be s.t.
+$\truthset{\model}{\psi_i}\reachg{q_i}{\plan_i}\truthset{\model}{\chi_i}$.  If
+$\truthset{\model}{\psi_i}=\emptyset$ then $\truthset{\amodel}{\A\lnot\psi_i}=\S$.
+Otherwise, there is $s\in\truthset{\model}{\psi_i}$.  Now, by our assumption
+$\inf_{\strat\in\Comp(\plan_i)}\Prob^{\strat}_{s}(\Succ(\plan_i,\truthset{\model}{\chi_i}))\geq
+q_i>0$ we get $\Succ(\plan_i,\truthset{\model}{\chi_i})\neq\emptyset$, and hence
+$\truthset{\model}{\chi_i}\neq\emptyset$ and $\truthset{\amodel}{\E\chi_i}=\S$.
+This proves $\amodel\models(\A(\lnot\psi_i)\vee\E\chi_i)$.
 
-Let $i \in I$ and let $\plan_i\in\Act^*$ be s.t. $\truthset{\model}{\psi_i} \reachp{q_i}{\plan_i}
- \truthset{\model}{\chi_i}$.
-If $\truthset{\model}{\psi_i} = \emptyset$ then
-$\truthset{\amodel}{\A\lnot\psi_i} = \S$.  Otherwise, there is 
-$s \in \truthset{\model}{\psi_i}$. Now, by our assumption
-$\inf_{\strat \in \Comp(\plan_i)}
- \Prob^{\strat}_{s}(\Succ(\plan_i,\truthset{\model}{\chi_i}))
- \geq q_i > 0$
-we get $\Succ(\plan_i,\truthset{\model}{\chi_i}) \neq \emptyset$, and hence
-$\truthset{\model}{\chi_i} \neq \emptyset$ and
-$\truthset{\amodel}{\E\chi_i} = \S$. This proves $\amodel \models (\A(\lnot\psi_i) \lor \E\chi_i)$.
+\sloppy On the other hand, let $j\in J$ be an arbitrary index, take $\plan=\varepsilon$,
+as we have:
+$\inf_{\strat\in\Comp(\varepsilon)}\Prob^{\strat}_{s}(\Succ(\varepsilon,\truthset{\model}{\chi_j}))<q_j$
+for $s\in\truthset{\model}{\psi_j}$.  The only strategy $\strat$ compatible with
+$\varepsilon$ is such that $\strat(\rho)(\bot)=1$, but then
+$\inf_{\strat\in\Comp(\varepsilon)}\Prob^{\strat}_{s}(\Succ(\varepsilon,\truthset{\model}{\chi_j}))<q_j$
+holds iff $s\in\truthset{\model}{\lnot\chi_j}$.  Thus,
+$s\in\truthset{\model}{\psi_j\wedge\lnot\chi_j}$ and therefore
+$\amodel\models\E(\psi_j\wedge\lnot\chi_j)$.
 
-\sloppy On the other hand, let $j \in J$ be an arbitray index, take $\plan = \varepsilon$, as we have
-$\inf_{\strat \in \Comp(\varepsilon)}\Prob^{\strat}_{s}(\Succ(\varepsilon,\truthset{\model}{\chi_j})) < q_j$ for
-$s \in \truthset{\model}{\psi_j}$. The only strategy $\strat$ compatible with $\varepsilon$ is such that $\strat(\rho)(\bot)=1$, 
-but then $\inf_{\strat \in \Comp(\varepsilon)}\Prob^{\strat}_{s}(\Succ(\varepsilon,\truthset{\model}{\chi_j})) < q_j$ holds 
-iff $s \in \truthset{\model}{\neg \chi_j}$.  Thus, $s \in \truthset{\model}{\psi_j \wedge \neg \chi_j}$ and therefore 
-$\amodel \models \E(\psi_j \land \lnot\chi_j)$.
-
-Finally, we need to prove that $\amodel \models \theta_D$, for some $D\subseteq I\times I$. Let
-$D = \csetc{(t,s)}{I^{2}}
-      {\truthset{\model}{\chi_t} \not\subseteq
-       \truthset{\model}{\psi_s}}$,
-which implies that
-$\truthset{\amodel}{\E(\chi_t \land \lnot\psi_s)} = \S$ for every
-$(t,s) \in D$, which proves the first conjunct of $\theta_D$.  Now, we prove the second part. 
-By definition of $D$, $(u,v) \in \overline{D}$ implies
-$\truthset{\model}{\chi_u} \subseteq \truthset{\model}{\psi_v}$.
-Furthermore, let $j \in J$ and $(s,t) \in \Rge{q_j}$, witnessed by a path
-$i_0,\dots,i_k$ in $\overline{D}$ with $i_0 = s$, $i_k = t$ and
-$P := \prod_{m=0}^{k} q_{i_m} \geq q_j$.  We claim
-\begin{equation}\label{eq:chain}
+Finally, we need to prove that $\amodel\models\theta_D$, for some
+$D\subseteq I\times I$.  Let
+$D=\csetc{(t,s)}{I^{2}}{\truthset{\model}{\chi_t}\not\subseteq\truthset{\model}{\psi_s}}$,
+which implies that $\truthset{\amodel}{\E(\chi_t\wedge\lnot\psi_s)}=\S$ for every
+$(t,s)\in D$, which proves the first conjunct of $\theta_D$.  Now, we prove the
+second part.  By definition of $D$, $(u,v)\in\bar{D}$ implies
+$\truthset{\model}{\chi_u}\subseteq\truthset{\model}{\psi_v}$.  Furthermore, let
+$j\in J$ and $(s,t)\in\Rge{q_j}$, witnessed by a path $i_0,\dots,i_k$ in $\bar{D}$
+with $i_0=s$, $i_k=t$ and $P:=\prod_{m=0}^{k}q_{i_m}\geq q_j$.  We claim
+\begin{equation}
+\label{eq:seven}
   \truthset{\model}{\psi_s}
-  \reachp{P}{\plan_{i_0}\cdots\plan_{i_k}}
+  \reachg{P}{\plan_{i_0}\cdots\plan_{i_k}}
   \truthset{\model}{\chi_t}.
 \end{equation}
-The proof is by induction on $k$.  For $k = 0$, we have that $s = i_0 = t$ and so
-$\truthset{\model}{\chi_s} \subseteq \truthset{\model}{\psi_s}$ thus 
-$\truthset{\model}{\psi_s} \reachp{1}{\varepsilon} \truthset{\model}{\chi_s}$, which proves the result.
+
+The proof is by induction on $k$.  For $k=0$ we have that $s=i_0=t$ and
+$P=q_s$, so \eqref{eq:seven} reads
+$\truthset{\model}{\psi_s}\reachg{q_s}{\plan_s}\truthset{\model}{\chi_s}$,
+which is the property defining $\plan_s$, and the result follows.
 
 For the inductive step, the inductive hypothesis gives
-$\truthset{\model}{\psi_s}
- \reachp{P'}{\plan_{i_0}\cdots\plan_{i_{k-1}}}
- \truthset{\model}{\chi_{i_{k-1}}}$
-with $P' = \prod_{m<k} q_{i_m}$; since
-$(i_{k-1},i_k) \in \overline{D}$ we have
-$\truthset{\model}{\chi_{i_{k-1}}} \subseteq
- \truthset{\model}{\psi_{i_k}}$, so
-$\truthset{\model}{\chi_{i_{k-1}}}
- \reachp{q_{i_k}}{\plan_{i_k}}
- \truthset{\model}{\chi_{i_k}}$,
-and \Cref{lem:comp} applies.
+$\truthset{\model}{\psi_s}\reachg{P'}{\plan_{i_0}\cdots\plan_{i_{k-1}}}\truthset{\model}{\chi_{i_{k-1}}}$
+with $P'=\prod_{m<k}q_{i_m}$; since $(i_{k-1},i_k)\in\bar{D}$ we have
+$\truthset{\model}{\chi_{i_{k-1}}}\subseteq\truthset{\model}{\psi_{i_k}}$, so
+$\truthset{\model}{\chi_{i_{k-1}}}\reachg{q_{i_k}}{\plan_{i_k}}\truthset{\model}{\chi_{i_k}}$,
+and Lemma~6.1 applies. This proves \eqref{eq:seven}.
 
 Suppose now, for contradiction, that both
-$\truthset{\model}{\psi_j}  \subseteq \truthset{\model}{\psi_s}$ and
-$\truthset{\model}{\chi_t} \subseteq \truthset{\model}{\chi_j}$.
-Restricting \eqref{eq:chain} to the smaller source and enlarging the
-target gives
-$\truthset{\model}{\psi_j}
- \reachp{P}{\plan_{i_0}\cdots\plan_{i_k}}
- \truthset{\model}{\chi_j}$,
-and $P \geq q_j$, so $\plan_{i_0}\cdots\plan_{i_k}$ witnesses
-$\kh^{q_j}(\psi_j,\chi_j)$, contradicting the $j$-th negative atom.
-Hence $\truthset{\model}{\psi_j} \not \subseteq \truthset{\model}{\psi_s}$ or
-$\truthset{\model}{\chi_t} \not \subseteq \truthset{\model}{\chi_j}$ or equivalently
-$\truthset{\amodel}
- {\E(\psi_j \land \lnot\psi_s) \lor \E(\chi_t \land \lnot\chi_j)} = \S$.
-Thus, we proved that all the conjuncts of $\theta$ hold in $\amodel$, so $\truthset{\amodel}{\theta} = \S$.
+$\truthset{\model}{\psi_j}\subseteq\truthset{\model}{\psi_s}$ and
+$\truthset{\model}{\chi_t}\subseteq\truthset{\model}{\chi_j}$.  Restricting
+\eqref{eq:seven} to the smaller source and enlarging the target gives
+$\truthset{\model}{\psi_j}\reachg{P}{\plan_{i_0}\cdots\plan_{i_k}}\truthset{\model}{\chi_j}$,
+and $P\geq q_j$, so $\plan_{i_0}\cdots\plan_{i_k}$ witnesses
+$\kh^{q_j}(\psi_j,\chi_j)$, contradicting the $j$-th negative atom.  Hence
+$\truthset{\model}{\psi_j}\not\subseteq\truthset{\model}{\psi_s}$ or
+$\truthset{\model}{\chi_t}\not\subseteq\truthset{\model}{\chi_j}$, or
+equivalently
+$\truthset{\amodel}{\E(\psi_j\wedge\lnot\psi_s)\vee\E(\chi_t\wedge\lnot\chi_j)}=\S$.
+Thus, we proved that all the conjuncts of $\theta$ hold in $\amodel$, so
+$\truthset{\amodel}{\theta}=\S$.
 
-\noindent  $\Leftarrow)$
-Let $\amodel = \tup{\S,\V}$ be a finite \raul{Why finite? it is important? I don't think we can assume finiteness} $\LA$ model with
-$\truthset{\amodel}{\theta} = \S$, and fix $D$ with
-$\truthset{\amodel}{\theta_D} = \S$.  Let 
-$K = \{ k \in I \mid \truthset{\amodel}{\psi_k} = \emptyset \}$.  Thus, for
-$l \in I \setminus K$, 
-$\truthset{\amodel}{\A(\lnot\psi_l) \lor \E\chi_l}$
-implies that $\truthset{\amodel}{\chi_l} \neq \emptyset$.  For each $j \in J$
-fix a witness
-$w_j \in \truthset{\amodel}{\psi_j \land \lnot\chi_j}$, guaranteed by
-$\truthset{\amodel}{\E(\psi_j \land \lnot\chi_j)}\neq \emptyset$. Taking these considerations into account, we define the following PLTS $\model'$ that we will prove is a model of $\varphi$.
+\medskip
+$\Leftarrow$) Let $\amodel=\tup{\S,\V}$ be a finite $\LA$ model with
+$\truthset{\amodel}{\theta}=\S$, and fix $D$ with
+$\truthset{\amodel}{\theta_D}=\S$.  Let
+$K=\csetc{k}{I}{\truthset{\amodel}{\psi_k}=\emptyset}$.  Thus, for
+$l\in I\setminus K$, $\truthset{\amodel}{\A(\lnot\psi_l)\vee\E\chi_l} \neq \emptyset$ implies
+that $\truthset{\amodel}{\chi_l}\neq\emptyset$.  For each $j\in J$ fix a witness
+$w_j\in\truthset{\amodel}{\psi_j\wedge\lnot\chi_j}$, guaranteed by
+$\truthset{\amodel}{\E(\psi_j\wedge\lnot\chi_j)}\neq\emptyset$.  Taking these
+considerations into account, we define the following PLTS $\model'$ that we will
+prove is a model of $\varphi$.
 
-For each $u \in \S$ we consider a fresh state $\dead{u}$, and
-set $\S^{\mathsf{d}} = \{\dead{u} \mid u \in \S \}$ 
-(we assume $\S \cap \S^{\mathsf{d}} = \emptyset$). 
-The PLTS $\model' = (\S', \Act' \reach{}', \V')$ is defined as follows:
+For each $u\in\S$ we consider a fresh state $u^{d}$, and set
+$\S^{d}=\setof{u^{d}}{u\in\S}$ (we assume $\S\cap\S^{d}=\emptyset$).  The PLTS
+$\model'=(\S',\Act',\reach{}',\V')$ is defined as follows:
 \begin{itemize}
-    \item $\S' = \S \cup \dead{\S}$,
-    \item $\Act' = \{a_l \mid l \in I \} \cup \{ \reset \}$, where $\reset$ is a fresh action,
-    \item $\reach{}'$ is defined as follows:
-    \begin{itemize}
-        \item $u \reach{\reset} \Dirac_u$ and $\dead{u} \reach{\reset} \Dirac_u$ for every $u \in \S$ (recall: $\Dirac_u$ is the Dirac distribution for $u$).
-        \item If $J \neq \emptyset$, for every $l \in I \setminus K$ s.t. $s \in \truthset{\amodel}{\psi_l}$, $t \in \truthset{\amodel}{\chi_l}$ and every $j \in J$, 
-        we have $s \reach{a_l} \mu_{l,t,j}$ where $\mu_{l,t,j}(t) = q_l$ and  $\mu_{l,t,j}(\dead{w_j}) = 1 - q_l$.
-        \item If $J = \emptyset$,  for every $l \in I \setminus K$ s.t. $s \in \truthset{\amodel}{\psi_l}$, $t \in \truthset{\amodel}{\chi_l}$ we have 
-        $s \reach{a_l} \mu_{l,t}$, where we define $\mu_{l,t} = \Dirac_t$.
-    \end{itemize}
-    \item $\V'(s) = \V(s)$ for every $s \in \S$ and $\V'(\dead{s}) = \V(s)$ for every $\dead{s} \in \dead{\S}$.
+\item $\S'=\S\cup\S^{d}$,
+\item $\Act'=\setof{a_l}{l\in I}\cup\set{d}$, where $d$ is a fresh action,
+\item $\reach{}'$ is defined as follows:
+  \begin{itemize}
+  \item $u\reach{d}\Dirac_u$ and $u^{d}\reach{d}\Dirac_u$ for every $u\in\S$
+    (recall: $\Dirac_u$ is the Dirac distribution for $u$).
+  \item If $J\neq\emptyset$, for every $l\in I\setminus K$ s.t.
+    $s\in\truthset{\amodel}{\psi_l}$, $t\in\truthset{\amodel}{\chi_l}$ and
+    $w\in\S$ we have $s\reach{a_l}\mu_{l,t,w}$ where $\mu_{l,t,w}(t)=q_l$ and
+    $\mu_{l,t,w}(w^{d})=1-q_l$.
+  \item If $J=\emptyset$, for every $l\in I\setminus K$ s.t.
+    $s\in\truthset{\amodel}{\psi_l}$, $t\in\truthset{\amodel}{\chi_l}$ we have
+    $s\reach{a_l}\mu_{l,t}$, where we define $\mu_{l,t}=\Dirac_t$.
+  \end{itemize}
+\item $\V'(s)=\V(s)$ for every $s\in\S$ and $\V'(s^{d})=\V(s)$ for every
+  $s^{d}\in\S^{d}$.
 \end{itemize}
-Note that no $a_l$-transition leaves $\S \setminus \truthset{\amodel}{\psi_l}$,
-and none leaves $\S^{\mathsf{d}}$: the only action enabled on a ``copy'' state $\dead{s}$ is $\reset$.  Also, 
-it is worth noting that, for $l \in I$, probability $1-q_l$  always goes to a copy of a state, so it cannot continue any plan starting with $a\in\Act'\setminus\set{\reset}$. Second, the reset $\reset$ lets a plan
-re-enter $\S$ from a copy; this ensures that positive \raul{introduce the notion of positive and negative atoms}
-atoms are satisfied even when $\dead{u} \in \truthset{\model}{\psi_i}$.
 
-Now, we  prove that $\model'$ satisfies the positive atoms. Let $i \in I$ be an arbitrary index. 
-If $i \in K$ then by definition $\truthset{\model}{\psi_i} = \emptyset$, thus $\varepsilon$ is a witness for $\kh^{q_i}(\psi_i, \chi_i)$. 
+Note that no $a_l$-transition leaves $\S\setminus\truthset{\amodel}{\psi_l}$, and
+none leaves $\S^{d}$: the only action enabled on a ``copy'' state $s^{d}$ is
+$d$.  Also, it is worth noting that, for $l\in I$, probability $1-q_l$ always
+goes to a copy of a state, so it cannot continue any plan starting with
+$a\in\Act'\setminus\set{d}$.  Second, the reset $d$ lets a plan re-enter $\S$
+from a copy; this ensures that all the formulas indexed by $I$ are satisfied
+even when $u^{d}\in\truthset{\model'}{\psi_i}$.
 
-Then, assume $i \in K \setminus I$, we use a two-steps plan $\plan = \reset\,a_i$ and
-let $x \in \truthset{\model}{\psi_i}$, so $x = u$ or $x = \dead{u}$ with
-$u \in \truthset{\amodel}{\psi_i}$.  The only action enabled at $x$
-matching the first letter of $\plan$ is $\reset$, which leads to $u$
-with probability $1$.  At $u$ the action $a_i$ is enabled, and for every
-$\plan$-compatible strategy  $\strat$ we have $\strat(u)(a_i) = \mu_{i,t,j}$ (if $J \neq \emptyset$)
-or  $\strat(u)(a_i) = \mu_{i,t}$ (if $J = \emptyset$). Consider the first option, so 
-we have that $\mu_{i,t,j}(\truthset{\amodel}{\chi_i}) \geq q_i$ (since $t \in \truthset{\amodel}{\chi_i}$). 
-Then, $\truthset{\model}{\psi_i} \reachp{q_i}{\reset\,a_i} \truthset{\model}{\chi_i}$ and we obtain a similar result for $\mu_{i,t}$ by an analogous reasoning, thus
-$\model' \models \kh^{q_i}(\psi_i, \chi_i)$.
+Now, we prove that $\model'$ satisfies the positive atoms.  Let $i\in I$ be an
+arbitrary index.  If $i\in K$ then by definition
+$\truthset{\model'}{\psi_i}=\emptyset$, thus $\varepsilon$ is a witness for
+$\kh^{q_i}(\psi_i,\chi_i)$.
 
-Now, we  prove that $\model'$ satisfies the negative atoms. 
-Let $j \in J$.  We have to show that no $\plan \in (\Act')^{*}$ witnesses
-$\kh^{q_j}(\psi_j,\chi_j)$. Thus, we have to show for each $\plan$,
-one state of $\truthset{\model}{\psi_j}$ and one
-$\strat \in \Comp(\plan)$ with
-$\Prob^{\strat}(\Succ(\plan,\truthset{\model}{\chi_j})) < q_j$.
+Then, assume $i\in I\setminus K$, we use a two-steps plan $\plan=d\,a_i$ and let
+$x\in\truthset{\model'}{\psi_i}$, so $x=u$ or $x=u^{d}$ with
+$u\in\truthset{\amodel}{\psi_i}$.  The only action enabled at $x$ matching the
+first letter of $\plan$ is $d$, which leads to $u$ with probability $1$.  At $u$
+the action $a_i$ is enabled, and for every $\plan$-compatible strategy $\strat$
+we have $\strat(u)(a_i)=\mu_{i,t,w}$ (if $J\neq\emptyset$) for some $w\in\S$ or
+$\strat(u)(a_i)=\mu_{i,t}$ (if $J=\emptyset$).  Consider the first option, so we
+have that $\mu_{i,t,w}(\truthset{\amodel}{\chi_i})\geq q_i$ (since
+$t\in\truthset{\amodel}{\chi_i}$).  Then,
+$\truthset{\model'}{\psi_i}\reachg{q_i}{d\,a_i}\truthset{\model'}{\chi_i}$ and we obtain
+a similar result for $\mu_{i,t}$ by an analogous reasoning, thus
+$\model'\models\kh^{q_i}(\psi_i,\chi_i)$.
 
-If $\plan$ contains some $a_l$ with $l \in K$, then $a_l$ is disabled in all states
-and from $w_j$ the plan aborts, so $\Succ(\plan,\cdot)$ has
-measure $0 < q_j$.  If $\plan \in \set{\reset}^{*}$, then from $w_j$
-every execution stays at $w_j \notin \truthset{\model}{\chi_j}$, and also
-$0 < q_j$.  
+Now, we prove that $\model'$ satisfies the negative atoms.  Let $j\in J$.  We have
+to show that no $\plan\in(\Act')^{*}$ witnesses $\kh^{q_j}(\psi_j,\chi_j)$.
+Thus, we have to show for each $\plan$, one state $x$ of
+$\truthset{\model'}{\psi_j}$ and one $\strat\in\Comp(\plan)$ with
+$\Prob^{\strat}_{x}(\Succ(\plan,\truthset{\model'}{\chi_j}))<q_j$.
+
+If $\plan$ contains some $a_l$ with $l\in K$, then $a_l$ is disabled in all
+states and from $w_j$ the plan aborts, so $\Succ(\plan,\cdot)$ has measure
+$0<q_j$.  If $\plan\in\set{d}^{*}$, then from $w_j$ every execution stays at
+$w_j\notin\truthset{\model'}{\chi_j}$, and also $0<q_j$.
 
 Otherwise, the plan matches the pattern
 \[
-  \plan = \reset^{r_0} a_{i_0} \reset^{r_1} a_{i_1} \cdots
-          \reset^{r_k} a_{i_k} \reset^{r_{k+1}},
+  \plan=d^{r_0}a_{i_0}d^{r_1}a_{i_1}\cdots d^{r_k}a_{i_k}d^{r_{k+1}},
 \]
-for $k \geq 0$, $r_m \geq 0$, and $i_m \in I \setminus K$, 
-where $\reset^k = \underbrace{\reset \dots \reset}_{k\text{-times}}$ (note $\reset^0=\varepsilon$). 
+for $k\geq0$, $r_m\geq0$, and $i_m\in I\setminus K$, where
+$d^{k}=\underbrace{d\dots d}_{k\text{-times}}$ (note $d^{0}=\varepsilon$).
 
-If $\truthset{\amodel}{\psi_j} \not\subseteq
-   \truthset{\amodel}{\psi_{i_0}}$, choose
-$s_0 \in \truthset{\amodel}{\psi_j} \setminus
-        \truthset{\amodel}{\psi_{i_0}}$.
-The prefix $\reset^{r_0}$ keeps the execution at $s_0$, where $a_{i_0}$
-is disabled, so the plan aborts and the measure is $0 < q_j$.  Assume
-therefore
-$\truthset{\amodel}{\psi_j} \subseteq \truthset{\amodel}{\psi_{i_0}}$ ($\dagger$),
-hence  $w_j \in \truthset{\amodel}{\psi_{i_0}}$.
+We prove the following claim by induction on the number $k$ of actions from
+$\Act'\setminus\set{d}$ appearing in $\plan$.
 
-We prove the following claim by induction on the number $k$ of
-actions from $\Act'\setminus\set{\reset}$ appearing in $\plan$.
-
-\begin{claim}\label{cl:neg}
-For every plan $\plan = \reset^{r_0} a_{i_0} \reset^{r_1} a_{i_1} \cdots
-          \reset^{r_k} a_{i_k} \reset^{r_{k+1}}$ where $k \geq 0,\ r_m \geq 0,\ i_m \in I \setminus K$,  and every
-$x \in \set{w_j, \dead{w_j}}$ there is $\strat \in \Comp(\plan)$ with
-$\Prob^{\strat}_{x}(\Succ(\plan,\truthset{\model}{\chi_j})) < q_j$.
+\begin{claim}
+\label{cl:63}
+For every plan $\plan=d^{r_0}a_{i_0}d^{r_1}a_{i_1}\cdots d^{r_k}a_{i_k}d^{r_{k+1}}$
+where $k\geq0$, $r_m\geq0$, $i_m\in I\setminus K$, there are
+$x\in\truthset{\model'}{\psi_j}$ and $\strat\in\Comp(\plan)$ with
+$\Prob^{\strat}_{y}(\Succ(\plan,\truthset{\model'}{\chi_j}))<q_j$ for
+$y\in\set{x,x^{d}}$; moreover $x=w_j$ whenever
+$\truthset{\amodel}{\psi_j}\subseteq\truthset{\amodel}{\psi_{i_0}}$.
 \end{claim}
-To prove the claim, at each $a_{i_m}$-step performed at a state of $\S \cap
-\truthset{\amodel}{\psi_{i_m}}$, let $\strat$ select the transition
-$\mu_{i_m,t_m,j}$, with the target $t_m$ chosen as follows: if $m < k$
-and $(i_m,i_{m+1}) \in D$, choose
-$t_m \in \truthset{\amodel}{\chi_{i_m}} \setminus
-        \truthset{\amodel}{\psi_{i_{m+1}}}$,
-which exists because $\theta_D$ contains
-$\E(\chi_{i_m} \land \lnot\psi_{i_{m+1}})$; if $m = k$ and
-$\truthset{\amodel}{\chi_{i_k}} \not\subseteq
- \truthset{\amodel}{\chi_j}$, choose
-$t_k \in \truthset{\amodel}{\chi_{i_k}} \setminus
-        \truthset{\amodel}{\chi_j}$;
-otherwise choose $t_m$ arbitrarily in
-$\truthset{\amodel}{\chi_{i_m}}$.  Note that the remaining probability always goes to 
-$\dead{w_j}$.
 
-\noindent\underline{Base case $k = 0$:}
-Thus we have $\plan = \reset^{r_0} a_{i_0} \reset^{r_1}$, where $r_0, r_1 \geq 0$.  Starting from $x$,
-the prefix $\reset^{r_0}$ moves to $w_j$. If $r_0 = 0$ and
-$x = \dead{w_j}$ then $a_{i_0}$ is disabled at $x$ and so the measure is
-$0$.  Otherwise,  $a_{i_0}$ splits the probability: $\strat(a_{i_0})(w_j)(t_0) = q_{i_0}$,
-$\strat(a_{i_0})(w_j)(\dead{w_j}) = 1-q_{i_0}$. Note that at $\dead{w_j}$ the only possible 
-transition is $\reset$ which gives probablility $1$ to go to $w_j \notin \truthset{\amodel}{\chi_j}$, thus 
-this path gives probability $0$ og going to $\truthset{\amodel}{\chi_j}$. 
-\begin{align*}
-\Prob^{\strat}_{x}(\Succ(\plan,\truthset{\model}{\chi_j})) & = q_{i_0} \cdot \delta_{w_j}(w_j) \\
-    & = q_{i_0}
-\end{align*}
-Now, if $q_{i_0} \geq q_j$ then
-$(i_0,i_0) \in \Rge{q_j}$ via the length-$0$ path, so by $\theta_D$ we get 
-$\E(\psi_j \land \lnot\psi_{i_0}) \lor
- \E(\chi_{i_0} \land \lnot\chi_j)$;
-the first disjunct is contradicts ($\dagger$), so the second
-holds, and the choice of $t_0$ sends the  branch outside
-$\truthset{\model}{\chi_j}$, giving a probability of $0 < q_j$.  Otherwise,
-$q_{i_0} < q_j$ and the property holds.
+First, note that, for any plan with the structure of the claim, if
+$\truthset{\amodel}{\psi_j}\not\subseteq\truthset{\amodel}{\psi_{i_0}}$, then we choose
+$s_0 \in \truthset{\amodel}{\psi_j}\setminus\truthset{\amodel}{\psi_{i_0}}$; and consider a strategy that, first, follows
+prefix $d^{r_0}$ keeping the execution at $s_0$, where $a_{i_0}$ is disabled, so
+the strategy aborts, and the measure is $0<q_j$.  Assume therefore
+$\truthset{\amodel}{\psi_j}\subseteq\truthset{\amodel}{\psi_{i_0}}$ $(\dagger)$,
+hence $w_j\in\truthset{\amodel}{\psi_{i_0}}$.
 
-\noindent\underline{Inductive step $k > 0$:} 
-Let $\plan = \reset^{r_0} a_{i_0} \plan'$ with
-$\plan' = \reset^{r_1} a_{i_1} \cdots \reset^{r_{k+1}}$, it has $k$
-$a$ occurrences.  After $\reset^{r_0}$ the execution is at $w_j$ and gives $0$ to the probability of reaching $\truthset{\model}{\chi_j}$.
-On the other hand,  $a_{i_0}$ splits the probability as above.  Writing
-$P_{\mathrm{main}}$ and $P_{\mathrm{fail}}$ for the 
-probabilities of $\Succ(\plan,\truthset{\model}{\chi_j})$ along the two
-possibilities, we get:
-\begin{equation}\label{eq:convex}
-  \Prob^{\strat}_{w_j}(\Succ(\plan,\truthset{\model}{\chi_j}))
-  = q_{i_0} \cdot P_{\mathrm{main}} + (1-q_{i_0}) \cdot P_{\mathrm{fail}} .
-\end{equation}
-Thus there is $1-q_{i_0}$ probability of going to $\dead{w_j}$, on which only $\reset$ is
-enabled.  If $r_1 = 0$ the next letter of $\plan'$ is $a_{i_1}$, which
-is disabled at $\dead{w_j}$, so the plan aborts and $P_{\mathrm{fail}} = 0$.  If
-$r_1 > 0$, the resets return the execution to $w_j$ and the remaining
-plan is $\plan'$, with $k$ $a$ occurrences. By the induction hypothesis
-applied at $w_j$, $P_{\mathrm{fail}} < q_j$.  In both cases
-$P_{\mathrm{fail}} < q_j$, using $q_j > 0$ for the first case.
+Now, to prove the claim, given $\plan$,  we define the following strategy: at
+each $a_{i_m}$-step performed at a state of $\truthset{\amodel}{\psi_{i_m}}$, let
+$\strat$ select the transition $\mu_{i_m,t_m,v_m}$, with the target $t_m$ chosen
+as follows: if $m<k$ and $(i_m,i_{m+1})\in D$, choose
+$t_m\in\truthset{\amodel}{\chi_{i_m}}\setminus\truthset{\amodel}{\psi_{i_{m+1}}}$,
+which exists because $\theta_D$ contains $\E(\chi_{i_m}\wedge\lnot\psi_{i_{m+1}})$;
+if $m=k$ and
+$\truthset{\amodel}{\chi_{i_k}}\not\subseteq\truthset{\amodel}{\chi_j}$, choose
+$t_k\in\truthset{\amodel}{\chi_{i_k}}\setminus\truthset{\amodel}{\chi_j}$;
+otherwise choose $t_m$ arbitrarily in $\truthset{\amodel}{\chi_{i_m}}$; on the
+other hand, $v_m\in\S$ is chosen so as to minimise
+$\Prob^{\strat}_{v_m^{d}}(\Succ(\plan_{>m},\truthset{\model'}{\chi_j}))$, where
+$\plan_{>m}=d^{r_{m+1}}a_{i_{m+1}}\cdots d^{r_{k+1}}$ is the part of $\plan$ that
+remains after the $a_{i_m}$-step. For $d$ actions, $\sigma$ selects the unique available distribution with probability $1$.
 
-For the other term in the equation, if $(i_m,i_{m+1}) \in D$ for some $m < k$ then the
-chosen $t_m \notin \truthset{\amodel}{\psi_{i_{m+1}}}$, so
-$a_{i_{m+1}}$ is disabled there and the strategy aborts, giving
-$P_{\mathrm{main}} = 0$.  Otherwise $i_0,\dots,i_k$ is a path in
-$\overline{D}$, and we proceed by cases:
+Note that this is a correct definition, as the targets depend only on $i_m$,
+$i_{m+1}$ and $k$, and the $v_m$'s are fixed by downward recursion on $m$: the
+choice at $m$ minimises a value already determined by the choices at
+$m+1,\dots,k$.  Note also that, for the same reason, the restriction of $\strat$
+to the suffix $\plan_{>m}$ is exactly the strategy that this definition assigns
+to the plan $\plan_{>m}$; this is what allows us to apply the inductive
+hypothesis to it below.
 
-If $\prod_{m=0}^{k} q_{i_m} \geq q_j$ then
-$(i_0,i_k) \in \Rge{q_j}$, so byt $\theta_D$ we have
-$\E(\psi_j \land \lnot\psi_{i_0}) \lor
- \E(\chi_{i_k} \land \lnot\chi_j)$ that holds;
-the first disjunct contradicts ($\dagger$), hence
-$\truthset{\amodel}{\chi_{i_k}} \not\subseteq
-\truthset{\amodel}{\chi_j}$, and since $t_k \notin \truthset{\model}{\chi_j}$
-the probability of $\truthset{\model}{\chi_j}$ byt this path is $0$. On the other hand, 
-the rest of the probability goes 
-into $\dead{w_j}$ and is accounted for in the $P_{\mathrm{fail}}$ of the
-corresponding suffix, so $P_{\mathrm{main}}$ is a convex combination of
-$0$, for the branch ending at $t_k$, and values $< q_j$, for the
-other sub-branches, by the induction hypothesis.  Hence
-$P_{\mathrm{main}} < q_j$.
-
-If $\prod_{m=0}^{k} q_{i_m} < q_j$, for the paths traversing  the main branch we get
-$P_{\mathrm{main}} = \prod_{m=1}^{k} q_{i_m} < q_j / q_{i_0}$, and the remaining
-probability $P_{\mathrm{fail}}$ is bounded by $< q_j$, 
-via the induction hypothesis.  So $\Prob^{\strat}_{w_j}(\Succ(\plan,\truthset{\model}{\chi_j}))$ is a convex
-combination of terms below $q_j$:
+\ssparagraph{Base case $k=0$:}
+Thus we have $\plan=d^{r_0}a_{i_0}d^{r_1}$, where $r_0,r_1\geq0$.  Starting from
+$x=w_j$, the prefix $d^{r_0}$ moves to $w_j$.  If $r_0=0$ and $y=w_j^{d}$ then
+$a_{i_0}$ is disabled at $y$ and so the measure is $0$.  Otherwise, $a_{i_0}$
+splits the probability: $q_{i_0}$ goes to $t_0$ and $1-q_{i_0}$ goes to
+$v_0^{d}$.  Note that at a copy $v^{d}$ the only possible transition is $d$,
+which gives probability $1$ to go to $v$, so the remaining plan $d^{r_1}$ ends at
+$v^{d}$ or $v$, and by $\V'(v^{d})=\V(v)$ both lie in
+$\truthset{\model'}{\chi_j}$ or neither does; as $w_j\notin\truthset{\amodel}{\chi_j}$,
+the choice $v_0=w_j$ gives value $0$ to $\Prob^{\strat}_{w_j}(\Succ(\plan_{>m},\truthset{\model'}{\chi_j}))$  and hence the minimum is $0$, thus $\sigma$ selects $v_0=w_j$ or another state that gives also probability $0$.  Thus
 \[
-  q_{i_0}P_{\mathrm{main}} + (1-q_{i_0})P_{\mathrm{fail}}
-  < q_{i_0}q_j + (1-q_{i_0})q_j = q_j .
+  \Prob^{\strat}_{x}\bigl(\Succ(\plan,\truthset{\model'}{\chi_j})\bigr)
+  = q_{i_0}\cdot\mathbf 1[t_0\in\truthset{\model'}{\chi_j}]+(1-q_{i_0})\cdot 0
+  = q_{i_0}\cdot\mathbf 1[t_0\in\truthset{\model'}{\chi_j}].
 \]
-This proves \Cref{cl:neg}, and so
-$\truthset{\model}{\kh^{q_j}(\psi_j,\chi_j)} = \emptyset$ for every
-$j \in J$.  Hence $\truthset{\model}{\varphi} = \S$.
+
+Now, if $q_{i_0}\geq q_j$ then $(i_0,i_0)\in\Rge{q_j}$ via the length-$0$ path,
+so by $\theta_D$ we get
+$\E(\psi_j\wedge\lnot\psi_{i_0})\vee\E(\chi_{i_0}\wedge\lnot\chi_j)$; the first
+disjunct contradicts $(\dagger)$, so the second holds, and the choice of $t_0$
+sends the branch outside $\truthset{\model'}{\chi_j}$, giving a probability of
+$0<q_j$.  Otherwise, $q_{i_0}<q_j$ and the property holds.
+
+\ssparagraph{Inductive step $k>0$:}
+We introduce some useful notation.  Let
+$\plan_{\geq m}=d^{r_m}a_{i_m}\cdots d^{r_{k+1}}$ and
+$\plan_{>m}=\plan_{\geq m+1}$.  Furthermore, we write
+$\Pi_m=\prod_{l=m}^{k}q_{i_l}$, with $\Pi_{k+1}=1$.  Let $z_0=w_j$ and, for
+$m>0$, we set $z_m=t_{m-1}$, where $t_{m-1}$ is the target of the distribution
+$\mu_{i_{m-1},t_{m-1},v_{m-1}}$ selected by $\strat$ at the $a_{i_{m-1}}$-step,
+and $v_{m-1}$ is called its reset state.
+
+Now, we define the following probabilities:
+\[
+  A_m=\Prob^{\strat}_{z_m}\bigl(\Succ(\plan_{\geq m},\truthset{\model'}{\chi_j})\bigr),
+  \qquad
+  B_m=\Prob^{\strat}_{v_m^{d}}\bigl(\Succ(\plan_{>m},\truthset{\model'}{\chi_j})\bigr),
+\]
+where $A_{k+1}=\mathbf 1[t_k\in\truthset{\model'}{\chi_j}]$.  Thus, splitting at the
+$a_{i_m}$-step,
+\begin{equation}
+\label{eq:eight}
+  A_m=q_{i_m}A_{m+1}+(1-q_{i_m})B_m
+  \ \text{ if } z_m\in\truthset{\amodel}{\psi_{i_m}},
+  \qquad A_m=0 \text{ otherwise,}
+\end{equation}
+and $A_0=\Prob^{\strat}_{w_j}(\Succ(\plan,\truthset{\model'}{\chi_j}))$.
+
+First, we prove that every $B_m$ is below $q_j$.  For $m=k$ the remaining plan is
+$d^{r_{k+1}}$, and taking $v=w_j$ gives value $0$, so the minimum is $B_k=0$.
+For $m<k$, the inductive hypothesis applied to $\plan_{>m}$ yields
+$x\in\truthset{\amodel}{\psi_j}$ and $\strat'\in\Comp(\plan_{>m})$ with
+$\Prob^{\strat'}_{x^{d}}(\Succ(\plan_{>m},\truthset{\model'}{\chi_j}))<q_j$, where
+$\strat'$ is the strategy that the definition above assigns to $\plan_{>m}$; by
+the previous note $\strat'$ is the restriction of $\strat$ to $\plan_{>m}$, and
+$x\in\S$ is one of the candidates over which $v_m$ is minimised, so $B_m<q_j$.
+
+Now, note that, by \eqref{eq:eight}, $A_m$ is either $0$ or a convex combination
+of $A_{m+1}$ and $B_m$, so
+\begin{equation}
+\label{eq:nine}
+  A_{m+1}<q_j \implies A_m<q_j.
+\end{equation}
+It therefore suffices to exhibit a single index $m_0\leq k+1$ with
+$A_{m_0}<q_j$, as \eqref{eq:nine} then ensures that $A_0<q_j$.
+
+Suppose no $A_m$ is $0$ (otherwise take that $m$ as $m_0$); then the first clause
+of \eqref{eq:eight} applies at every $m$.  In particular $A_{k+1}\neq0$, so
+$t_k\in\truthset{\model'}{\chi_j}$, which by the choice of $t_k$ means
+$\truthset{\amodel}{\chi_{i_k}}\subseteq\truthset{\amodel}{\chi_j}$; and for
+$m<k$ we cannot have $(i_m,i_{m+1})\in D$, since then
+$t_m\notin\truthset{\amodel}{\psi_{i_{m+1}}}$ would give $A_{m+1}=0$ (contradicting our assumption).  Hence
+$i_0,\dots,i_k$ is a path in $\bar{D}$.
+
+Were $\Pi_0\geq q_j$, we would have $(i_0,i_k)\in\Rge{q_j}$, so $\theta_D$ would
+give $\E(\psi_j\wedge\lnot\psi_{i_0})\vee\E(\chi_{i_k}\wedge\lnot\chi_j)$; the
+first disjunct contradicts $(\dagger)$ and the second
+$\truthset{\amodel}{\chi_{i_k}}\subseteq\truthset{\amodel}{\chi_j}$.  Hence
+$\Pi_0<q_j$.  Let $m^{\star}$ be the least index with $\Pi_{m^{\star}}\geq q_j$;
+it exists because $\Pi_{k+1}=1$, and $1\leq m^{\star}\leq k+1$ with
+$\Pi_{m^{\star}-1}<q_j$.
+
+For $m^{\star}\leq m\leq k$ we have $\Pi_m\geq q_j$ and $i_m,\dots,i_k$ is a path
+in $\bar{D}$, so $(i_m,i_k)\in\Rge{q_j}$ and $\theta_D$ gives, the second disjunct
+being excluded as before,
+$\truthset{\amodel}{\psi_j}\not\subseteq\truthset{\amodel}{\psi_{i_m}}$.  Taking
+$v\in\truthset{\amodel}{\psi_j}\setminus\truthset{\amodel}{\psi_{i_m}}$, the plan
+$\plan_{\geq m}$ aborts from $v^{d}$ (since by definition $a_{i_m}$ is not available from $v^d$ nor $v$), so the minimum defining $B_{m-1}$ is $0$
+and \eqref{eq:eight} reads $A_{m-1}=q_{i_{m-1}}A_m$.  Since
+$A_k=q_{i_k}A_{k+1}+(1-q_{i_k})B_k=q_{i_k}=\Pi_k$, descending from $m=k$ to
+$m=m^{\star}$ gives
+\[
+  A_{m^{\star}-1}=\Pi_{m^{\star}-1}<q_j
+\]
+(this chain is empty when $m^{\star}=k+1$, and then
+$A_{m^{\star}-1}=A_k=\Pi_k=\Pi_{m^{\star}-1}$).  Take $m_0=m^{\star}-1$; by
+\eqref{eq:nine}, $A_0<q_j$.
+
+Finally the same bound holds from $w_j^{d}$: if $r_0=0$ then $a_{i_0}$ is
+disabled at the copy and the measure is $0$, and otherwise the resets lead to
+$w_j$ and the value is $A_0$.
+
+This proves \Cref{cl:63}, and so no $\plan\in(\Act')^{*}$ witnesses
+$\kh^{q_j}(\psi_j,\chi_j)$, that is
+$\truthset{\model'}{\kh^{q_j}(\psi_j,\chi_j)}=\emptyset$ for every $j\in J$.
+Together with the proof for positive $\kh$ we get $\truthset{\model'}{\varphi}=\S$.
 \end{proof}
 
-Note that the  $\Rge{q_j}$ is necessary for the probabilistic case.  If we use $\overline{D}^{*}$, as in the non-probabilistic case, we will
+
+Note that the  $\Rge{q_j}$ is necessary for the probabilistic case.  If we use $\overline{D}^{*}$, as in the non-probabilistic case \cite{NPKH}, we will
 reject formulas such as
 $\kh^{1/2}(p,q) \land \lnot\kh^{2/3}(p,q)$, which are 
 satisfiable. Note that in this case $\overline{D}$ contains the tuple $(1,1)$ with product
@@ -687,8 +734,7 @@ construction yields a model with one $p$-state sending probability $1/2$ to a
 $q$-state.  Lowering the threshold to $1/4$ adds $(1,1)$ in
 $\Rge{1/4}$, both disjuncts $\E(p \land \lnot p)$ and
 $\E(q \land \lnot q)$ fail, and the formula is correctly declared
-unsatisfiable.  Note also that removing the thresholds through
-$\fgetprob$ is unsound, as it maps both formulas to the
+unsatisfiable.  Note also that just removing the thresholds  is unsound, as it maps both formulas to the
 unsatisfiable $\kh(p,q) \land \lnot\kh(p,q)$.
 
 \begin{theorem}\label{thm:np}
@@ -743,412 +789,4 @@ it in deterministic polynomial time, model checking for $\LA$ being in
 
 \end{proof}
 
-
-\section{Incompleteness in Probabilistic Knowing-How}
-\label{sec:incompleteness}
-In the previous sections, we established decidability and complexity results for knowing-how logics over linear plans and with perceptions \cite{}. However, these formalisms have limitations in the kind of probabilistic reasoning they can express; for instance, we cannot directly express upper bounds on plan success probabilities.
-In probabilistic model checking, it is common to consider $\min$ and $\max$ operators over probabilistic outcomes.
-We extend $\PKh$ with a rational-indexed upper-bound knowing-how operator $\kh_q(\psi,\varphi)$ and show that the resulting logic is undecidable and admits no sound and recursively enumerable complete axiomatic system.
-
-In probabilistic model checking over MDPs, it is standard to consider operators $\max_{\sigma} \Prob^\sigma_s(\mathit{Cyl})$ and 
-$\min_{\sigma} \Prob^\sigma_s(\mathit{Cyl})$, where the former operator gives us the maximum probability that the system can achieve, perhaps under a cooperative
-environment, whereas the latter operator allows us to reason the probability that can be guaranteed even 
-
-\textcolor{red}{agregar mas motivacion...}
-
-
-\begin{definition}\label{def:syntax}
-The language $\PKhup$ is defined by the following grammar:
-\[
-  \varphi, \psi ::=
-  p \mid \lnot\varphi \mid \varphi \lor \psi \mid
-  \kh^{q}(\psi,\varphi) \mid \khlow{q}(\psi,\varphi),
-\]
-with $p \in \Prop$, $q \in (0,1] \cap \Rat$ in $\kh^{q}$ and
-$q \in [0,1) \cap \Rat$ in $\khlow{q}$.
-\end{definition}
-
-Note that we exclude $\kh^{0}$, which holds in every model, and
-$\khlow{1}$ likewise, since all values lie in $[0,1]$.
-
-\begin{definition}\label{def:semantics}
-Let $\model = \tup{\S,\Act,\reach{},\V}$ be a PLTS and
-$s \in \S$.  The clause for $\kh^{q}$ is as usual, and
-\[
-  \model, s \models \khlow{q}(\psi,\varphi)
-  \iffdef
-  \forall \plan \in \Act^{*}\ \forall t \in \truthset{\model}{\psi}:\
-  \sup_{\strat \in \Comp(\plan)}
-  \Prob^{\strat}_{t}\bigl(\Succ(\plan,\truthset{\model}{\varphi})\bigr)
-  \leq q .
-\]
-\end{definition}
-
-The two operators use opposite quantifiers over strategies.  Intuitively, $\kh^{q}$ is a \emph{guarantee}: the agent
-secures probability $q$ however the environment resolves the
-nondeterminism, this is given by the infimum operator.
-$\khlow{q}$ is a \emph{safety bound}: nothing the environment
-can do allows any plan to exceed $q$.  This resembles the standard min/max duality of
-probabilistic verification.
-
-In particular $\khlow{q}$ is \emph{not} equivalent to (the infinitary)
-$\bigwedge_{q' > q} \lnot\kh^{q'}(\psi,\varphi)$, which bounds
-infima only.  The two coincide on deterministic PLTSs, where
-$\inf = \sup$, and differ when nondeterminism is
-present, which is where $\PKh$ is blind.
-
-
-Note that $\khlow{q}(\psi,\varphi)$ and
-$\kh^{1-q}(\psi,\lnot\varphi)$ are unrelated, [explain this better].
-
-
-The following consequence of having both operators on the same
-pair of formulas is what drives the encoding.
-
-\begin{lemma}\label{lem:pin}
-Let $\model \models \kh^{k}(\psi,\varphi) \land
-\khlow{k}(\psi,\varphi)$.  Then
-\begin{enumerate}
-\item there is a plan $\plan^{\star}$ with
-$$\inf_{\strat \in \Comp(\plan^{\star})}
-   \Prob^{\strat}_{t}(\Succ(\plan^{\star},\truthset{\model}{\varphi}))
-   = \sup_{\strat \in \Comp(\plan^{\star})}
-   \Prob^{\strat}_{t}(\Succ(\plan^{\star},\truthset{\model}{\varphi}))
-   = k
-$$ 
-for every $t \in \truthset{\model}{\psi}$; and
-\item for \emph{every} plan $\plan$, every
-  $t \in \truthset{\model}{\psi}$ and every
-  $\strat \in \Comp(\plan)$,
-  $\Prob^{\strat}_{t}
-   (\Succ(\plan,\truthset{\model}{\varphi})) \leq k$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-For (1), let $\plan^{\star}$ witness $\kh^{k}(\psi,\varphi)$, 
-for each $t \in \truthset{\model}{\psi}$ we get that:
-$$
-\inf_{\strat \in \Comp(\plan^{\star})}
-   \Prob^{\strat}_{t}(\Succ(\plan^{\star},\truthset{\model}{\varphi})) \geq k.
-$$
-Now, by the definition of 
-$\khlow{k}(\psi,\varphi)$ applied to $\plan^{\star}$ we obtain:
-$$
-\sup_{\strat \in \Comp(\plan^{\star})}
-   \Prob^{\strat}_{t}(\Succ(\plan^{\star},\truthset{\model}{\varphi})) \leq k.
-$$
-thus:
-$$
-\inf_{\strat \in \Comp(\plan^{\star})}
-   \Prob^{\strat}_{t}(\Succ(\plan^{\star},\truthset{\model}{\varphi})) \geq \sup_{\strat \in \Comp(\plan^{\star})}
-   \Prob^{\strat}_{t}(\Succ(\plan^{\star},\truthset{\model}{\varphi})),
-$$
-and the properties of $\sup$ and $\inf$ gives us
-$$\inf_{\strat \in \Comp(\plan^{\star})}
-   \Prob^{\strat}_{t}(\Succ(\plan^{\star},\truthset{\model}{\varphi})) \leq \sup_{\strat \in \Comp(\plan^{\star})}
-   \Prob^{\strat}_{t}(\Succ(\plan^{\star},\truthset{\model}{\varphi}))
-$$
-so:
-$$\inf_{\strat \in \Comp(\plan^{\star})}
-   \Prob^{\strat}_{t}(\Succ(\plan^{\star},\truthset{\model}{\varphi})) = \sup_{\strat \in \Comp(\plan^{\star})}
-   \Prob^{\strat}_{t}(\Succ(\plan^{\star},\truthset{\model}{\varphi})).
-$$
-
-Item (2) is just the definition of $\khlow{k}(\psi,\varphi)$ unfolded.
-\end{proof}
-
-\section{Probabilistic automata}
-
-A \emph{probabilistic automaton} (PA) over a finite alphabet
-$\Sigma$ is a tuple $\pfa = \tup{Q,\Sigma,\delta,\qinit,F}$ with
-$Q$ finite, $\qinit \in Q$, $F \subseteq Q$ and
-$\delta \colon Q \times \Sigma \to \Dist(Q)$.  We assume
-$\delta(q,a)(q') \in \Rat$ throughout.  For
-$w = a_1\cdots a_n \in \Sigma^{*}$,
-\[
-  \pfa(w) = \sum_{q_1,\dots,q_n \in Q}
-    \delta(\qinit,a_1)(q_1)\cdots\delta(q_{n-1},a_n)(q_n)
-    \cdot \mathbf{1}_{F}(q_n),
-  \qquad
-  \pfa(\varepsilon) = \mathbf{1}_{F}(\qinit).
-\]
-
-\begin{proposition}[Rabin]\label{prop:rabin}
-For every $\lambda \in (0,1) \cap \Rat$ the problems
-\[
-  \Lgt{\lambda} = \setof{\pfa}{\exists w \in \Sigma^{*} :
-    \pfa(w) > \lambda},
-  \qquad
-  L_{\geq\lambda} = \setof{\pfa}{\exists w \in \Sigma^{*} :
-    \pfa(w) \geq \lambda}
-\]
-are both undecidable.
-\end{proposition}
-
-\begin{theorem}\label{thm:non-re}
-$\overline{L_{\geq\lambda}} =
- \setof{\pfa}{\forall w \in \Sigma^{*} : \pfa(w) < \lambda}$
-is not recursively enumerable.
-\end{theorem}
-
-\begin{proof}
-$L_{\geq\lambda}$ is recursively enumerable: enumerate all pairs
-$(\pfa_i,w_j)$, compute $\pfa_i(w_j)$ exactly: it is a finite
-sum of products of rationals, so the comparison with $\lambda$ is
-decidable, and accept when $\pfa_i(w_j) \geq \lambda$.  If
-$\overline{L_{\geq\lambda}}$ were also recursively enumerable
-then, since every PA lies in exactly one of the two sets,
-running both semi-decision procedures in parallel would decide
-$L_{\geq\lambda}$, contradicting \Cref{prop:rabin}.
-\end{proof}
-
-\section{Encoding probabilistic automata}
-
-Given $\pfa = \tup{Q,\Sigma,\delta,\qinit,F}$, we consider the following
-propositional symbols
-\[
-  \mathit{AP} = Q \cup (Q \times \Sigma \times Q),
-\]
-writing $\mathsf{s}_q$ for $q \in Q$ and $\mathsf{t}_{q,a,q'}$ for
-a triple.  The intended reading of $\mathsf{t}_{q,a,q'}$ is
-``an $a$-step from $q$  reached $q'$'': it is the
-intermediate marker of a two-step encoding of one automaton
-transition.
-
-As in the non-probabilistic case we use the universal modality $\A\alpha := \kh^{1}(\lnot\alpha,\bot)$ with its dual
-$\E\alpha := \lnot\A\lnot\alpha$;
-
-\begin{definition}\label{def:phi-pa}
-Let $\phi_{\pfa} = \phi_0 \land \phi_1 \land \phi_1' \land
-\phi_2 \land \phi_3$, where
-\begin{align*}
-  \phi_0 &= \A\Bigl(\bigvee_{x \in \mathit{AP}} x\Bigr) \land
-    \bigwedge_{x \neq y \in \mathit{AP}} \A\lnot(x \land y),\\[2pt]
-  \phi_1 &= \bigwedge_{\substack{q,q' \in Q,\ a \in \Sigma\\
-      \delta(q,a)(q') = k > 0}}
-    \Bigl( \kh^{k}(\mathsf{s}_q, \mathsf{t}_{q,a,q'}) \land
-           \khlow{k}(\mathsf{s}_q, \mathsf{t}_{q,a,q'}) \Bigr),\\[2pt]
-  \phi_1' &= \bigwedge_{q \in Q,\ a \in \Sigma}
-    \kh^{1}\bigl(\mathsf{s}_q,
-      \textstyle\bigvee_{q' \in Q}\mathsf{t}_{q,a,q'}\bigr),\\[2pt]
-  \phi_2 &= \bigwedge_{q,q' \in Q,\ a \in \Sigma}
-    \kh^{1}(\mathsf{t}_{q,a,q'}, \mathsf{s}_{q'}),\\[2pt]
-  \phi_3 &= \bigwedge_{\substack{q,q' \in Q,\ a \in \Sigma\\
-      \delta(q,a)(q') = 0}}
-    \khlow{0}(\mathsf{s}_q, \mathsf{t}_{q,a,q'}) .
-\end{align*}
-\end{definition}
-
-Intuitively, any model of $\phi_{\pfa}$ has embedded the automaton $\pfa$ inside.  
-$\phi_0$ makes
-$\set{\truthset{\model}{x}}_{x \in \mathit{AP}}$ a partition of
-$\S$, so every state of every model carries exactly one label.
-$\phi_1$ models the automaton transitions.  $\phi_2$ makes the
-intermediate markers collapse onto their target label with
-probability one, and no other transitions are available.  
-$\phi_3$ states that non-transitions of $q$ have probability $0$.
-
-Note that  any plan reaching the marker
-$\mathsf{t}_{q,a,q'}$ must, at its final step, take an action
-from a state labelled $\mathsf{s}_q$, and the probability present there
-is at most $1$; so the final value is at most $\delta(q,a)(q')$.  
-
-Also note that no clause forbids a plan from reaching markers of letters other
-than the one it is meant to realize.  The
-natural candidate to rule out this is
-$\khlow{0}(\mathsf{s}_q,\bigvee_{b \neq a}\bigvee_{q'}
-\mathsf{t}_{q,b,q'})$, but note that it is unsound: it asserts that for every $a$ it
-makes every marker unreachable from $\mathsf{s}_q$ and so
-contradicts $\phi_1$; it already fails in $\model_{\pfa}$, where
-the plan $b$ reaches $(q,b,q')$.  However, for proving the main result of this section we only 
-need the automaton transitions be embedded into the models.
-
-\begin{definition}\label{def:model-pa}
-Let $\pfa=\tup{Q,\Sigma,\delta,\qinit,F}$ be an probabilistic automaton. The PLTS $\model_{\pfa} = \tup{\S,\Act,\reach{},\V}$ is defined as follows.
-$\S = Q \cup (Q \times \Sigma \times Q)$, $\Act = \Sigma$, and
-\begin{itemize}
-\item $q \reach{a} \mu_{q,a}$ where
-  $\mu_{q,a}((q,a,q')) = \delta(q,a)(q')$ for each $q' \in Q$;
-\item $(q,a,q') \reach{b} \Dirac_{q'}$ for every $b \in \Sigma$;
-\item $\V(q) = \set{\mathsf{s}_q}$ and
-  $\V((q,a,q')) = \set{\mathsf{t}_{q,a,q'}}$.
-\end{itemize}
-\end{definition}
-
-\begin{lemma}\label{lem:model-sat} For any given probabilistic automaton $\pfa$ it holds that:
-$\model_{\pfa} \models \phi_{\pfa}$.
-\end{lemma}
-
-\begin{proof}
-$\model_{\pfa}$ is deterministic: each state has exactly one
-transition per action, so $\Comp(\plan)$ is a singleton for
-each $\plan$ and so 
-$\inf_{\strat \in \Comp(\plan)}
-   \Prob^{\strat}_{t}(\Succ(\plan,A)) = \sup_{\strat \in \Comp(\plan)}
-   \Prob^{\strat}_{t}(\Succ(\plan,A))$
-for any plan $\plan$ and set of states $A$.
-
-Let us check that each subformula holds.
-
-\noindent $\phi_0$: the valuation is a partition by construction.
-
-\noindent $\phi_1$: 
-by definition, we know that $q \reach{a}{\mu_{(q,a)}}$ where $\mu_{(q,a)}((q,a,q')) = \delta((q,a))(q')$. Furthermore, all the transitions 
-are deterministic, and therefore there is only one possible strategy that complies a given plan. Thus, the plan $a$ is the witness
-of $\kh^{\delta((q,a))(q')}(q, (q,a))$. For any plan $b$ with $a \neq b$, there is no compliant strategy from $q$ and therefore
-$\inf_{\sigma \in \Comp(b)\Prob^\sigma_{s}}(\Succ(b, \truthset{\model_{\pfa}})) = 0 \leq \delta((q,a))(q')$. For any other plan with 
-length greater than $1$: $\plan = a_0 \dots a_n$, if $a_n \neq b$ the case reduces to the latter and 
-$\inf_{\sigma \in \Comp(\plan)\Prob^\sigma_{s}}(\Succ(\plan, \truthset{\model_{\pfa}})) = 0 \leq \delta((q,a))(q')$. Otherwise,
-if $a_n = a$ we have that:
-$\inf_{\sigma \in \Comp(\plan)\Prob^\sigma_{s}}(\Succ(\plan, \truthset{\model_{\pfa}})) \leq \inf_{\sigma \in \Comp(\plan' a)\Prob^\sigma_{s}}(\Succ(\plan' a \truthset{\model_{\pfa}})) \leq \inf_{\sigma \in \Comp(\plan')\Prob^\sigma_{s}}(\Succ(\plan'  \truthset{\model_{\pfa}})) * \delta((q,a))(q') \leq \delta((q,a))(q')$,
-and the result follows.
-
-\noindent $\phi_1'$:  Consider the formula $\kh^1(s_q, \bigvee_{q' \in Q}(t_{q,a,q'}))$, in $\model_{pfa}$ we have that $q \reach{a}{\mu_{a,q'}}$ for all $\delta((q,a))(q') > 0$ and
-$\sum_{q' \in Q} \mu_{q,a}(q') = 1$, thus the plan $a$ is a witness for the formula.
-
-\noindent $\phi_2$: any plan $b$ (with $b \in \Act$) sends $(q,a,q')$ to $q'$ with probability
-$1$, this plan is the witnees of the formula $\kh^{1}(\mathsf{t}_{q,a,q'}, \mathsf{s}_{q'})$.
-
-
-$\phi_3$: by efinition of $\model_{\pfa}$, a state $q$ reaches the marker
-$(q'',a,q')$ only when $q'' = q$ and $\delta(q,a)(q') > 0$, so
-every marker named in $\phi_3$ has value $0$ from $q$.
-
-\end{proof}
-
-\begin{lemma}\label{lem:value}
-For every $\plan = a_1 \cdots a_n \in \Sigma^{*}$ and every
-$\strat \in \Comp(\plan)$, let 
-$\plan^{\dagger} = a_1 b a_2 b \cdots a_n b$ for the plan
-obtained by interleaving a $b \in \Sigma$ in $\plan$, then $\model_{\pfa}$ holds:
-\[
-  \Prob^{\strat}_{\qinit}
-  \bigl(\Succ(\plan^{\dagger},
-        \truthset{\model_{\pfa}}{\mathsf{acc}})\bigr)
-  = \pfa(\plan),
-  \qquad
-  \mathsf{acc} := \bigvee_{q \in F} \mathsf{s}_q .
-\]
-\end{lemma}
-
-\begin{proof}
-By determinism of $\model_{\pfa}$, any non-probabilistic strategy has only one choice per state,
-and $\Comp(\plan^{\dagger})$ forces it to follow
-$\plan^{\dagger}$ until completion.  A complete execution of
-positive measure visits a sequence of states:
-\[
-q_0, (q_0,a_1,q_1), q_1, (q_1,a_2,q_2), \dots, q_n
-\] 
-for some $n$,
-where 
-$q_0 = \qinit$ and $\delta(q_i,a_i,q_i+1) > 0$, and the corresponding execution has measure
-$\prod_{i=1}^{n} \delta(q_{i-1},a_i)(q_i)$.  Summing all these  possible executions, 
-we get:
-\[
-  \sum_{q_0,q_1\dots q_n} \mathbf{1}_{q_{\mathit{init}}}(q_0) \cdot \prod_{i=1}^{n} \delta(q_{i-1},a_i)(q_i) \cdot \mathbf{1}_{F}(q_n)
-\] 
-where $\mathbf{1}_{F}(q) = q \in F ? 1 : 0$, by definition this is $\pfa(\plan)$.
-\end{proof}
-
-The reduction below needs, for each plan of each model of
-$\phi_{\pfa}$, \emph{one} strategy whose success probability is
-that of the automaton.  This is an existential statement about
-strategies, and it is considerably weaker than a bound on all of
-them; it is what the polarity of the conclusion
-$\lnot\kh^{\lambda}$ asks for, since that formula is refuted by
-exhibiting a single badly-behaved strategy per plan.
-
-The construction rests on the following consequence of pairing
-the two operators.
-
-\begin{lemma}[Capped shares]\label{lem:shares}
-Let $\model \models \phi_{\pfa}$, let $q \in Q$ and
-$a \in \Sigma$, and let $\plan$ be any plan.  Then for every
-$t \in \truthset{\model}{\mathsf{s}_q}$, every
-$\strat \in \Comp(\plan)$ and every $q' \in Q$,
-\[
-  \Prob^{\strat}_{t}\bigl(\Succ(\plan,
-    \truthset{\model}{\mathsf{t}_{q,a,q'}})\bigr)
-  \;\leq\; \delta(q,a)(q') .
-\]
-\end{lemma}
-
-\begin{proof}
-If $\delta(q,a)(q') = k > 0$, the conjunct
-$\khlow{k}(\mathsf{s}_q,\mathsf{t}_{q,a,q'})$ of $\phi_1$ gives
-the bound by \Cref{lem:pin}(2).  If $\delta(q,a)(q') = 0$, the
-conjunct $\khlow{0}(\mathsf{s}_q,\mathsf{t}_{q,a,q'})$ of
-$\phi_3$ does.
-\end{proof}
-
-This is the only place where the upper-bound operator is used,
-and it is what the extension buys.  The lower bounds $\kh^{k}$ of
-$\phi_1$ play no part in it: they are needed only in
-\Cref{lem:model-sat}, to see that $\model_{\pfa}$ itself
-satisfies $\phi_{\pfa}$.  Without $\khlow{}$ a model of the
-remaining clauses could route the entire mass of a plan into a
-single accepting marker, and no strategy would be bounded by the
-automaton's acceptance probability.
-
-\begin{lemma}[Lower bound in every model]\label{lem:lower}
-Let $\model \models \phi_{\pfa}$, let
-$t \in \truthset{\model}{\mathsf{s}_{\qinit}}$ and let
-$w = a_1 \cdots a_n \in \Sigma^{*}$.  Then there is a plan
-$\plan_w \in \Act^{*}$ with
-\[
-  \inf_{\strat \in \Comp(\plan_w)}
-  \Prob^{\strat}_{t}\bigl(\Succ(\plan_w,
-    \truthset{\model}{\mathsf{acc}})\bigr)
-  \;\geq\; \pfa(w) .
-\]
-\end{lemma}
-
-\begin{proof}
-For each pair $(q,a)$ let $\plan_{q,a}$ witness the conjunct of
-$\phi_1'$, so
-$\truthset{\model}{\mathsf{s}_q}
- \reachg{1}{\plan_{q,a}}
- \truthset{\model}{\bigvee_{q'}\mathsf{t}_{q,a,q'}}$;
-by $\phi_0$ the markers are pairwise disjoint, so under any
-$\strat \in \Comp(\plan_{q,a})$ the mass is partitioned among
-them, and by \Cref{lem:shares} the share reaching
-$\mathsf{t}_{q,a,q'}$ is at most $\delta(q,a)(q')$.  As the
-shares sum to $1 = \sum_{q'}\delta(q,a)(q')$ and each is bounded
-by the corresponding summand, every share is \emph{exactly}
-$\delta(q,a)(q')$.  For each $(q,a,q')$ let $\rho_{q,a,q'}$
-witness $\phi_2$; since that conjunct asserts $\kh^{1}$, every
-$\rho_{q,a,q'}$-compatible strategy carries all the mass of
-$\truthset{\model}{\mathsf{t}_{q,a,q'}}$ into
-$\truthset{\model}{\mathsf{s}_{q'}}$.
-
-Let $\plan_w = \plan_{\cdot,a_1}\rho\,\plan_{\cdot,a_2}\rho
-\cdots \plan_{\cdot,a_n}\rho$, the blocks being chosen by the
-label occupied, which is determined by $\phi_0$.  By the previous
-paragraph the mass in $\truthset{\model}{\mathsf{s}_{q}}$ after
-the $i$-th block is exactly
-$\sum \prod_{m \leq i} \delta(q_{m-1},a_m)(q_m)$, summed over
-the runs of $a_1 \cdots a_i$ ending at $q$, and this holds for
-\emph{every} compatible strategy, the shares being exact.  After
-$n$ blocks the mass in
-$\truthset{\model}{\mathsf{acc}} =
- \bigcup_{q \in F}\truthset{\model}{\mathsf{s}_{q}}$
-is $\pfa(w)$, whence the infimum is at least $\pfa(w)$.
-\end{proof}
-
-\begin{remark}\label{rem:why-sat}
-Only the \emph{lower} bounds of $\phi_1$, together with $\phi_1'$,
-$\phi_2$ and the caps of \Cref{lem:shares}, are used here.  No
-upper bound on the value of an arbitrary plan is required, and in
-particular, nothing needs to exclude a model with extra actions:
-such a model satisfies the conclusion
-$\kh^{\lambda}(\mathsf{s}_{\qinit},\mathsf{acc})$ all the more
-readily.  This is why the reduction below is stated for
-satisfiability of
-$\phi_{\pfa} \land \lnot\kh^{\lambda}(\mathsf{s}_{\qinit},
-\mathsf{acc})$ rather than for validity of an implication: a
-shortcut between state labels, which no clause of $\phi_{\pfa}$
-forbids, makes $\kh^{\lambda}$ true and so removes the model from
-consideration instead of producing a counterexample.
-\end{remark}
 
