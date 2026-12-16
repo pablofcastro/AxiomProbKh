@@ -3,7 +3,7 @@
 
 
 %Furthermore, we can prove that 
-
+\iffalse
 We start this section by investigating a property regarding the expressivity of the logics presented in the previous section, that in fact will establish some limits in the axiomatizability of the logics. Precisely, we will show here that 
 all our logics 
 %$\PKhunc$ and $\PKhadapt$ 
@@ -51,10 +51,12 @@ There is no strongly complete axiomatization for $\PKh$, $\PKhunc$ and $\PKhadap
 \end{corollary}
 
 However, as we will show in the forthcoming sections, we can still obtain weakly complete axiom systems for all the logics in~\Cref{sec:prob}.
+\fi
+
 
 \subsection{Knowing-How with Perceptions}
 
-In this section, we investigate an axiom system for the logics $\PKhunc$ and $\PKhadapt$. Along the section we will use the semantics $\PKhunc$, and refer to such semantics whenever we use the satisfaction relation~$\models$. However, by making use of~\Cref{lemma:adapt-not-adapt} and some properties of the forthcoming constructions, all the results transfer to $\PKhadapt$. Notice that in what follows, we assume that $q$ in formulas $\kh^q(\varphi,\psi)$ is such that $q\in\Rat$.
+In this section, we investigate an axiom system for the logics $\PKhunc$ and $\PKhadapt$. Throughout the section, we will use the semantics $\PKhunc$, and refer to such semantics whenever we use the satisfaction relation~$\models$. However, by making use of~\Cref{lemma:adapt-not-adapt} and some properties of the forthcoming constructions, all the results transfer to $\PKhadapt$. Notice that in what follows, we assume that $q$ in formulas $\kh^q(\varphi,\psi)$ is such that $q\in\Rat$.
 
 % \red{Notice also we did not make a distinction whenever $q$ is in $\Rat$ or $\Real$, in a formula $\kh^q(\varphi,\psi)$. Even though the results apply to both cases, we will assume $q\in\Rat$, since this is the most used convention in practice.}
 
@@ -296,7 +298,7 @@ Finally, soundness and weak completeness for $\PKhadapt$ follow, since the perce
 \subsection{Knowing-How with Linear Plans}
 
 
-We now turn out our attention to the case of of the logic $\PKh$. 
+We now turn our attention to the case of the logic $\PKh$. 
 Its corresponding axiom system $\PKhaxiomL$ is provided in~\Cref{tab:khiaxiom-linear}.
 
 \begin{table}[t]
@@ -377,7 +379,7 @@ Again, we have some intermediate properties over the linear-plan setting.
     If $\varphi\in\Delta$, for all $\Delta\in\S^\Gamma$, then $\A\varphi\in\Delta$, for all $\Delta\in\S^\Gamma$.
 \end{proposition}
 \begin{proof}
-    The follows exactly as in~\cite{Wang15lori}.
+    The proof follows exactly as in~\cite{Wang15lori}.
 \end{proof}
 
 \begin{proposition}\label{prop:all-imply}
